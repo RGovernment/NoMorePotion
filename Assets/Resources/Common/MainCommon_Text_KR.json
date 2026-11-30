@@ -97,6 +97,26 @@
   ///
   {
     "Id": "ReadyMent",
-    "Description": "저주받은 세계로 들어갈 준비 완료"
+    "Description": "저주받은 세계로 들어갈 준비 완료!"
+  },
+  {
+    "Id": "JoinRoomChat",
+    "Description": "방에 입장했습니다."
+  },
+  {
+    "Id": "JoinRoomChatArm",
+    "Description": "님이 입장했습니다."
+  },
+  {
+    "Id": "LeftRoomChatArm",
+    "Description": "님이 나갔습니다."
+  },
+  {
+    "Id": "HostRoomChatArm",
+    "Description": "님이 방장이 되었습니다."
+  },
+  {
+    "Id": "RoomCountDropDown",
+    "Description": "명"
   }
 ]

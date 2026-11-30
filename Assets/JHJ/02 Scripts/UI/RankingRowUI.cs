@@ -18,7 +18,6 @@ public class RankingRowUI : MonoBehaviour
         string dayCountChange = dayCount.Replace($"[{NUMBER}]", $"{entry.DayCount}");
         dayText.text = $"{dayCountChange}";
         timeText.text = TimeFormat.ToPlayTime(entry.PlayTime);
-
         gameObject.SetActive(true);
     }
 

@@ -198,6 +198,22 @@ MonoBehaviour:
     m_Localized: Notice
     m_Metadata:
       m_Items: []
+  - m_Id: 86072618987520
+    m_Localized: Empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86236553359360
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86550895472640
+    m_Localized: Host
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86686853836800
+    m_Localized: Me
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

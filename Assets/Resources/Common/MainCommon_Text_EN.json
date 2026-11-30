@@ -93,6 +93,26 @@
   },
   {
     "Id": "ReadyMent",
-    "Description": "Ready to enter the cursed world"
+    "Description": "Ready to enter the cursed world!"
+  },
+  {
+    "Id": "JoinRoomChat",
+    "Description": "You joined the room."
+  },
+  {
+    "Id": "JoinRoomChatArm",
+    "Description": " joined the room."
+  },
+  {
+    "Id": "LeftRoomChatArm",
+    "Description": " left the room."
+  },
+  {
+    "Id": "HostRoomChatArm",
+    "Description": " is now the host."
+  },
+  {
+    "Id": "RoomCountDropDown",
+    "Description": "P"
   }
 ]
