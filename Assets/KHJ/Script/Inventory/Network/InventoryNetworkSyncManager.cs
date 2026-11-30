@@ -63,6 +63,13 @@ namespace Enzeun.Runtime
         public event Action<PotionInstance> OnPotionCrafted;
 
         /// <summary>
+        /// 내가 바닥 주머니를 주웠는데 공용 인벤의 재료 한도 때문에 다 담지 못했을 때 그 재료 ID 로 발생합니다. 경고 메시지를 띄우는 쪽이 구독합니다.
+        /// 하나도 못 담았을 때(Full)와 일부만 담고 나머지가 주머니에 남았을 때 모두 발생합니다. 내 기기에서만, 줍기 한 번에 한 번 발생합니다.
+        /// (월드 오브젝트 상호작용으로 넘친 경우나 다른 사람의 줍기는 알리지 않음)
+        /// </summary>
+        public event Action<int> OnPackMaterialFull;
+
+        /// <summary>
         /// 내 플레이어 번호(ActorNumber)입니다. 방에 없으면 0 입니다.
         /// </summary>
         public int LocalActor => PhotonNetwork.InRoom && PhotonNetwork.LocalPlayer != null ? PhotonNetwork.LocalPlayer.ActorNumber : 0;
@@ -221,7 +228,7 @@ namespace Enzeun.Runtime
         /// 바닥 재료 주머니를 통째로 줍습니다. to 를 지정하지 않으면 공용 인벤으로 받습니다.
         /// 공용 인벤이 가득 차서 일부만 들어가면 남은 만큼은 주머니에 남습니다. 두 명이 동시에 주우면 먼저 도착한 한 명만 성공합니다.
         /// </summary>
-        public UniTask<InventoryResult> PickupAsync(int dropId, ContainerRef to = default)
+        public async UniTask<InventoryResult> PickupAsync(int dropId, ContainerRef to = default)
         {
 #if UNITY_EDITOR
             Debug.Log($"[InventoryNetworkSyncManager] : 플레이어가 재료를 줍습니다");
@@ -232,7 +239,33 @@ namespace Enzeun.Runtime
                 to = ContainerRef.PackRef;
             }
 
-            return TransferAsync(ContainerRef.Ground(dropId), to);
+            // 다 주우면 주머니가 사라져서 나중에는 읽을 수 없으므로, 줍기 전에 재료 번호를 기억해 둡니다.
+            int materialId = _state.GroundDrops.TryGetValue(dropId, out GroundDrop drop) ? drop.MaterialId : 0;
+
+            InventoryResult result = await TransferAsync(ContainerRef.Ground(dropId), to);
+
+            // 공용 인벤으로 줍는 경우에만 한도 경고를 판단합니다.
+            if (to.Kind == ContainerKind.Pack && materialId > 0 && IsPickupBlockedByLimit(result, dropId))
+            {
+#if UNITY_EDITOR
+                Debug.Log($"[InventoryNetworkSyncManager] : 공용 인벤 한도로 재료({materialId})를 다 담지 못했습니다");
+#endif
+                OnPackMaterialFull?.Invoke(materialId);
+            }
+
+            return result;
+        }
+
+        // 한도 때문에 못 담았는지 판단합니다. 하나도 못 담아 거부되었거나(Full), 일부만 담아서 주머니가 남았으면 true 입니다.
+        // 결과가 돌아온 시점에는 내 사본에 적용이 끝나 있으므로 주머니가 남았는지 바로 읽을 수 있습니다.
+        private bool IsPickupBlockedByLimit(InventoryResult result, int dropId)
+        {
+            if (!result.Success)
+            {
+                return result.Reason == InventoryDenyReason.Full;
+            }
+
+            return _state.GroundDrops.ContainsKey(dropId);
         }
 
         /// <summary>

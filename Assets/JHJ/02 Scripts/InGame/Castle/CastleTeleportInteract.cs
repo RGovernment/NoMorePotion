@@ -23,11 +23,13 @@ public class CastleTeleportInteract : MonoBehaviour
         }
 
         AreaBossProgress.Instance.Changed.Subscribe(_ => Refresh()).AddTo(this);
+        CastleTeleportManager.Instance?.StageChanged.Subscribe(_ => Refresh()).AddTo(this);
     }
 
     private void Refresh()
     {
-        bool opened = AreaBossProgress.IsAllCleared();
+        bool opened = AreaBossProgress.IsAllCleared() &&
+            (CastleTeleportManager.Instance == null || CastleTeleportManager.Instance.Stage == CastleStage.Ready);
 
         rangeTrigger.enabled = opened;
 
