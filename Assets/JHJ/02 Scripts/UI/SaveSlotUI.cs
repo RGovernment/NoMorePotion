@@ -2,6 +2,9 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+
+using static JJH_Constants;
+
 using SF = UnityEngine.SerializeField;
 
 public class SaveSlotUI : MonoBehaviour
@@ -49,8 +52,9 @@ public class SaveSlotUI : MonoBehaviour
         else
         {
             string dayText = CommonDataLoader.Instance.LoadMainData("DayCountShort");
+            string dayTextChange = dayText.Replace($"[{NUMBER}]", $"{Data.Clock.DayCount}");
             string bossText = CommonDataLoader.Instance.LoadMainData("SaveBossText");
-            titleText.text = $"{Data.Clock.DayCount}{dayText}";
+            titleText.text = $"{dayTextChange}";
             detailText.text = $"{bossText} {Data.ClearedBossArea?.Count ?? 0} / 6";
             playTimeText.text = $"{savePlayTimeText}  {TimeFormat.ToPlayTime(Data.Clock.TotalElapsed)}";
             dateText.text = $"{saveTimeText}  {Data.SavedAt:yyyy.MM.dd HH:mm}";
