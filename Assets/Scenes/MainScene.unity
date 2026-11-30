@@ -6390,7 +6390,7 @@ PrefabInstance:
   m_SourcePrefab: {fileID: 100100000, guid: e4e72bb965c0725458fb8ab6fde2afe4, type: 3}
 --- !u!4 &81094021 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 4209830095328674, guid: e4e72bb965c0725458fb8ab6fde2afe4, type: 3}
+  m_CorrespondingSourceObject: {fileID: 9223372036854775806, guid: e4e72bb965c0725458fb8ab6fde2afe4, type: 3}
   m_PrefabInstance: {fileID: 81094020}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &82274963
@@ -60927,13 +60927,13 @@ MonoBehaviour:
   _temperature: 0
   _overrideBrightness: 1
   _brightness: 3
-  _keepBrightnessAtNight: 0
-  _priority: 2
-  _shape: 0
+  _keepBrightnessAtNight: 1
+  _priority: 1
+  _shape: 1
   _center: {x: 0, y: 50, z: 0}
   _size: {x: 20, y: 10, z: 20}
-  _radius: 10
-  _height: 10
+  _radius: 45
+  _height: 180
 --- !u!1001 &833611232
 PrefabInstance:
   m_ObjectHideFlags: 0
