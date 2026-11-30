@@ -1,5 +1,6 @@
 using R3;
 using TMPro;
+using UnityEditor.Localization.Plugins.XLIFF.V12;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -23,6 +24,16 @@ public class TimeHUDUI : MonoBehaviour
 
     private TimeManager timeManager;
 
+    private void OnEnable()
+    {
+        CommonDataLoader.OnReloaded += TextUpdate;
+    }
+
+    private void OnDisable()
+    {
+        CommonDataLoader.OnReloaded -= TextUpdate;
+    }
+
     private void Start()
     {
         timeManager = TimeManager.Instance;
@@ -43,7 +54,7 @@ public class TimeHUDUI : MonoBehaviour
             bool isDay = phase == TimePhase.Day;
 
             string phaseString = isDay ? "UntilNight" : "UntilDay";
-            phaseLabelText.text = CommonDataLoader.Instance.LoadIngameData("phaseString");
+            phaseLabelText.text = CommonDataLoader.Instance.LoadIngameData(phaseString);
 
             clockFill.color = isDay ? dayColor : nightColor;
 
@@ -64,5 +75,18 @@ public class TimeHUDUI : MonoBehaviour
 
         // 꽉 찬 상태에서 깎여가도록 1 - 진행 비율
         clockFill.fillAmount = 1f - timeManager.PhaseProgress;
+    }
+
+    private void TextUpdate()
+    {
+        string dayString = CommonDataLoader.Instance.LoadIngameData("DayFormat");
+        string dayStringChange = 
+            dayString.Replace($"[{NUMBER}]", $"{timeManager.DayCount.CurrentValue}");
+        dayText.SetText(dayStringChange);
+
+        bool isDay = timeManager.Phase.CurrentValue == TimePhase.Day;
+
+        string phaseString = isDay ? "UntilNight" : "UntilDay";
+        phaseLabelText.text = CommonDataLoader.Instance.LoadIngameData(phaseString);
     }
 }

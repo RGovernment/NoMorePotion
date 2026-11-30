@@ -102,6 +102,7 @@ public class CommonDataLoader : MonoBehaviour
     {
         Debug.Log("[DataLoad] 언어 설정 변경에 따른 리소스 리로드");
         ResourceLoad();
+        OnReloaded?.Invoke();
     }
 
     /// <summary>

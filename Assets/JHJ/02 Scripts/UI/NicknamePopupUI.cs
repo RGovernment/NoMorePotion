@@ -30,6 +30,12 @@ public class NicknamePopupUI : MonoBehaviour
     {
         gameObject.SetActive(true);
 
+        string dayString = CommonDataLoader.Instance.LoadIngameData("NickNameLimit");
+        string dayStringChange =
+            dayString.Replace($"[{NUMBER}]", $"{NicknameStore.MAX_LENGTH}");
+
+        placeholderText.SetText(dayStringChange);
+
         nameInput.text = nickname;
         cancelBtn.gameObject.SetActive(canCancel);
     }
