@@ -1,4 +1,3 @@
-using Borodar.FarlandSkies.LowPoly;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Enzeun.Runtime;
@@ -7,10 +6,8 @@ using System;
 using System.Threading;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using static JJH_Constants;
 
 using static UnityEngine.InputSystem.InputAction;
 using SF = UnityEngine.SerializeField;
@@ -62,6 +59,13 @@ public class CombinationController : ItemInventory
     InputAction combineAction;
 
     private CancellationTokenSource warningTextToken;
+
+    private void Start()
+    {
+        string combineText = CommonDataLoader.Instance.LoadIngameData("CombineButton");
+        combineAndCompositBtnText.SetText(combineText);
+        sideText.SetText(combineText);
+    }
 
     private void OnEnable()
     {

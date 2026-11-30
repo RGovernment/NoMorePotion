@@ -22,6 +22,8 @@ public class EnemyDataLoader : MonoBehaviour
     private Dictionary<int, List<BossSkill>> SkillData;
     public List<BossSkill> SkillDataList;
 
+    public static event Action OnReloaded;
+
     public void Awake()
     {
         if (Instance == null)
@@ -44,12 +46,15 @@ public class EnemyDataLoader : MonoBehaviour
         ResourceLoad();
     }
 
+    private void OnEnable() => LanguageSettings.OnChanged += ReloadLocalizationData;
+    private void OnDisable() => LanguageSettings.OnChanged -= ReloadLocalizationData;
+
     public void ResourceLoad()
     {
         string normalData = "", bossData = "", localizationData = "", skillData = "";
 
         // 이후 옵션에서 받아 설정할 것 
-        string nowCont = COUNTRY_KR;
+        string nowCont = LanguageSettings.Code;
 
         try
         {

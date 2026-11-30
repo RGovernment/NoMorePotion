@@ -1,8 +1,10 @@
+using Cysharp.Threading.Tasks;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Localization.Settings;
 using static JJH_Constants;
 
 public class CommonDataLoader : MonoBehaviour
@@ -18,6 +20,8 @@ public class CommonDataLoader : MonoBehaviour
     public List<CommonStringData> TooltipStringDataList;
     public List<CommonStringData> SystemStringDataList;
     public List<CommonStringData> IngameStringDataList;
+
+    public static event Action OnReloaded;
 
     public void Awake()
     {
@@ -41,12 +45,20 @@ public class CommonDataLoader : MonoBehaviour
         ResourceLoad();
     }
 
+    private void OnEnable() => LanguageSettings.OnChanged += ReloadLocalizationData;
+    private void OnDisable() => LanguageSettings.OnChanged -= ReloadLocalizationData;
+
+    private async UniTaskVoid Start()
+    {
+        await LocalizationSettings.InitializationOperation.Task;
+        LanguageSettings.ApplyUnityLocale();
+    }
+
     public void ResourceLoad()
     {
         string mainData = "", tooltipData = "", systemData = "", ingameData ="";
 
-        // 이후 옵션에서 받아 설정할 것 
-        string nowCont = COUNTRY_KR;
+        string nowCont = LanguageSettings.Code;
 
         try
         {

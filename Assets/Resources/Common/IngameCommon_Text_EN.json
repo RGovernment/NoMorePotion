@@ -1,5 +1,4 @@
 [
-  [
     {
       "Id": "CraftPotionNoSalvage",
       "Description": "Potions can't be salvaged."
@@ -180,5 +179,4 @@
       "Id": "VoteRequest",
       "Description": "[Name] wants to travel to the Demon King's Castle."
     }
-  ]
 ]

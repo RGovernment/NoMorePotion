@@ -34,6 +34,15 @@ public class SettingsPopupUI : MonoBehaviour
     [SF] private Toggle minimapRotateToggle;
     [SF] private Toggle minimapFixedToggle;
 
+    //JJH 추가
+    [Header("언어 설정")]
+    [SF] private TextMeshProUGUI LocalizationText;
+    [SF] private Button leftBtn;
+    [SF] private Button rightBtn;
+    [SF] private Image[] dotList;
+    [SF] private Color activeDotColor;
+    [SF] private Color DeactiveDotColor;
+
     [Header("하단 버튼 (씬마다 다르게 보임)")]
     [SF] private Button tutorialBtn;    // 타이틀
     [SF] private Button gameSaveBtn;    // 인게임 싱글 + 슬롯 있을 때
@@ -45,9 +54,7 @@ public class SettingsPopupUI : MonoBehaviour
     private bool isInGame;
     private DamageNumber activeNotice;  // 지금 떠 있는 알림 (설정창 닫을때 바로 지우기 위해)
 
-
     public bool IsOpen => gameObject.activeSelf;
-
 
     private void Awake()
     {
@@ -56,6 +63,8 @@ public class SettingsPopupUI : MonoBehaviour
         tutorialBtn.onClick.AddListener(() => TutorialFlow().Forget());
         leaveBtn.onClick.AddListener(() => ToTitleFlow().Forget());
         gameSaveBtn.onClick.AddListener(() => OnGameSave());
+        leftBtn.onClick.AddListener(() => Move(-1));
+        rightBtn.onClick.AddListener(() => Move(1));
 
         for (int i = 0; i < tabs.Length; i++)
         {
@@ -68,6 +77,8 @@ public class SettingsPopupUI : MonoBehaviour
         sfxSlider.onValueChanged.AddListener(OnSfxChanged);
         minimapRotateToggle.onValueChanged.AddListener(OnMinimapRotateChanged);
     }
+
+    private void OnEnable() => Refresh();
 
     #region 열기/닫기
     public void Open()
@@ -338,5 +349,41 @@ public class SettingsPopupUI : MonoBehaviour
 
         activeNotice = null;
     }
+    #endregion
+
+    //JJH
+    #region 언어 설정
+
+    private void Move(int step)
+    {
+        int count = LanguageSettings.Count;
+        int next = ((int)LanguageSettings.Current + step + count) % count;
+
+        LanguageSettings.Set((GameLanguage)next);
+        Refresh();
+        for (int i = 0; i < dotList.Length; i++)
+        {
+            if (i == next)
+                dotList[i].color = activeDotColor;
+            else
+                dotList[i].color = DeactiveDotColor;
+        }
+    }
+
+    private void Refresh()
+    {
+        LocalizationText.text = GetDisplayName(LanguageSettings.Current);
+    }
+
+    /// <summary>
+    /// 언어 이름은 해당 언어로 표시 
+    /// </summary>
+    private static string GetDisplayName(GameLanguage language) => language switch
+    {
+        GameLanguage.KR => "한국어",
+        GameLanguage.EN => "English",
+        _ => language.ToString(),
+    };
+
     #endregion
 }

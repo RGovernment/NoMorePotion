@@ -126,14 +126,16 @@ public class PublicInventory : ItemInventory
             inven.publicInventScrollRect.content = potionContent;
             materialContent.gameObject.SetActive(false);
             potionContent.gameObject.SetActive(true);
-            continueGroup.gameObject.SetActive(false);
+            if(continueGroup != null)
+                continueGroup.gameObject.SetActive(false);
         }
         else
         {
             inven.publicInventScrollRect.content = materialContent;
             potionContent.gameObject.SetActive(false);
             materialContent.gameObject.SetActive(true);
-            continueGroup.gameObject.SetActive(true);
+            if (continueGroup != null)
+                continueGroup.gameObject.SetActive(true);
         }
 
         ButtonAnimation(btnType, btnAnimeToken.Token).Forget();
