@@ -36,7 +36,7 @@ public class InGameEscapeRouter : MonoBehaviour
             confirmPopup.Cancel();
 
         else if (settingPopup.IsOpen)
-            settingPopup.Cancel();
+            settingPopup.Close();
 
         else if (chat != null && chat.IsTyping)
             return;

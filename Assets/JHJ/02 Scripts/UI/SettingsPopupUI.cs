@@ -14,7 +14,6 @@ public class SettingsPopupUI : MonoBehaviour
     [Header("설정 공용")]
     [SF] private Button closeBtn;
     [SF] private ConfirmPopupUI confirmPopup;
-    [SF] private Button saveBtn;        // 설정 저장 버튼
 
     [Header("탭")]                                
     [SF] private Toggle soundTab;
@@ -44,12 +43,6 @@ public class SettingsPopupUI : MonoBehaviour
     [SF] private Button quitBtn;
     [SF] private Button tutorialBtn;
 
-
-    private float savedMaster;
-    private float savedBgm;
-    private float savedSfx;
-    private bool savedMinimapRotate;
-    private const float VOLUME_TOLERANCE = 0.001f;
     private bool isInGame;
     private DamageNumber activeNotice;  // 지금 떠 있는 알림 (설정창 닫을때 바로 지우기 위해)
 
@@ -59,8 +52,7 @@ public class SettingsPopupUI : MonoBehaviour
 
     private void Awake()
     {
-        closeBtn.onClick.AddListener(Cancel);
-        saveBtn.onClick.AddListener(Save);
+        closeBtn.onClick.AddListener(Close);
         toTitleBtn.onClick.AddListener(() => ToTitleFlow().Forget());
         quitBtn.onClick.AddListener(() => QuitFlow().Forget());
         tutorialBtn.onClick.AddListener(() => TutorialFlow().Forget());
@@ -92,13 +84,10 @@ public class SettingsPopupUI : MonoBehaviour
         toTitleBtn.gameObject.SetActive(state == FlowState.Lobby);
         tutorialBtn.gameObject.SetActive(state == FlowState.Title);
 
-        // 사운드탭
-        CacheCurrentSettings();
 
         InitSlider(masterSlider, masterText, MMSoundManager.MMSoundManagerTracks.Master);
         InitSlider(bgmSlider, bgmText, MMSoundManager.MMSoundManagerTracks.Music);
         InitSlider(sfxSlider, sfxText, MMSoundManager.MMSoundManagerTracks.Sfx);
-
 
         // 미니맵 탭
         bool rotate = MinimapSettings.RotateWithPlayer;
@@ -110,8 +99,6 @@ public class SettingsPopupUI : MonoBehaviour
         // 사운드탭부터
         if (soundTab != null)
             soundTab.isOn = true;
-
-        RefreshSaveButton();
 
         if (isInGame)
             LockGameplay(true);
@@ -126,22 +113,15 @@ public class SettingsPopupUI : MonoBehaviour
 
         ClearNotice();
 
+        MMSoundManager.Instance.SaveSettings();
+        MinimapSettings.Save();
+
         if (isInGame)
             LockGameplay(false);
 
         gameObject.SetActive(false);
     }
 
-    // 저장 안 한 변경을 버리고 닫기
-    public void Cancel()
-    {
-        MMSoundManager sm = MMSoundManager.Instance;
-        sm.SetVolumeMaster(savedMaster);
-        sm.SetVolumeMusic(savedBgm);
-        sm.SetVolumeSfx(savedSfx);
-        MinimapSettings.RotateWithPlayer = savedMinimapRotate;
-        Close();
-    }
 
     private void LockGameplay(bool locked)
     {
@@ -155,61 +135,24 @@ public class SettingsPopupUI : MonoBehaviour
 
     #endregion
 
-    #region 설정 저장
-
-    private void Save()
-    {
-        MMSoundManager.Instance.SaveSettings();
-        MinimapSettings.Save();
-        CacheCurrentSettings();
-        RefreshSaveButton();
-    }
-
-    private void CacheCurrentSettings()
-    {
-        MMSoundManager sm = MMSoundManager.Instance;
-        savedMaster = sm.GetTrackVolume(MMSoundManager.MMSoundManagerTracks.Master, false);
-        savedBgm = sm.GetTrackVolume(MMSoundManager.MMSoundManagerTracks.Music, false);
-        savedSfx = sm.GetTrackVolume(MMSoundManager.MMSoundManagerTracks.Sfx, false);
-        savedMinimapRotate = MinimapSettings.RotateWithPlayer;
-    }
-
-    // 저장된 값이랑 달라졌을때만 저장버튼 활성화
-    private void RefreshSaveButton()
-    {
-        saveBtn.interactable = IsChanged(masterSlider.value, savedMaster)
-                            || IsChanged(bgmSlider.value, savedBgm)
-                            || IsChanged(sfxSlider.value, savedSfx)
-                            || minimapRotateToggle.isOn != savedMinimapRotate;
-    }
-
-    private bool IsChanged(float current, float saved)
-    {
-        return Mathf.Abs(current - saved) > VOLUME_TOLERANCE;
-    }
-    #endregion
-
     #region 사운드
 
     private void OnMasterChanged(float v)
     {
         MMSoundManager.Instance.SetVolumeMaster(v);
         SetPercentText(masterText, v);
-        RefreshSaveButton();
     }
 
     private void OnBgmChanged(float v)
     {
         MMSoundManager.Instance.SetVolumeMusic(v);
         SetPercentText(bgmText, v);
-        RefreshSaveButton();
     }
 
     private void OnSfxChanged(float v)
     {
         MMSoundManager.Instance.SetVolumeSfx(v);
         SetPercentText(sfxText, v);
-        RefreshSaveButton();
     }
 
     private void SetPercentText(TMP_Text text, float v)
@@ -244,7 +187,7 @@ public class SettingsPopupUI : MonoBehaviour
         if (!await Confirm(message))
             return;
 
-        Cancel();
+        Close();
 
         if (isInGame)
         {
@@ -274,14 +217,17 @@ public class SettingsPopupUI : MonoBehaviour
         if (!await Confirm("튜토리얼을 진행하시겠습니까?"))
             return;
 
-        Cancel();
+        Close();
         manager.RequestStartTutorial();
     }
 
     private async UniTaskVoid QuitFlow()
     {
-        if (await Confirm("게임을 종료하시겠습니까?"))
-            QuitGame.Quit();
+        if (!await Confirm("게임을 종료하시겠습니까?"))
+            return;
+
+        Close();
+        QuitGame.Quit();
     }
 
     // 확인 팝업이 없으면 바로 진행
@@ -295,7 +241,6 @@ public class SettingsPopupUI : MonoBehaviour
     private void OnMinimapRotateChanged(bool isOn)
     {
         MinimapSettings.RotateWithPlayer = isOn;
-        RefreshSaveButton();
     }
     #endregion
 
