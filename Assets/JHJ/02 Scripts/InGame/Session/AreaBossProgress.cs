@@ -95,7 +95,7 @@ public class AreaBossProgress : MonoBehaviourPunCallbacks
 
                 bool now = IsAllCleared();
                 if (!wasAllCleared && now)
-                    NetworkFlowManager.Instance?.AddSystemChat("모든 지역 보스를 처치했어요! 마왕성으로 갈 준비가 끝나면 수정구슬로 가보세요!");
+                    SystemNotice.Show(SystemNoticeType.AllBossCleared);
                 wasAllCleared = now;
                 return;
             }

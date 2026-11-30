@@ -31,7 +31,7 @@ public class RoomChatService : IDisposable
 
         if (lastSendTime + SEND_COOLDOWN > Time.time)
         {
-            AddSystem("너무 빠르게 보내고 있어요");
+            AddSystem(SystemNotice.GetText(SystemNoticeType.ChatTooFast));
             return;
         }
 

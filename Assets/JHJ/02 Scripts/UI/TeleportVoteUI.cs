@@ -120,32 +120,22 @@ public class TeleportVoteUI : MonoBehaviour
 
     private string ReasonText(VoteCloseReason reason, string name)
     {
-        string msg = "VoteCloseReason 확인 불가";
+        SystemNoticeType type;
 
         switch (reason)
         {
-            case VoteCloseReason.Passed:
-                msg = "모두 동의했어요. 마왕성으로 이동해요";
-                break;
+            case VoteCloseReason.Passed:        type = SystemNoticeType.VotePassed; break;
+            case VoteCloseReason.PlayerChanged: type = SystemNoticeType.VotePlayerChanged; break;
+            case VoteCloseReason.Rejected:      type = SystemNoticeType.VoteRejected; break;
+            case VoteCloseReason.TimeOut:       type = SystemNoticeType.VoteTimeOut; break;
+            case VoteCloseReason.Dead:          type = SystemNoticeType.VoteDead; break;
 
-            case VoteCloseReason.PlayerChanged:
-                msg = $"인원이 바뀌어 투표가 취소됐어요";
-                break;
-
-            case VoteCloseReason.Rejected:
-                msg = $"{name}님이 거절했어요";
-                break;
-
-            case VoteCloseReason.TimeOut:
-                msg = "응답 시간이 지났어요";
-                break;
-
-            case VoteCloseReason.Dead:
-                msg = $"{name}님이 쓰러져 투표가 취소됐어요";
-                break;
+            default:
+                Debug.LogWarning($"[TeleportVoteUI] 알림 문구가 없는 VoteCloseReason: {reason}");
+                return "";
         }
 
-        return msg;
+        return SystemNotice.GetText(type, name);
     }
     #endregion
 

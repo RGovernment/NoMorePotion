@@ -427,7 +427,7 @@ public class NetworkFlowManager : MonoBehaviourPunCallbacks, IOnEventCallback
 
         // 이전 방 채팅이 남지 않도록 비우고 입장 안내
         chat.Clear();
-        chat.AddSystem("방에 입장했습니다");
+        chat.AddSystem(SystemNotice.GetText(SystemNoticeType.RoomJoined));
 
         SetState(FlowState.Room);
         room.AssignFreeColor();     // 색 자동배정
@@ -531,18 +531,18 @@ public class NetworkFlowManager : MonoBehaviourPunCallbacks, IOnEventCallback
     public override void OnPlayerEnteredRoom(PhotonPlayer newPlayer)
     {
         room.Refresh();
-        chat.AddSystem($"{newPlayer.NickName}님이 입장했습니다");
+        chat.AddSystem(SystemNotice.GetText(SystemNoticeType.PlayerJoined, newPlayer.NickName));
     }
 
     public override void OnPlayerLeftRoom(PhotonPlayer otherPlayer)
     {
         room.Refresh();
-        chat.AddSystem($"{otherPlayer.NickName}님이 나갔습니다");
+        chat.AddSystem(SystemNotice.GetText(SystemNoticeType.PlayerLeft, otherPlayer.NickName));
 
         // 방장이 나간 경우: 미뤄 둔 방장 변경 안내를 퇴장 안내 뒤에 표시
         if (pendingNewMaster != null)
         {
-            chat.AddSystem($"{pendingNewMaster.NickName}님이 방장이 되었습니다");
+            chat.AddSystem(SystemNotice.GetText(SystemNoticeType.MasterChanged, pendingNewMaster.NickName));
             pendingNewMaster = null;
         }
     }

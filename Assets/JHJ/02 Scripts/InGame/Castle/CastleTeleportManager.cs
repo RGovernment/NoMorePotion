@@ -81,26 +81,25 @@ public class CastleTeleportManager : MonoBehaviourPunCallbacks
 
 
     #region 로컬 요청·응답
-    public bool TryRequestVote(out string failReason)
+    public bool TryRequestVote(out SystemNoticeType failReason)
     {
-        failReason = "";
+        failReason = default;   // 성공일 땐 쓰지 않음
 
         if (!AreaBossProgress.IsAllCleared())
         {
-            //--Localizate
-            failReason = "아직 남은 지역보스가 있어요";
+            failReason = SystemNoticeType.VoteBlockedBossRemain;
             return false;
         }
 
         if (Stage != CastleStage.Ready)
         {
-            failReason = "이미 진행중이에요";
+            failReason = SystemNoticeType.VoteBlockedInProgress;
             return false;
         }
 
         if (!IsLocalActive())
         {
-            failReason = "부활 후 요청가능해요";
+            failReason = SystemNoticeType.VoteBlockedDead;
             return false;
         }
 
@@ -203,7 +202,7 @@ public class CastleTeleportManager : MonoBehaviourPunCallbacks
         }
 
         SetStage(CastleStage.Ready);
-        photonView.RPC(nameof(RpcNotify), RpcTarget.All, "모두 마을로 돌아왔어요. 다시 준비해서 수정구슬을 통해 마왕성으로 이동해봐요!");
+        photonView.RPC(nameof(RpcNotify), RpcTarget.All, (int)SystemNoticeType.AllReturnedToTown);
     }
 
     [PunRPC]
@@ -217,7 +216,7 @@ public class CastleTeleportManager : MonoBehaviourPunCallbacks
 
         if (Time.realtimeSinceStartup < cooldownUntil)
         {
-            photonView.RPC(nameof(RpcNotify), info.Sender, "잠시 후 다시 시도해주세요.");
+            photonView.RPC(nameof(RpcNotify), info.Sender, (int)SystemNoticeType.RetryLater);
             return;
         }
 
@@ -268,12 +267,13 @@ public class CastleTeleportManager : MonoBehaviourPunCallbacks
 
     #region 각자 수신
     [PunRPC]
-    private void RpcNotify(string msg, PhotonMessageInfo info)
+    // 문장 대신 알림 종류 번호를 받아서 각자 자기 언어로 표시 (Photon은 직접 만든 enum을 못 보내서 int)
+    private void RpcNotify(int type, PhotonMessageInfo info)
     {
         if (info.Sender != PhotonNetwork.MasterClient)
             return;
 
-        NetworkFlowManager.Instance?.AddSystemChat(msg);
+        SystemNotice.Show((SystemNoticeType)type);
     }
 
     [PunRPC]

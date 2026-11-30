@@ -104,7 +104,7 @@ public class CastleTeleportInteract : MonoBehaviour
         if (manager == null)
             return;
 
-        if (!manager.TryRequestVote(out string reason))
-            NetworkFlowManager.Instance?.AddSystemChat(reason);
+        if (!manager.TryRequestVote(out SystemNoticeType reason))
+            SystemNotice.Show(reason);
     }
 }
