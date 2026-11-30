@@ -13,6 +13,7 @@ public class NicknamePopupUI : MonoBehaviour
     private void Awake()
     {
         nameInput.characterLimit = NicknameStore.MAX_LENGTH;
+        //--Localization--
         placeholderText.text = $"{NicknameStore.MAX_LENGTH}자 이내";
         saveBtn.onClick.AddListener(OnClickSave);
         cancelBtn.onClick.AddListener(Close);

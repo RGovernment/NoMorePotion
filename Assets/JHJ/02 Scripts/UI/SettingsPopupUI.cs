@@ -201,6 +201,7 @@ public class SettingsPopupUI : MonoBehaviour
             return;
         }
 
+        //--Localization--
         string message = !isInGame ? "타이틀로 돌아가시겠습니까?"
                 : PhotonNetwork.OfflineMode && SaveSession.HasSlot() ? "마지막 저장 이후의 진행은 사라집니다.\n게임을 나가시겠습니까?"
                 : PhotonNetwork.OfflineMode ? "게임을 종료하고 타이틀로 돌아가시겠습니까?"  // 추후 튜토리얼에서 사용될 예정
@@ -236,6 +237,7 @@ public class SettingsPopupUI : MonoBehaviour
             return;
         }
 
+        //--Localization--
         if (!await Confirm("튜토리얼을 진행하시겠습니까?"))
             return;
 
@@ -245,6 +247,7 @@ public class SettingsPopupUI : MonoBehaviour
 
     private async UniTaskVoid QuitFlow()
     {
+        //--Localization--
         if (!await Confirm("게임을 종료하시겠습니까?"))
             return;
 
@@ -273,6 +276,7 @@ public class SettingsPopupUI : MonoBehaviour
             return;
 
         SaveResult result = SaveManager.Instance.SaveNow();
+        //--Localization--
         string message = "저장상태 확인불가";
 
         switch (result)

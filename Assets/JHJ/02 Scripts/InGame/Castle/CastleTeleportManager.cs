@@ -292,6 +292,7 @@ public class CastleTeleportManager : MonoBehaviourPunCallbacks
             return;
 
         PhotonPlayer requester = PhotonNetwork.CurrentRoom.GetPlayer(requesterActor);
+        //--Localization--
         string requesterName = requester != null ? requester.NickName : "누군가";
 
         isVoteOpen = true;

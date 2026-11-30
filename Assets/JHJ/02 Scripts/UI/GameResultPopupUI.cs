@@ -61,9 +61,11 @@ public class GameResultPopupUI : MonoBehaviour
     {
         bool isClear = record.Result == GameResult.Clear;
 
+        //--Localization--
         titleText.text = isClear ? "클리어!" : "패배";
         titleText.color = isClear ? clearColor : defeatColor;
         playTimeText.text = TimeFormat.ToPlayTime(record.PlayTime);
+        //--Localization--
         dayText.SetText("{0}일차", record.DayCount);
 
         closeBtn.interactable = true;
@@ -96,6 +98,7 @@ public class GameResultPopupUI : MonoBehaviour
 
     private static string ToRankingMessage(RankingSubmitResult submit)
     {
+        //--Localization--
         switch (submit)
         {
             case RankingSubmitResult.Pending:       return "랭킹 등록 중...";

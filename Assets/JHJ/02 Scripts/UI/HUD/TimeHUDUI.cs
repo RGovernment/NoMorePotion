@@ -30,11 +30,13 @@ public class TimeHUDUI : MonoBehaviour
             return;
         }
 
+        //--Localization--
         timeManager.DayCount.Subscribe(day => dayText.SetText("{0}일차", day)).AddTo(this);
 
         timeManager.Phase.Subscribe(phase =>
         {
             bool isDay = phase == TimePhase.Day;
+            //--Localization--
             phaseLabelText.text = isDay ? "밤까지" : "낮까지";
             clockFill.color = isDay ? dayColor : nightColor;
 

@@ -59,6 +59,7 @@ public class TeleportVoteUI : MonoBehaviour
 
         int remaining = Mathf.Max(0, deadline - PhotonNetwork.ServerTimestamp);
         timerFill.fillAmount = (float)remaining / totalMs;
+        //--Localization--
         timeText.text = $"{Mathf.CeilToInt((float)remaining / 1000)}초";
 
         RefreshFooter();
@@ -88,6 +89,7 @@ public class TeleportVoteUI : MonoBehaviour
         hideAt = 0;
         this.deadline = data.deadline;
         totalMs = Mathf.Max(1, deadline - PhotonNetwork.ServerTimestamp);
+        //--Localization--
         requestText.text = $"{data.requester}님이 마왕성 이동을 요청했어요";
         resultText.gameObject.SetActive(false);
         isOpen = true;

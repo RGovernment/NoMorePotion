@@ -47,6 +47,7 @@ public class CreateRoomPopupUI : MonoBehaviour
         List<string> options = new List<string>();
 
         for (int i = RoomRules.MIN_PLAYERS; i <= RoomRules.MAX_PLAYERS; i++)
+            //--Localization--
             options.Add($"{i}명");
 
         playerCountDropdown.ClearOptions();

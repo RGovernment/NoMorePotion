@@ -12,6 +12,7 @@ public class RoomRowUI : MonoBehaviour
     [SerializeField] private TMP_Text statusText;
     [SerializeField] private Button joinBtn;
 
+    //--Localization--
     private const string WAITING_TEXT = "대기 중";
     private const string PLAYING_TEXT = "게임 중";
     private const string FULL_TEXT = "가득 참";
