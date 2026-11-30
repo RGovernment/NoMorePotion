@@ -35,7 +35,12 @@ public class OfflineSetupPanelUI : MonoBehaviour
         leaveBtn.onClick.AddListener(manager.RequestLeaveOffline);
     }
 
-    private void OnEnable()
+    private void OnEnable() => RefreshSlots();
+    
+    /// <summary>
+    /// JJH : 언어 옵션 추가할때 언어 옵션 변경 이벤트에 해당 함수 구독
+    /// </summary>
+    public void RefreshSlots()
     {
         selected = -1;
         foreach (SaveSlotUI slot in slots)
@@ -45,7 +50,6 @@ public class OfflineSetupPanelUI : MonoBehaviour
         }
         UpdateButtons();
     }
-
 
     private void OnSlotChanged()
     {

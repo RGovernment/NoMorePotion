@@ -87,6 +87,10 @@ MonoBehaviour:
     m_Key: "Close\t"
     m_Metadata:
       m_Items: []
+  - m_Id: 47137394077696
+    m_Key: GoTitle
+    m_Metadata:
+      m_Items: []
   - m_Id: 13745428443136
     m_Key: InputPlaceHolder
     m_Metadata:
@@ -133,6 +137,54 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 38232261734400
     m_Key: PlayTime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44130015195136
+    m_Key: Loading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45217489170432
+    m_Key: ChooseColor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45395990360064
+    m_Key: GameStart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45498029387776
+    m_Key: Ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45665596026880
+    m_Key: ChatPlaceHolder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45862929641472
+    m_Key: Send
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46000465063936
+    m_Key: ExitRoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46284138426368
+    m_Key: PlayerCount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46506042273792
+    m_Key: RoomCode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46913011396608
+    m_Key: SaveSlot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47375324360704
+    m_Key: NewGame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47431230238720
+    m_Key: ContinueGame
     m_Metadata:
       m_Items: []
   m_Metadata:

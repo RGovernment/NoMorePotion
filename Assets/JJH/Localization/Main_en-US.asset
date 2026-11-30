@@ -63,7 +63,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10254798630912
-    m_Localized: 
+    m_Localized: ' '
     m_Metadata:
       m_Items: []
   - m_Id: 12492170407936
@@ -136,6 +136,58 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 39531288014848
     m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44130015195136
+    m_Localized: Loading...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45217489170432
+    m_Localized: Choose Player Color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45395990360064
+    m_Localized: Game Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45498029387776
+    m_Localized: Ready!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45665596026880
+    m_Localized: Message...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45862929641472
+    m_Localized: Send
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46000465063936
+    m_Localized: Exit Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46284138426368
+    m_Localized: Player
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46506042273792
+    m_Localized: Room Code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46913011396608
+    m_Localized: Save Slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47137394077696
+    m_Localized: Go Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47375324360704
+    m_Localized: New Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47431230238720
+    m_Localized: Continue
     m_Metadata:
       m_Items: []
   references:
