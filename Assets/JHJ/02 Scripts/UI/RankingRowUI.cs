@@ -1,5 +1,8 @@
+using Borodar.FarlandSkies.LowPoly;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
+using static JJH_Constants;
 
 public class RankingRowUI : MonoBehaviour
 {
@@ -14,7 +17,8 @@ public class RankingRowUI : MonoBehaviour
         rankText.text = rank.ToString();
         membersText.text = string.Join(", ", entry.Members);
         string dayCount = CommonDataLoader.Instance.LoadMainData("DayCountShort");
-        dayText.text = $"{entry.DayCount}{dayCount}";
+        string dayCountChange = dayCount.Replace($"[{NUMBER}]", $"{entry.DayCount}");
+        dayText.text = $"{dayCountChange}";
         timeText.text = TimeFormat.ToPlayTime(entry.PlayTime);
 
         gameObject.SetActive(true);
