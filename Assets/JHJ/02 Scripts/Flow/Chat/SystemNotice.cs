@@ -27,7 +27,11 @@ public enum SystemNoticeType
     VoteDead,
 
     // 인벤토리
-    PackMaterialFull
+    PackMaterialFull,
+
+    // 마왕성
+    FightStarted,
+    GatherGuide
 }
 
 public static class SystemNotice

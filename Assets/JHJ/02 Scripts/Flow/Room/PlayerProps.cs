@@ -8,6 +8,7 @@ public static class PlayerProps
     public const string COLOR = "cl";
     public const int NO_COLOR = -1;
     public const string IN_CASTLE = "ic";
+    public const string IN_GATHER = "ig";
 
 
     /// <summary>
@@ -18,7 +19,7 @@ public static class PlayerProps
     public static Hashtable CreateRoomScopedReset()
     {
         // 공유 객체로 두면 누군가 내용을 바꿨을 때 모든 초기화에 섞여 들어감 → 매번 새로 생성 (방 퇴장 시 1회라 GC 부담 없음)
-        return new Hashtable { { READY, false }, { LOADED, false }, { COLOR, NO_COLOR }, { IN_CASTLE, false} };
+        return new Hashtable { { READY, false }, { LOADED, false }, { COLOR, NO_COLOR }, { IN_CASTLE, false }, { IN_GATHER, false } };
     }
 
     public static bool IsReady(PhotonPlayer player) => GetBool(player, READY);
@@ -39,4 +40,5 @@ public static class PlayerProps
     }
 
     public static bool IsInCastle(PhotonPlayer player) => GetBool(player, IN_CASTLE);
+    public static bool IsInGather(PhotonPlayer player) => GetBool(player, IN_GATHER);
 }
