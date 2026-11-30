@@ -17,7 +17,7 @@
   },
   {
     "Id": "CraftNoRecipe",
-    "Description": "Nothing can be brewed from this combination."
+    "Description": "Nothing can be crafted from this combination."
   },
   {
     "Id": "TeamInventoryFull",
@@ -29,7 +29,7 @@
   },
   {
     "Id": "CraftFailNotEnough",
-    "Description": "Not enough ingredients to brew."
+    "Description": "Not enough ingredients to craft."
   },
   {
     "Id": "SalvageOnlyMaterial",
@@ -41,7 +41,7 @@
   },
   {
     "Id": "CombineButton",
-    "Description": "Brew"
+    "Description": "Craft"
   },
   {
     "Id": "CompositButton",

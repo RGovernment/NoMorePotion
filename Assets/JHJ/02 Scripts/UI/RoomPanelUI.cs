@@ -126,7 +126,7 @@ public class RoomPanelUI : MonoBehaviour
             colorChecks[i].SetActive(i == myColor);
         }
 
-        //--Localization--
-        readyBtnText.text = PlayerProps.IsReady(me) ? "준비 취소" : "준비";
+        string readyText = PlayerProps.IsReady(me) ? "ReadyCancel" : "Ready";
+        readyBtnText.text = CommonDataLoader.Instance.LoadIngameData(readyText);
     }
 }

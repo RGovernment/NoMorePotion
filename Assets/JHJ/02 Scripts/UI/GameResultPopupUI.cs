@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+using static JJH_Constants;
+
 /// <summary>
 /// 판 종료(클리어/패배) 시 결과창 표시. 닫으면 아웃게임으로 나감.
 /// GameSessionManager를 구독만 하며, GameSessionManager는 결과창을 모른다.
@@ -61,12 +63,17 @@ public class GameResultPopupUI : MonoBehaviour
     {
         bool isClear = record.Result == GameResult.Clear;
 
-        //--Localization--
-        titleText.text = isClear ? "클리어!" : "패배";
+        string resultText = isClear ? "ResultClear" : "ResultDefeat";
+        CommonDataLoader.Instance.LoadIngameData(resultText);
+
+        titleText.text = CommonDataLoader.Instance.LoadIngameData(resultText);
         titleText.color = isClear ? clearColor : defeatColor;
+
         playTimeText.text = TimeFormat.ToPlayTime(record.PlayTime);
-        //--Localization--
-        dayText.SetText("{0}일차", record.DayCount);
+
+        string dayString = CommonDataLoader.Instance.LoadIngameData("DayFormat");
+        string dayStringChange = dayString.Replace($"[{NUMBER}]", $"{record.DayCount}");
+        dayText.SetText(dayStringChange);
 
         closeBtn.interactable = true;
         popupRoot.SetActive(true);
@@ -98,8 +105,15 @@ public class GameResultPopupUI : MonoBehaviour
 
     private static string ToRankingMessage(RankingSubmitResult submit)
     {
-        //--Localization--
-        switch (submit)
+        if (submit == RankingSubmitResult.None) 
+            return "";
+
+        string data = CommonDataLoader.Instance.LoadIngameData(submit.ToString());
+
+        return data;
+
+        //JJH : 단축
+/*        switch (submit)
         {
             case RankingSubmitResult.Pending:       return "랭킹 등록 중...";
             case RankingSubmitResult.Submitted:      return "랭킹에 등록되었습니다!";
@@ -107,6 +121,6 @@ public class GameResultPopupUI : MonoBehaviour
             case RankingSubmitResult.Failed:        return "랭킹 등록에 실패했습니다.";
             case RankingSubmitResult.NotEligible:    return "클리어 시 랭킹에 등록됩니다";
             default:                                 return "";   // None : 등록 결과 대기
-        }
+        }*/
     }
 }

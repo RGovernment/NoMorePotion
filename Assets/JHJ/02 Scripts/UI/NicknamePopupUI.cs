@@ -2,6 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+using static JJH_Constants;
+
 public class NicknamePopupUI : MonoBehaviour
 {
     [SerializeField] private TMP_InputField nameInput;
@@ -13,8 +15,13 @@ public class NicknamePopupUI : MonoBehaviour
     private void Awake()
     {
         nameInput.characterLimit = NicknameStore.MAX_LENGTH;
-        //--Localization--
-        placeholderText.text = $"{NicknameStore.MAX_LENGTH}자 이내";
+
+        string dayString = CommonDataLoader.Instance.LoadIngameData("NickNameLimit");
+        string dayStringChange = 
+            dayString.Replace($"[{NUMBER}]", $"{NicknameStore.MAX_LENGTH}");
+
+        placeholderText.SetText(dayStringChange);
+
         saveBtn.onClick.AddListener(OnClickSave);
         cancelBtn.onClick.AddListener(Close);
     }

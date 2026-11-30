@@ -1,7 +1,9 @@
+using R3;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using R3;
+
+using static JJH_Constants;
 
 /// <summary>
 /// 인게임 HUD 시간 표시: 일차, 다음 단계까지 남은 시간, 원형 시계.
@@ -30,14 +32,19 @@ public class TimeHUDUI : MonoBehaviour
             return;
         }
 
-        //--Localization--
-        timeManager.DayCount.Subscribe(day => dayText.SetText("{0}일차", day)).AddTo(this);
+        timeManager.DayCount.Subscribe(day => {
+            string dayString = CommonDataLoader.Instance.LoadIngameData("DayFormat");
+            string dayStringChange = dayString.Replace($"[{NUMBER}]", $"{day}");
+            dayText.SetText(dayStringChange);
+        }).AddTo(this);
 
         timeManager.Phase.Subscribe(phase =>
         {
             bool isDay = phase == TimePhase.Day;
-            //--Localization--
-            phaseLabelText.text = isDay ? "밤까지" : "낮까지";
+
+            string phaseString = isDay ? "UntilNight" : "UntilDay";
+            phaseLabelText.text = CommonDataLoader.Instance.LoadIngameData("phaseString");
+
             clockFill.color = isDay ? dayColor : nightColor;
 
             // 배경은 다음 단계 색 → 깎일수록 다음 단계가 드러남

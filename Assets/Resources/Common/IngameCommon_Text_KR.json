@@ -55,6 +55,9 @@
     "Id": "Copied",
     "Description": "복사되었습니다!"
   },
+
+
+
   {
     "Id": "Someone",
     "Description": "누군가"
@@ -76,23 +79,23 @@
     "Description": "[Number]일차"
   },
   {
-    "Id": "RankSubmitting",
+    "Id": "Pending",
     "Description": "랭킹 등록 중..."
   },
   {
-    "Id": "RankSubmitted",
+    "Id": "Submitted",
     "Description": "랭킹에 등록되었습니다!"
   },
   {
-    "Id": "RankOffline",
+    "Id": "Offline",
     "Description": "오프라인 모드에서는 랭킹에 등록되지 않습니다"
   },
   {
-    "Id": "RankSubmitFail",
+    "Id": "Failed",
     "Description": "랭킹 등록에 실패했습니다."
   },
   {
-    "Id": "RankOnClear",
+    "Id": "NotEligible",
     "Description": "클리어 시 랭킹에 등록됩니다"
   },
   {
@@ -144,8 +147,32 @@
     "Description": "게임을 나가 로비로 돌아가시겠습니까?"
   },
   {
+    "Id": "ActiveTutorial",
+    "Description": "튜토리얼을 진행하시겠습니까?"
+  },
+  {
+    "Id": "ExitGameText",
+    "Description": "게임을 종료하시겠습니까?"
+  },
+  {
     "Id": "SaveStateUnknown",
     "Description": "저장상태 확인불가"
+  },
+  {
+    "Id": "SaveComplateState",
+    "Description": "저장되었습니다!"
+  },
+  {
+    "Id": "SaveBlockedAtNightState",
+    "Description": "밤에는 저장할 수 없습니다."
+  },
+  {
+    "Id": "SaveBlockedAtNightContinueState",
+    "Description": "밤에는 저장할 수 없습니다\n(마지막 저장: [Number]일차 낮)"
+  },
+  {
+    "Id": "SaveFailState",
+    "Description": "저장에 실패했습니다."
   },
   {
     "Id": "TimeSeconds",

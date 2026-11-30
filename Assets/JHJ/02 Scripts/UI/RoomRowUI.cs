@@ -12,10 +12,9 @@ public class RoomRowUI : MonoBehaviour
     [SerializeField] private TMP_Text statusText;
     [SerializeField] private Button joinBtn;
 
-    //--Localization--
-    private const string WAITING_TEXT = "대기 중";
-    private const string PLAYING_TEXT = "게임 중";
-    private const string FULL_TEXT = "가득 참";
+    private const string WAITING_TEXT = "RoomWaiting";
+    private const string PLAYING_TEXT = "RoomPlaying";
+    private const string FULL_TEXT = "RoomFull";
 
 
     public void Bind(RoomInfo room, Action<string> joinCallback)
@@ -25,7 +24,9 @@ public class RoomRowUI : MonoBehaviour
         playerCountText.text = $"{room.PlayerCount}/{room.MaxPlayers}";
         
         bool canJoin = room.IsOpen && room.PlayerCount < room.MaxPlayers;
-        statusText.text = canJoin ? WAITING_TEXT : (room.IsOpen ? FULL_TEXT : PLAYING_TEXT);
+        string openText = canJoin ? WAITING_TEXT : (room.IsOpen ? FULL_TEXT : PLAYING_TEXT);
+
+        statusText.text = CommonDataLoader.Instance.LoadIngameData(openText);
 
         joinBtn.interactable = canJoin;
         joinBtn.onClick.RemoveAllListeners();

@@ -123,7 +123,7 @@ public class InventoryTooltip : MonoBehaviour
             //설명
             info = material.materialDesc;
             // 타입
-            type = "재료";
+            type = CommonDataLoader.Instance.LoadTooltipData("Material");
         }
 
         itemName.SetText(name);

@@ -324,8 +324,9 @@ public class SaveManager : MonoBehaviour
         if (SaveInternal())
         {
             Debug.Log($"[SaveManager] 체크포인트 저장 : {lastSavedDay}일차");
-            //--Localization--
-            NotificationUI.Show("자동 저장되었습니다.");
+
+            NotificationUI
+                .Show(CommonDataLoader.Instance.LoadIngameData("AutoSaved"));
         }
     }
 

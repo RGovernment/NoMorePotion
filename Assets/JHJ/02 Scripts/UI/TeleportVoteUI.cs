@@ -4,6 +4,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+
+using static JJH_Constants;
+
 using SF = UnityEngine.SerializeField;
 
 public class TeleportVoteUI : MonoBehaviour
@@ -59,8 +62,12 @@ public class TeleportVoteUI : MonoBehaviour
 
         int remaining = Mathf.Max(0, deadline - PhotonNetwork.ServerTimestamp);
         timerFill.fillAmount = (float)remaining / totalMs;
-        //--Localization--
-        timeText.text = $"{Mathf.CeilToInt((float)remaining / 1000)}초";
+
+        string timeString = CommonDataLoader.Instance.LoadIngameData("TimeSeconds");
+        string timeStringChange = timeString
+            .Replace($"[{TIME}]", $"{Mathf.CeilToInt((float)remaining / 1000)}");
+
+        timeText.text = timeStringChange;
 
         RefreshFooter();
 
@@ -89,8 +96,12 @@ public class TeleportVoteUI : MonoBehaviour
         hideAt = 0;
         this.deadline = data.deadline;
         totalMs = Mathf.Max(1, deadline - PhotonNetwork.ServerTimestamp);
-        //--Localization--
-        requestText.text = $"{data.requester}님이 마왕성 이동을 요청했어요";
+
+        string dayString = CommonDataLoader.Instance.LoadIngameData("VoteRequest");
+        string dayStringChange = dayString.Replace($"[{NAME}]", $"{data.requester}");
+
+        requestText.text = dayStringChange;
+
         resultText.gameObject.SetActive(false);
         isOpen = true;
         SetVisible(true);

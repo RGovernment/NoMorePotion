@@ -103,7 +103,7 @@ public class CommonDataLoader : MonoBehaviour
             return data.Description;
         else
         {
-            Debug.LogWarning("[DataLoad] 현재 언어에 해당하는 ID가 존재하지 않음.");
+            Debug.LogWarning($"[DataLoad] 현재 언어에 해당하는 ID가 존재하지 않음. {id}");
             return "";
         }
     }
@@ -119,13 +119,13 @@ public class CommonDataLoader : MonoBehaviour
             return data.Description;
         else
         {
-            Debug.LogWarning("[DataLoad] 현재 언어에 해당하는 ID가 존재하지 않음.");
+            Debug.LogWarning($"[DataLoad] 현재 언어에 해당하는 ID가 존재하지 않음. {id}");
             return "";
         }
     }
 
     /// <summary>
-    /// 툴팁 데이터 호출
+    /// 시스템 데이터 호출
     /// </summary>
     /// <param name="id">호출하는 데이터 string</param>
     /// <returns>호출된 데이터 Desc</returns>
@@ -135,7 +135,23 @@ public class CommonDataLoader : MonoBehaviour
             return data.Description;
         else
         {
-            Debug.LogWarning("[DataLoad] 현재 언어에 해당하는 ID가 존재하지 않음.");
+            Debug.LogWarning($"[DataLoad] 현재 언어에 해당하는 ID가 존재하지 않음. {id}");
+            return "";
+        }
+    }
+
+    /// <summary>
+    /// 인게임 데이터 호출
+    /// </summary>
+    /// <param name="id">호출하는 데이터 string</param>
+    /// <returns>호출된 데이터 Desc</returns>
+    public string LoadIngameData(string id)
+    {
+        if (IngameStringData.TryGetValue(id, out CommonStringData data))
+            return data.Description;
+        else
+        {
+            Debug.LogWarning($"[DataLoad] 현재 언어에 해당하는 ID가 존재하지 않음. {id}");
             return "";
         }
     }

@@ -1,6 +1,9 @@
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
+
+using static JJH_Constants;
+
 using SF = UnityEngine.SerializeField;
 using MoreMountains.Tools;
 using TMPro;
@@ -201,13 +204,14 @@ public class SettingsPopupUI : MonoBehaviour
             return;
         }
 
-        //--Localization--
-        string message = !isInGame ? "타이틀로 돌아가시겠습니까?"
-                : PhotonNetwork.OfflineMode && SaveSession.HasSlot() ? "마지막 저장 이후의 진행은 사라집니다.\n게임을 나가시겠습니까?"
-                : PhotonNetwork.OfflineMode ? "게임을 종료하고 타이틀로 돌아가시겠습니까?"  // 추후 튜토리얼에서 사용될 예정
-                : "게임을 나가 로비로 돌아가시겠습니까?";
+        string message = !isInGame ? "ConfirmToTitle"
+                : PhotonNetwork.OfflineMode && SaveSession.HasSlot() ? "ConfirmLeaveUnsaved"
+                : PhotonNetwork.OfflineMode ? "ConfirmQuitToTitle"  // 추후 튜토리얼에서 사용될 예정
+                : "ConfirmLeaveToLobby";
 
-        if (!await Confirm(message))
+        string messageText = CommonDataLoader.Instance.LoadIngameData(message);
+
+        if (!await Confirm(messageText))
             return;
 
         Close();
@@ -237,8 +241,7 @@ public class SettingsPopupUI : MonoBehaviour
             return;
         }
 
-        //--Localization--
-        if (!await Confirm("튜토리얼을 진행하시겠습니까?"))
+        if (!await Confirm(CommonDataLoader.Instance.LoadIngameData("ActiveTutorial")))
             return;
 
         Close();
@@ -247,8 +250,7 @@ public class SettingsPopupUI : MonoBehaviour
 
     private async UniTaskVoid QuitFlow()
     {
-        //--Localization--
-        if (!await Confirm("게임을 종료하시겠습니까?"))
+        if (!await Confirm(CommonDataLoader.Instance.LoadIngameData("ExitGameText")))
             return;
 
         Close();
@@ -276,24 +278,34 @@ public class SettingsPopupUI : MonoBehaviour
             return;
 
         SaveResult result = SaveManager.Instance.SaveNow();
-        //--Localization--
-        string message = "저장상태 확인불가";
+
+        string message = CommonDataLoader.Instance.LoadIngameData("SaveStateUnknown");
 
         switch (result)
         {
             case SaveResult.Saved:
-                message = "저장되었습니다!";
+                message = CommonDataLoader.Instance.LoadIngameData("SaveComplateState"); 
                 break;
 
             case SaveResult.BlockedAtNight:
                 if (SaveManager.Instance.LastSavedDay > 0)
-                    message = $"밤에는 저장할 수 없습니다\n(마지막 저장: {SaveManager.Instance.LastSavedDay}일차 낮)";
+                {
+                    string nightSave = 
+                        CommonDataLoader.Instance.LoadIngameData("SaveBlockedAtNightState");
+
+                    string nightSaveChange = 
+                        nightSave.Replace($"[{NUMBER}]", 
+                        $"{SaveManager.Instance.LastSavedDay}");
+
+                    message = nightSaveChange;
+                }
                 else
-                    message = "밤에는 저장할 수 없습니다.";
+                    message = 
+                        CommonDataLoader.Instance.LoadIngameData("SaveBlockedAtNightState");
                 break;
 
             case SaveResult.Failed:
-                message = "저장에 실패했습니다.";
+                message = CommonDataLoader.Instance.LoadIngameData("SaveFailState");
                 break;
 
             default:

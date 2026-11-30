@@ -29,8 +29,7 @@ public class InventoryNoticeRelay : MonoBehaviour
         if (PotionDataManager.Instance != null && PotionDataManager.Instance.TryGetMaterialData(materialId, out MaterialData data))
             materialName = data.materialName;
         else
-            //--Localization--
-            materialName = "재료";
+            materialName = CommonDataLoader.Instance.LoadTooltipData("Material");
 
         SystemNotice.Show(SystemNoticeType.PackMaterialFull, materialName);
     }
