@@ -45,9 +45,9 @@ public class CreateRoomPopupUI : MonoBehaviour
     private void BuildPlayerCountOptions()
     {
         List<string> options = new List<string>();
-
+        string dropdownText = CommonDataLoader.Instance.LoadMainData("RoomCountDropDown");
         for (int i = RoomRules.MIN_PLAYERS; i <= RoomRules.MAX_PLAYERS; i++)
-            options.Add($"{i}명");
+            options.Add($"{i}{dropdownText}");
 
         playerCountDropdown.ClearOptions();
         playerCountDropdown.AddOptions(options);
