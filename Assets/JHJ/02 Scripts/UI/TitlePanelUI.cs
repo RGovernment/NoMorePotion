@@ -2,7 +2,6 @@ using Cysharp.Threading.Tasks;
 using R3;
 using UnityEngine;
 using UnityEngine.UI;
-
 public class TitlePanelUI : MonoBehaviour
 {
     [Header("UI")]
@@ -48,19 +47,23 @@ public class TitlePanelUI : MonoBehaviour
 
     private async UniTaskVoid AskTutorialFlow()
     {
-        bool start = await Confirm("튜토리얼을 진행하시겠습니까?");
+        string tuto1 = CommonDataLoader.Instance.LoadMainData("Tutorial1");
+        string tuto2 = CommonDataLoader.Instance.LoadMainData("Tutorial2");
+        bool start = await Confirm(tuto1);
 
         tutorialStore.MarkPrompted();
 
         if (start)
             manager.RequestStartTutorial();
         else if (infoPopup != null)
-            infoPopup.Show("튜토리얼은 설정 > 게임 탭에서 언제든 진행할 수 있습니다.");
+            infoPopup.Show(tuto2);
     }
 
     private async UniTaskVoid QuitFlow()
     {
-        if (await Confirm("게임을 종료하시겠습니까?"))
+        string quick = CommonDataLoader.Instance.LoadMainData("QuickGameText");
+
+        if (await Confirm(quick))
             QuitGame.Quit();
     }
 

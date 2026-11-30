@@ -27,7 +27,6 @@ public class RankingPopupUI : MonoBehaviour
 
     private CancellationTokenSource loadCts;
 
-
     private void Awake()
     {
         closeBtn.onClick.AddListener(Close);
@@ -54,8 +53,10 @@ public class RankingPopupUI : MonoBehaviour
     {
         CancelLoad();
         loadCts = CancellationTokenSource.CreateLinkedTokenSource(this.GetCancellationTokenOnDestroy());
+        string connect = CommonDataLoader.Instance.LoadMainData("RankConnect");
+        
 
-        ShowMessage("불러오는 중...");
+        ShowMessage(connect);
 
         List<RankingEntry> entries;
         try
@@ -68,8 +69,9 @@ public class RankingPopupUI : MonoBehaviour
         }
         catch (Exception e)
         {
+            string fail = CommonDataLoader.Instance.LoadMainData("RankConnectFail");
             Debug.LogWarning($"[RankingPopupUI] 랭킹 조회 실패: {e.Message}");
-            ShowMessage("랭킹을 불러오지 못했습니다");
+            ShowMessage(fail);
             return;
         }
 

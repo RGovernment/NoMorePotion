@@ -35,8 +35,8 @@ public class LoadingPanelUI : MonoBehaviour
 
         progress.SetActive(true);
         target = total > 0 ? (float)loaded / total : 0;
-
-        statusText.text = $"저주받은 세계로 들어갈 준비 완료 {loaded} / {total}";
+        string readyMent = CommonDataLoader.Instance.LoadMainData("ReadyMent");
+        statusText.text = $"{readyMent} {loaded} / {total}";
     }
 
     public void Hide()

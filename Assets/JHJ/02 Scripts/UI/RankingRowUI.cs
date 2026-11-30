@@ -13,7 +13,8 @@ public class RankingRowUI : MonoBehaviour
 
         rankText.text = rank.ToString();
         membersText.text = string.Join(", ", entry.Members);
-        dayText.text = $"{entry.DayCount}일차";
+        string dayCount = CommonDataLoader.Instance.LoadMainData("DayCountShort");
+        dayText.text = $"{entry.DayCount}{dayCount}";
         timeText.text = TimeFormat.ToPlayTime(entry.PlayTime);
 
         gameObject.SetActive(true);

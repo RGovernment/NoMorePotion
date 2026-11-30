@@ -69,8 +69,10 @@ public class RoomMatchService : IDisposable
     /// </summary>
     public void CreateRoom(string displayName, int maxPlayers, bool isPublic)
     {
+        string roomBehind = CommonDataLoader.Instance.LoadMainData("RoomBehind");
+
         if (string.IsNullOrWhiteSpace(displayName))
-            displayName = $"{PhotonNetwork.NickName}의 방";
+            displayName = $"{PhotonNetwork.NickName}{roomBehind}";
 
         RoomOptions option = new RoomOptions
         {
@@ -102,9 +104,9 @@ public class RoomMatchService : IDisposable
             TryCreateRoom();
             return;
         }
-
+        string roomcreateFail = CommonDataLoader.Instance.LoadMainData("RoomCreateFail");
         Debug.LogWarning($"[RoomMatchService] 방 생성 실패 ({returnCode}): {message}");
-        raiseError("방을 만들지 못했습니다. 다시 시도해주세요.");
+        raiseError(roomcreateFail);
         RejoinLobby();
     }
 
@@ -115,8 +117,9 @@ public class RoomMatchService : IDisposable
         // false = 요청을 보내지 못함 → 실패 콜백이 오지 않으므로 직접 처리
         if (!PhotonNetwork.CreateRoom(code, pendingRoomOptions))
         {
+            string roomcreateFail = CommonDataLoader.Instance.LoadMainData("RoomCreateFail");
             Debug.LogWarning($"[RoomMatchService] 방 생성 요청 실패: {code}");
-            raiseError("방을 만들지 못했습니다. 다시 시도해주세요.");
+            raiseError(roomcreateFail);
             RejoinLobby();
         }
     }
@@ -132,8 +135,9 @@ public class RoomMatchService : IDisposable
     {
         if (!PhotonNetwork.JoinRoom(roomCode))
         {
+            string roomJoinFail = CommonDataLoader.Instance.LoadMainData("RoomJoinFail");
             Debug.LogWarning($"[RoomMatchService] 방 입장 요청 실패: {roomCode}");
-            raiseError("방에 입장하지 못했습니다.");
+            raiseError(roomJoinFail);
         }
     }
 
@@ -147,7 +151,9 @@ public class RoomMatchService : IDisposable
 
         if (code.Length != RoomCodeGenerator.CODE_LENGTH)
         {
-            raiseError("방 코드 6자리를 입력해 주세요.");
+            string roomCodeJoinFail = CommonDataLoader.Instance.LoadMainData("RoomCodeJoinFail");
+
+            raiseError(roomCodeJoinFail);
             return false;
         }
 
@@ -158,20 +164,20 @@ public class RoomMatchService : IDisposable
     public void HandleJoinRoomFailed(short returnCode, string message)
     {
         Debug.LogWarning($"[RoomMatchService] 방 입장 실패 사유 : {message} , (코드){returnCode}");
-
         raiseError(GetJoinFailMessage(returnCode));
         RejoinLobby();
     }
 
     private static string GetJoinFailMessage(short returnCode)
     {
-        switch (returnCode)
+        string roomcreateFail = CommonDataLoader.Instance.LoadMainData("RoomCreateFail");
+        return returnCode switch
         {
-            case ErrorCode.GameFull:         return "방이 가득 찼습니다.";
-            case ErrorCode.GameClosed:       return "이미 게임이 시작된 방입니다.";
-            case ErrorCode.GameDoesNotExist: return "방을 찾을 수 없습니다.";
-            default:                         return "방에 입장하지 못했습니다.";
-        }
+            ErrorCode.GameFull => CommonDataLoader.Instance.LoadMainData("RoomJoinFailFull"),
+            ErrorCode.GameClosed => CommonDataLoader.Instance.LoadMainData("RoomJoinFailStart"),
+            ErrorCode.GameDoesNotExist => CommonDataLoader.Instance.LoadMainData("RoomJoinFailNotFound"),
+            _ => CommonDataLoader.Instance.LoadMainData("RoomJoinFail"),
+        };
     }
 
     #endregion
@@ -185,8 +191,9 @@ public class RoomMatchService : IDisposable
     {
         if (!PhotonNetwork.JoinRandomRoom())
         {
+            string roomQuickMatchFail = CommonDataLoader.Instance.LoadMainData("RoomQuickMatchFail");
             Debug.LogWarning($"[RoomMatchService] 퀵 매치 실패");
-            raiseError("빠른 입장에 실패했습니다.");
+            raiseError(roomQuickMatchFail);
             RejoinLobby();
         }
     }
@@ -201,7 +208,8 @@ public class RoomMatchService : IDisposable
         }
 
         Debug.LogWarning($"[RoomMatchService] 빠른 입장 실패 ({returnCode}): {message}");
-        raiseError("빠른 입장에 실패했습니다.");
+        string roomcreateFail = CommonDataLoader.Instance.LoadMainData("RoomQuickMatchFail");
+        raiseError(roomcreateFail);
         RejoinLobby();
     }
 

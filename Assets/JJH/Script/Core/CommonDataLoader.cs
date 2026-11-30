@@ -1,0 +1,99 @@
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using static JJH_Constants;
+
+public class CommonDataLoader : MonoBehaviour
+{
+    public static CommonDataLoader Instance { get; private set; }
+
+    private Dictionary<string, CommonStringData> MainStringData;
+
+    public List<CommonStringData> MainStringDataList;
+
+    public void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+            Destroy(gameObject);
+
+        MainStringData = new();
+        MainStringDataList = new();
+
+        ResourceLoad();
+    }
+
+    public void ResourceLoad()
+    {
+        string mainData = "";
+
+        // 이후 옵션에서 받아 설정할 것 
+        string nowCont = COUNTRY_KR;
+
+        try
+        {
+            mainData = Resources.Load<TextAsset>($"{COMMON_STRING_ASSET_DATA_PATH}{MAIN_COMMON_DATA}_{TEXT}_{nowCont}").text;
+
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"[DataLoad] 범용 데이터 로드 실패 : {e.Message}");
+        }
+
+        try
+        {
+            // 리스트 변환
+            MainStringDataList = JsonConvert.DeserializeObject<List<CommonStringData>>(mainData);
+
+            // 딕셔너리 가공
+            MainStringData = MainStringDataList?.ToDictionary(x => x.Id) ?? new Dictionary<string, CommonStringData>();
+        }
+        catch (JsonException jsonEx)
+        {
+            // JSON 문법(쉼표 누락, 중괄호 미닫힘 등) 오류 발생 시
+            Debug.LogError($"[JSON Parsing] JSON 데이터 파싱 중 문법 오류 발생: {jsonEx.Message}");
+        }
+        catch (Exception e)
+        {
+            // 이외 런타임 에러
+            Debug.LogError($"[DataProcessing] 데이터 변환 및 딕셔너리 구성 중 오류 발생: {e.Message}");
+        }
+    }
+
+    public void ReloadLocalizationData()
+    {
+        Debug.Log("[DataLoad] 언어 설정 변경에 따른 리소스 리로드");
+        ResourceLoad();
+    }
+
+    /// <summary>
+    /// 메인 데이터 호출
+    /// </summary>
+    /// <param name="id">호출하는 데이터 string</param>
+    /// <returns>호출된 데이터 CommonStringData</returns>
+    public string LoadMainData(string id)
+    {
+        if (MainStringData.TryGetValue(id, out CommonStringData data))
+            return data.Description;
+        else
+        {
+            Debug.LogWarning("[DataLoad] 현재 언어에 해당하는 ID가 존재하지 않음.");
+            return "";
+        }
+        
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+}

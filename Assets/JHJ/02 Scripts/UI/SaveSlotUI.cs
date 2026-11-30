@@ -26,7 +26,8 @@ public class SaveSlotUI : MonoBehaviour
     public void Setup(int slot, Action onChanged)
     {
         this.slot = slot;
-        slotNumberText.text = $"슬롯 {slot + 1}";
+        string slotText = CommonDataLoader.Instance.LoadMainData("SaveSlot");
+        slotNumberText.text = $"{slotText} {slot + 1}";
 
         toggle.onValueChanged.AddListener(_ => onChanged());
     }
@@ -35,20 +36,24 @@ public class SaveSlotUI : MonoBehaviour
     {
         SaveStore.TryLoad(slot, out SaveData loaded);
         Data = loaded;
-
-        if(!HasData)
+        string emptySlotText = CommonDataLoader.Instance.LoadMainData("EmptySaveSlot");
+        string savePlayTimeText = CommonDataLoader.Instance.LoadMainData("SavePlayTime");
+        string saveTimeText = CommonDataLoader.Instance.LoadMainData("SaveTime");
+        if (!HasData)
         {
-            titleText.text = "빈 슬롯";
+            titleText.text = $"{emptySlotText}";
             detailText.text = "";
-            playTimeText.text = "플레이 시간 - ";
-            dateText.text = "저장 날짜 -";
+            playTimeText.text = $"{savePlayTimeText} - ";
+            dateText.text = $"{saveTimeText} -";
         }
         else
         {
-            titleText.text = $"{Data.Clock.DayCount}일차";
-            detailText.text = $"보스 {Data.ClearedBossArea?.Count ?? 0} / 6";
-            playTimeText.text = $"플레이 시간  {TimeFormat.ToPlayTime(Data.Clock.TotalElapsed)}";
-            dateText.text = $"저장 날짜  {Data.SavedAt:yyyy.MM.dd HH:mm}";
+            string dayText = CommonDataLoader.Instance.LoadMainData("DayCountShort");
+            string bossText = CommonDataLoader.Instance.LoadMainData("SaveBossText");
+            titleText.text = $"{Data.Clock.DayCount}{dayText}";
+            detailText.text = $"{bossText} {Data.ClearedBossArea?.Count ?? 0} / 6";
+            playTimeText.text = $"{savePlayTimeText}  {TimeFormat.ToPlayTime(Data.Clock.TotalElapsed)}";
+            dateText.text = $"{saveTimeText}  {Data.SavedAt:yyyy.MM.dd HH:mm}";
         }
     }
 
