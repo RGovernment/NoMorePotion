@@ -3,7 +3,6 @@ using Photon.Pun;
 using R3;
 using System.Threading;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Hashtable = ExitGames.Client.Photon.Hashtable;
 using PhotonPlayer = Photon.Realtime.Player;
 
@@ -65,9 +64,6 @@ public class GameSessionManager : MonoBehaviour
     public bool IsEnded => Phase.CurrentValue == SessionPhase.Ended;
 
 
-    [Header("디버그")]
-    [SerializeField] private bool enableDebugKeys = true;   // 정식 빌드 전에 끄기
-
 
     #region 생명주기
 
@@ -94,6 +90,7 @@ public class GameSessionManager : MonoBehaviour
     private void Start()
     {
         SubscribeCrystal();
+        SubscribeFinalBoss();
         RunStartSequence().Forget();
     }
 
@@ -103,20 +100,10 @@ public class GameSessionManager : MonoBehaviour
             Instance = null;
 
         UnsubscribeCrystal();
+        UnsubscribeFinalBoss();
 
         phase?.Dispose();
         rankingSubmit?.Dispose();
-    }
-
-    private void Update()
-    {
-        if (!enableDebugKeys || Keyboard.current == null)
-            return;
-
-        if (Keyboard.current.f1Key.wasPressedThisFrame)
-            ReportClear();
-        else if (Keyboard.current.f2Key.wasPressedThisFrame)
-            ReportDefeat();  
     }
 
     #endregion
@@ -248,6 +235,21 @@ public class GameSessionManager : MonoBehaviour
 
     #endregion
 
+    #region 마왕
+    private void SubscribeFinalBoss() => BossEvents.OnDefeated += OnBossDefeated;
+    private void UnsubscribeFinalBoss() => BossEvents.OnDefeated -= OnBossDefeated;
+
+    private void OnBossDefeated(BossMonster boss)
+    {
+        if (boss == null)
+            return;
+
+        if (boss.SpawnArea != JJH_Enums.SpawnAreaType.Castle)
+            return;
+
+        ReportClear();
+    }
+    #endregion
 
     #region 끝 판정·기록
 
@@ -418,14 +420,4 @@ public class GameSessionManager : MonoBehaviour
         return true;
     }
 
-
-    #region 디버그
-
-    [ContextMenu("디버그 클리어")]
-    private void DebugClear() => ReportClear();
-
-    [ContextMenu("디버그 패배")]
-    private void DebugDefeat() => ReportDefeat();
-
-    #endregion
 }

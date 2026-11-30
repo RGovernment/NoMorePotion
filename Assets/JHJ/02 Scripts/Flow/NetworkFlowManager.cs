@@ -418,7 +418,7 @@ public class NetworkFlowManager : MonoBehaviourPunCallbacks, IOnEventCallback
 
        if (PhotonNetwork.OfflineMode)
         {
-            StartGameInternal();
+            StartGameInternal().Forget();
             return;
         }
 
@@ -501,6 +501,14 @@ public class NetworkFlowManager : MonoBehaviourPunCallbacks, IOnEventCallback
 
         StartGameInternal().Forget();
 
+    }
+
+    public void AddSystemChat(string text)
+    {
+        if (chat == null)
+            return;
+
+        chat.AddSystem(text);
     }
 
     public void RequestSendChat(string text)
