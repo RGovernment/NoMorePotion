@@ -15,8 +15,8 @@ namespace Enzeun.Runtime
     ///   (예: 추운 지역 안의 동굴은 밝기만 Dark 로 지정하고, 온도는 바깥 추운 지역을 따름)
     ///
     /// 겹침 : 축마다 "그 축을 지정한 지역" 중 우선순위가 큰 것, 같으면 부피가 작은 것(안쪽 지역)이 이깁니다.
-    /// 범위는 콜라이더가 아니라 이 컴포넌트의 박스(회전, 크기 반영)입니다. 큰 트리거가 레이캐스트나 포션 탐지에 걸리지 않게 하려는 것입니다.
-    /// 모양이 복잡한 지역은 같은 설정의 지역을 여러 개 놓아 박스로 덮으세요.
+    /// 범위는 콜라이더가 아니라 이 컴포넌트의 모양(박스 또는 원기둥, 회전·크기 반영)입니다. 큰 트리거가 레이캐스트나 포션 탐지에 걸리지 않게 하려는 것입니다.
+    /// 둥근 지역(마을 등)은 원기둥 하나로 덮고, 그 밖의 복잡한 모양은 같은 설정의 지역을 여러 개 놓아 덮으세요.
     /// </summary>
     public class EnvironmentZone : MonoBehaviour
     {
@@ -40,11 +40,21 @@ namespace Enzeun.Runtime
         [SerializeField, LabelText("우선순위"), BoxGroup("겹침 (클수록 우선, 같으면 작은 지역 우선)")]
         private int _priority;
 
-        [SerializeField, LabelText("박스 중심 (로컬)"), BoxGroup("범위")]
+        // 0 번(Box)이 기본이라 이 필드가 생기기 전에 놓은 지역은 그대로 박스입니다.
+        [SerializeField, LabelText("모양"), BoxGroup("범위")]
+        private ZoneShape _shape = ZoneShape.Box;
+
+        [SerializeField, LabelText("중심 (로컬)"), BoxGroup("범위")]
         private Vector3 _center;
 
-        [SerializeField, LabelText("박스 크기 (로컬)"), BoxGroup("범위")]
+        [SerializeField, LabelText("박스 크기 (로컬)"), ShowIf(nameof(_shape), ZoneShape.Box), BoxGroup("범위")]
         private Vector3 _size = new Vector3(20f, 10f, 20f);
+
+        [SerializeField, LabelText("원기둥 반지름 (로컬)"), ShowIf(nameof(_shape), ZoneShape.Cylinder), MinValue(0f), BoxGroup("범위")]
+        private float _radius = 10f;
+
+        [SerializeField, LabelText("원기둥 높이 (로컬)"), ShowIf(nameof(_shape), ZoneShape.Cylinder), MinValue(0f), BoxGroup("범위")]
+        private float _height = 10f;
 
         public bool OverridesTemperature => _overrideTemperature;
         public TemperatureEnvironment Temperature => _temperature;
@@ -86,11 +96,23 @@ namespace Enzeun.Runtime
 
         #region Query
         /// <summary>
-        /// 월드 좌표가 이 지역의 박스 안에 있는지 판정합니다. (경계 위는 안으로 봄)
+        /// 월드 좌표가 이 지역 안에 있는지 판정합니다. (경계 위는 안으로 봄)
+        /// 원기둥은 로컬 Y 축이 세로축이고, XZ 평면에서 반지름 안 + 높이 안이면 포함입니다.
         /// </summary>
         public bool Contains(Vector3 worldPosition)
         {
             Vector3 local = transform.InverseTransformPoint(worldPosition) - _center;
+
+            if (_shape == ZoneShape.Cylinder)
+            {
+                if (Mathf.Abs(local.y) > _height * 0.5f)
+                {
+                    return false;
+                }
+
+                return local.x * local.x + local.z * local.z <= _radius * _radius;
+            }
+
             Vector3 half = _size * 0.5f;
 
             return Mathf.Abs(local.x) <= Mathf.Abs(half.x)
@@ -99,14 +121,21 @@ namespace Enzeun.Runtime
         }
 
         /// <summary>
-        /// 월드 기준 박스 부피입니다. 우선순위가 같을 때 안쪽(작은) 지역을 고르는 데 씁니다.
+        /// 월드 기준 부피입니다. 우선순위가 같을 때 안쪽(작은) 지역을 고르는 데 씁니다.
         /// </summary>
         public float WorldVolume
         {
             get
             {
                 Vector3 scale = transform.lossyScale;
-                return Mathf.Abs(_size.x * scale.x * _size.y * scale.y * _size.z * scale.z);
+                float scaleVolume = Mathf.Abs(scale.x * scale.y * scale.z);
+
+                if (_shape == ZoneShape.Cylinder)
+                {
+                    return Mathf.PI * _radius * _radius * _height * scaleVolume;
+                }
+
+                return Mathf.Abs(_size.x * _size.y * _size.z) * scaleVolume;
             }
         }
         #endregion
@@ -131,11 +160,77 @@ namespace Enzeun.Runtime
                 : Color.white;
 
             Gizmos.matrix = transform.localToWorldMatrix;
+
+            if (_shape == ZoneShape.Cylinder)
+            {
+                DrawCylinder(color, fillAlpha);
+                return;
+            }
+
             Gizmos.color = new Color(color.r, color.g, color.b, fillAlpha);
             Gizmos.DrawCube(_center, _size);
             Gizmos.color = color;
             Gizmos.DrawWireCube(_center, _size);
         }
+
+        // 원기둥 : 위아래 원과 세로선 몇 개를 선으로 그리고, 안은 기본 원기둥 메시로 반투명하게 채웁니다.
+        private void DrawCylinder(Color color, float fillAlpha)
+        {
+            const int Segments = 48;
+            float halfHeight = _height * 0.5f;
+            Vector3 top = _center + Vector3.up * halfHeight;
+            Vector3 bottom = _center - Vector3.up * halfHeight;
+
+            Mesh cylinder = GetGizmoCylinderMesh();
+            if (cylinder != null)
+            {
+                // 기본 원기둥 메시는 지름 1, 높이 2 입니다.
+                Gizmos.color = new Color(color.r, color.g, color.b, fillAlpha);
+                Gizmos.DrawMesh(cylinder, _center, Quaternion.identity, new Vector3(_radius * 2f, halfHeight, _radius * 2f));
+            }
+
+            Gizmos.color = color;
+            Vector3 prev = Vector3.zero;
+            for (int i = 0; i <= Segments; i++)
+            {
+                float angle = i * Mathf.PI * 2f / Segments;
+                Vector3 offset = new Vector3(Mathf.Cos(angle) * _radius, 0f, Mathf.Sin(angle) * _radius);
+
+                if (i > 0)
+                {
+                    Gizmos.DrawLine(top + prev, top + offset);
+                    Gizmos.DrawLine(bottom + prev, bottom + offset);
+                }
+
+                if (i % (Segments / 4) == 0)
+                {
+                    Gizmos.DrawLine(top + offset, bottom + offset);
+                }
+
+                prev = offset;
+            }
+        }
+
+        private static Mesh _gizmoCylinderMesh;
+
+        private static Mesh GetGizmoCylinderMesh()
+        {
+            if (_gizmoCylinderMesh == null)
+            {
+                _gizmoCylinderMesh = Resources.GetBuiltinResource<Mesh>("Cylinder.fbx");
+            }
+
+            return _gizmoCylinderMesh;
+        }
         #endregion
+    }
+
+    /// <summary>
+    /// 환경 지역의 모양입니다. 0 번(Box)이 기본값입니다.
+    /// </summary>
+    public enum ZoneShape
+    {
+        Box,
+        Cylinder,
     }
 }
