@@ -15,10 +15,9 @@ public class SettingsPopupUI : MonoBehaviour
     [SF] private Button closeBtn;
     [SF] private ConfirmPopupUI confirmPopup;
 
-    [Header("탭")]                                
-    [SF] private Toggle soundTab;
-    [SF] private Toggle minimapTab;
-    [SF] private Toggle gameTab;
+    [Header("탭")]
+    [SF] private Toggle[] tabs;         // 같은 순서의 pages와 짝 (0번이 열릴 때 기본 탭)
+    [SF] private GameObject[] pages;
 
     [Header("사운드")]
     [SF] private Slider masterSlider;
@@ -28,20 +27,17 @@ public class SettingsPopupUI : MonoBehaviour
     [SF] private TMP_Text bgmText;
     [SF] private TMP_Text sfxText;
 
-    [Header("게임")]
-    [SF] private Button gameSaveBtn;
-    [SF] private Button leaveGameBtn;
-    [SF] private DamageNumber saveNotice;
-    [SF] private RectTransform noticeCanvas;
-
     [Header("미니맵")]
     [SF] private Toggle minimapRotateToggle;
     [SF] private Toggle minimapFixedToggle;
 
-    [Header("기타(시스템)")]
-    [SF] private Button toTitleBtn;
-    [SF] private Button quitBtn;
-    [SF] private Button tutorialBtn;
+    [Header("하단 버튼 (씬마다 다르게 보임)")]
+    [SF] private Button tutorialBtn;    // 타이틀
+    [SF] private Button gameSaveBtn;    // 인게임 싱글 + 슬롯 있을 때
+    [SF] private Button leaveBtn;       // 로비, 인게임
+    [SF] private Button quitBtn;        // 항상
+    [SF] private DamageNumber saveNotice;
+    [SF] private RectTransform noticeCanvas;
 
     private bool isInGame;
     private DamageNumber activeNotice;  // 지금 떠 있는 알림 (설정창 닫을때 바로 지우기 위해)
@@ -53,11 +49,16 @@ public class SettingsPopupUI : MonoBehaviour
     private void Awake()
     {
         closeBtn.onClick.AddListener(Close);
-        toTitleBtn.onClick.AddListener(() => ToTitleFlow().Forget());
         quitBtn.onClick.AddListener(() => QuitFlow().Forget());
         tutorialBtn.onClick.AddListener(() => TutorialFlow().Forget());
-        leaveGameBtn.onClick.AddListener(() => ToTitleFlow().Forget());
+        leaveBtn.onClick.AddListener(() => ToTitleFlow().Forget());
         gameSaveBtn.onClick.AddListener(() => OnGameSave());
+
+        for (int i = 0; i < tabs.Length; i++)
+        {
+            int index = i;      // 람다가 같은 i를 잡지 않도록 복사
+            tabs[i].onValueChanged.AddListener(isOn => { if (isOn) ShowPage(index); });
+        }
 
         masterSlider.onValueChanged.AddListener(OnMasterChanged);
         bgmSlider.onValueChanged.AddListener(OnBgmChanged);
@@ -71,20 +72,13 @@ public class SettingsPopupUI : MonoBehaviour
         if (gameObject.activeSelf)
             return;
 
-        // 게임 탭
         NetworkFlowManager manager = NetworkFlowManager.Instance;
-
         FlowState state = manager != null ? manager.CurrentState : FlowState.Title;
         isInGame = state == FlowState.InGame;
-        bool canSave = isInGame && PhotonNetwork.OfflineMode && SaveSession.HasSlot();
 
-        gameTab.gameObject.SetActive(isInGame);
-        gameSaveBtn.gameObject.SetActive(canSave);
-        leaveGameBtn.gameObject.SetActive(isInGame);
-        toTitleBtn.gameObject.SetActive(state == FlowState.Lobby);
-        tutorialBtn.gameObject.SetActive(state == FlowState.Title);
+        RefreshActions(state);
 
-
+        // 사운드 탭
         InitSlider(masterSlider, masterText, MMSoundManager.MMSoundManagerTracks.Master);
         InitSlider(bgmSlider, bgmText, MMSoundManager.MMSoundManagerTracks.Music);
         InitSlider(sfxSlider, sfxText, MMSoundManager.MMSoundManagerTracks.Sfx);
@@ -96,9 +90,8 @@ public class SettingsPopupUI : MonoBehaviour
         onOption.SetIsOnWithoutNotify(true);
         offOption.SetIsOnWithoutNotify(false);
 
-        // 사운드탭부터
-        if (soundTab != null)
-            soundTab.isOn = true;
+        // 항상 첫 탭부터
+        SelectTab(0);
 
         if (isInGame)
             LockGameplay(true);
@@ -122,7 +115,6 @@ public class SettingsPopupUI : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-
     private void LockGameplay(bool locked)
     {
         InputManager input = InputManager.Instance;
@@ -133,6 +125,36 @@ public class SettingsPopupUI : MonoBehaviour
         input.SetInputEnabled(!locked);
     }
 
+    #endregion
+
+    #region 탭
+    // 창이 꺼진 상태에선 ToggleGroup이 다른 탭을 꺼주지 않아서 전부 직접 맞춤
+    private void SelectTab(int index)
+    {
+        for (int i = 0; i < tabs.Length; i++)
+            tabs[i].SetIsOnWithoutNotify(i == index);
+
+        ShowPage(index);
+    }
+
+    private void ShowPage(int index)
+    {
+        for (int i = 0; i < pages.Length; i++)
+            pages[i].SetActive(i == index);
+    }
+    #endregion
+
+    #region 하단 버튼
+    // 씬(상태)에 맞는 버튼만 보이게
+    private void RefreshActions(FlowState state)
+    {
+        bool canSave = isInGame && PhotonNetwork.OfflineMode && SaveSession.HasSlot();
+
+        tutorialBtn.gameObject.SetActive(state == FlowState.Title);
+        gameSaveBtn.gameObject.SetActive(canSave);
+        leaveBtn.gameObject.SetActive(state == FlowState.Lobby || isInGame);
+        quitBtn.gameObject.SetActive(true);
+    }
     #endregion
 
     #region 사운드
