@@ -20,6 +20,16 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b430352e34b170648b51441cc885ab58
+    m_Address: Assets/JJH/Localization/InGame Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d5bd8d6a56494954984b84bb86e90d0b
+    m_Address: Assets/JJH/Localization/Option Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 13ed8c149fb7bca488cee14c364cac0b, type: 2}
   m_SchemaSet:

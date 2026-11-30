@@ -7,7 +7,6 @@ using Hashtable = ExitGames.Client.Photon.Hashtable;
 using PhotonPlayer = Photon.Realtime.Player;
 using Cysharp.Threading.Tasks;
 using MoreMountains.Tools;
-using System.Threading;
 
 public class CastleTeleportManager : MonoBehaviourPunCallbacks
 {
@@ -32,10 +31,13 @@ public class CastleTeleportManager : MonoBehaviourPunCallbacks
     private Subject<(string requester, int deadline)> voteOpened = new Subject<(string requester, int deadline)>();
     private Subject<(int agreed, int total)> voteProgress = new Subject<(int agreed, int total)>();
     private Subject<(VoteCloseReason reason, string name)> voteClosed = new Subject<(VoteCloseReason reason, string name)>();
+    private Subject<CastleStage> stageChanged = new Subject<CastleStage>();
+
 
     public Observable<(string requester, int deadline)> VoteOpened => voteOpened;
     public Observable<(int agreed, int total)> VoteProgress => voteProgress;
     public Observable<(VoteCloseReason reason, string name)> VoteClosed => voteClosed;
+    public Observable<CastleStage> StageChanged => stageChanged;
     public CastleStage Stage => RoomProps.GetCastleStage(PhotonNetwork.CurrentRoom);
     public bool HasAnswered => hasAnswered;
 
@@ -61,6 +63,7 @@ public class CastleTeleportManager : MonoBehaviourPunCallbacks
         voteOpened?.Dispose();
         voteClosed?.Dispose();
         voteProgress?.Dispose();
+        stageChanged?.Dispose();
 
         if (cachedPlayer != null)
             cachedPlayer.OnDead -= OnLocalDead;
@@ -84,6 +87,7 @@ public class CastleTeleportManager : MonoBehaviourPunCallbacks
 
         if (!AreaBossProgress.IsAllCleared())
         {
+            //--Localizate
             failReason = "아직 남은 지역보스가 있어요";
             return false;
         }
@@ -123,6 +127,12 @@ public class CastleTeleportManager : MonoBehaviourPunCallbacks
 
         photonView.RPC(nameof(RpcAgreedDied), RpcTarget.MasterClient);
     }
+
+    public void OnLocalRespawned()
+    {
+        if (PlayerProps.IsInCastle(PhotonNetwork.LocalPlayer))
+            SetLocalInCastle(false);
+    }    
     #endregion
 
     #region Master판정
@@ -176,6 +186,24 @@ public class CastleTeleportManager : MonoBehaviourPunCallbacks
 
         for (int i = 0; i < players.Length; i++)
             photonView.RPC(nameof(RpcTeleport), players[i], i%arrivalPoints.Length);
+    }
+
+    private void CheckAllReturned()
+    {
+        if (!PhotonNetwork.IsMasterClient)
+            return;
+
+        if (Stage != CastleStage.InCastle && Stage != CastleStage.Fighting)
+            return;
+
+        foreach (PhotonPlayer player in PhotonNetwork.PlayerList)
+        {
+            if (PlayerProps.IsInCastle(player))
+                return;
+        }
+
+        SetStage(CastleStage.Ready);
+        photonView.RPC(nameof(RpcNotify), RpcTarget.All, "모두 마을로 돌아왔어요. 다시 준비해서 수정구슬을 통해 마왕성으로 이동해봐요!");
     }
 
     [PunRPC]
@@ -298,6 +326,8 @@ public class CastleTeleportManager : MonoBehaviourPunCallbacks
     public override void OnPlayerLeftRoom(PhotonPlayer otherPlayer)
     {
         base.OnPlayerLeftRoom(otherPlayer);
+        CheckAllReturned();
+
         if (!PhotonNetwork.IsMasterClient || !masterVoting)
             return;
 
@@ -314,6 +344,22 @@ public class CastleTeleportManager : MonoBehaviourPunCallbacks
 
         if (Stage == CastleStage.Voting)
             CloseVote(VoteCloseReason.PlayerChanged);
+
+        CheckAllReturned();
+    }
+
+    public override void OnPlayerPropertiesUpdate(PhotonPlayer targetPlayer, Hashtable changedProps)
+    {
+        base.OnPlayerPropertiesUpdate(targetPlayer, changedProps);
+        if (changedProps.ContainsKey(PlayerProps.IN_CASTLE))
+            CheckAllReturned();
+    }
+
+    public override void OnRoomPropertiesUpdate(Hashtable propertiesThatChanged)
+    {
+        base.OnRoomPropertiesUpdate(propertiesThatChanged);
+        if (propertiesThatChanged.ContainsKey(RoomProps.CASTLE_STAGE))
+            stageChanged.OnNext(Stage);
     }
     #endregion
 
@@ -336,7 +382,10 @@ public class CastleTeleportManager : MonoBehaviourPunCallbacks
         MMFadeEvent.Trigger(fadeSeconds, 1f);
         await UniTask.Delay((int)(fadeSeconds * 1000), DelayType.Realtime, cancellationToken: destroyCancellationToken);
         if(IsLocalActive())
+        {
             MoveLocalPlayer(player, pos);
+            SetLocalInCastle(true);
+        }
         MMFadeEvent.Trigger(fadeSeconds, 0f);
     }
 
@@ -379,6 +428,11 @@ public class CastleTeleportManager : MonoBehaviourPunCallbacks
     {
         Player player = GetLocalPlayer();
         return player != null && player.Character.HP > 0;
+    }
+
+    private void SetLocalInCastle(bool value)
+    {
+        PhotonNetwork.LocalPlayer.SetCustomProperties(new Hashtable { { PlayerProps.IN_CASTLE, value } });
     }
     #endregion
 

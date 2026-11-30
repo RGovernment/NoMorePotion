@@ -1,0 +1,118 @@
+[
+  {
+    "Id": "RankConnect",
+    "Description": "Loading..."
+  },
+  {
+    "Id": "RankConnectFail",
+    "Description": "Failed to load rankings."
+  },
+  {
+    "Id": "Tutorial1",
+    "Description": "Would you like to play the tutorial?"
+  },
+  {
+    "Id": "Tutorial2",
+    "Description": "You can play the tutorial anytime from Settings > Game."
+  },
+  {
+    "Id": "QuickGameText",
+    "Description": "Quit the game?"
+  },
+  {
+    "Id": "SaveSlot",
+    "Description": "Slot"
+  },
+  {
+    "Id": "EmptySaveSlot",
+    "Description": "Empty Slot"
+  },
+  {
+    "Id": "SavePlayTime",
+    "Description": "Play Time"
+  },
+  {
+    "Id": "SaveTime",
+    "Description": "Saved"
+  },
+  {
+    "Id": "SaveBossText",
+    "Description": "Bosses"
+  },
+  {
+    "Id": "SaveCheck",
+    "Description": "Your existing save will be lost.\nStart a new game?"
+  },
+  {
+    "Id": "RoomBehind",
+    "Description": "'s Room"
+  },
+  {
+    "Id": "RoomCreateFail",
+    "Description": "Failed to create a room. Please try again."
+  },
+  {
+    "Id": "RoomCodeJoinFail",
+    "Description": "Please enter the 6-digit room code."
+  },
+  {
+    "Id": "RoomQuickMatchFail",
+    "Description": "Quick Match failed."
+  },
+  {
+    "Id": "RoomJoinFail",
+    "Description": "Failed to join the room."
+  },
+  {
+    "Id": "RoomJoinFailFull",
+    "Description": "The room is full."
+  },
+  {
+    "Id": "RoomJoinFailStart",
+    "Description": "This game has already started."
+  },
+  {
+    "Id": "RoomJoinFailNotFound",
+    "Description": "Room not found."
+  },
+  {
+    "Id": "NickNameBlank",
+    "Description": "Please enter a nickname."
+  },
+  {
+    "Id": "NickNameWarning",
+    "Description": "Nickname must be [Number] characters or fewer."
+  },
+  {
+    "Id": "DayCount",
+    "Description": "Cleared on Day [Number]"
+  },
+  {
+    "Id": "DayCountShort",
+    "Description": "Day [Number]"
+  },
+  {
+    "Id": "ReadyMent",
+    "Description": "Ready to enter the cursed world!"
+  },
+  {
+    "Id": "JoinRoomChat",
+    "Description": "You joined the room."
+  },
+  {
+    "Id": "JoinRoomChatArm",
+    "Description": " joined the room."
+  },
+  {
+    "Id": "LeftRoomChatArm",
+    "Description": " left the room."
+  },
+  {
+    "Id": "HostRoomChatArm",
+    "Description": " is now the host."
+  },
+  {
+    "Id": "RoomCountDropDown",
+    "Description": "P"
+  }
+]
