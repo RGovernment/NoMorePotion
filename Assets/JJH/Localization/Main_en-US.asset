@@ -190,6 +190,14 @@ MonoBehaviour:
     m_Localized: Continue
     m_Metadata:
       m_Items: []
+  - m_Id: 79352744194048
+    m_Localized: Confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79773109923840
+    m_Localized: Notice
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
