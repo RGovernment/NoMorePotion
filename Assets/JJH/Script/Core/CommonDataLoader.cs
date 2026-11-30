@@ -10,8 +10,10 @@ public class CommonDataLoader : MonoBehaviour
     public static CommonDataLoader Instance { get; private set; }
 
     private Dictionary<string, CommonStringData> MainStringData;
+    private Dictionary<string, CommonStringData> TooltipStringData;
 
     public List<CommonStringData> MainStringDataList;
+    public List<CommonStringData> TooltipStringDataList;
 
     public void Awake()
     {
@@ -25,6 +27,8 @@ public class CommonDataLoader : MonoBehaviour
 
         MainStringData = new();
         MainStringDataList = new();
+        TooltipStringData  = new();
+        TooltipStringDataList = new();
 
         ResourceLoad();
     }
@@ -39,7 +43,7 @@ public class CommonDataLoader : MonoBehaviour
         try
         {
             mainData = Resources.Load<TextAsset>($"{COMMON_STRING_ASSET_DATA_PATH}{MAIN_COMMON_DATA}_{TEXT}_{nowCont}").text;
-
+            mainData = Resources.Load<TextAsset>($"{COMMON_STRING_ASSET_DATA_PATH}{TOOLTIP_COMMON_DATA}_{TEXT}_{nowCont}").text;
         }
         catch (Exception e)
         {
@@ -50,9 +54,11 @@ public class CommonDataLoader : MonoBehaviour
         {
             // 리스트 변환
             MainStringDataList = JsonConvert.DeserializeObject<List<CommonStringData>>(mainData);
+            TooltipStringDataList = JsonConvert.DeserializeObject<List<CommonStringData>>(mainData);
 
             // 딕셔너리 가공
             MainStringData = MainStringDataList?.ToDictionary(x => x.Id) ?? new Dictionary<string, CommonStringData>();
+            TooltipStringData = TooltipStringDataList?.ToDictionary(x => x.Id) ?? new Dictionary<string, CommonStringData>();
         }
         catch (JsonException jsonEx)
         {
@@ -76,7 +82,7 @@ public class CommonDataLoader : MonoBehaviour
     /// 메인 데이터 호출
     /// </summary>
     /// <param name="id">호출하는 데이터 string</param>
-    /// <returns>호출된 데이터 CommonStringData</returns>
+    /// <returns>호출된 데이터 Desc</returns>
     public string LoadMainData(string id)
     {
         if (MainStringData.TryGetValue(id, out CommonStringData data))
@@ -86,7 +92,22 @@ public class CommonDataLoader : MonoBehaviour
             Debug.LogWarning("[DataLoad] 현재 언어에 해당하는 ID가 존재하지 않음.");
             return "";
         }
-        
+    }
+
+    /// <summary>
+    /// 툴팁 데이터 호출
+    /// </summary>
+    /// <param name="id">호출하는 데이터 string</param>
+    /// <returns>호출된 데이터 Desc</returns>
+    public string LoadTooltipData(string id)
+    {
+        if (TooltipStringData.TryGetValue(id, out CommonStringData data))
+            return data.Description;
+        else
+        {
+            Debug.LogWarning("[DataLoad] 현재 언어에 해당하는 ID가 존재하지 않음.");
+            return "";
+        }
     }
 
     private void OnDestroy()

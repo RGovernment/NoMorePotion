@@ -5,6 +5,9 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+
+using static JJH_Constants;
+
 using SF = UnityEngine.SerializeField;
 
 public class InventoryTooltip : MonoBehaviour
@@ -34,39 +37,6 @@ public class InventoryTooltip : MonoBehaviour
 
     #region Json 데이터 대체
     //Json 호출로 뺄 수 있으면 뺄 것
-    private readonly Dictionary<PotionType, string> potionText = new()
-    {
-        [PotionType.None] = "",
-        [PotionType.Battle] = "전투",
-        [PotionType.Gathering] = "채집",
-        [PotionType.Status] = "상태변화"
-    };
-
-    private readonly Dictionary<SurviveStatusType, string> gaugeText = new()
-    {
-        [SurviveStatusType.None] = "",
-        [SurviveStatusType.BodyTemperature] = "체온",
-        [SurviveStatusType.MentalStrength] = "정신력",
-        [SurviveStatusType.Hydration] = "수분",
-        [SurviveStatusType.Satiation] = "포만감"
-    };
-
-    private readonly Dictionary<HealthChangeType, string> healChangeText = new()
-    {
-        [HealthChangeType.None] = "",
-        [HealthChangeType.Damage] = "피해",
-        [HealthChangeType.Heal] = "회복"
-    };
-
-    private readonly Dictionary<DamageType, string> damageText = new()
-    {
-        [DamageType.None] = "고정",
-        [DamageType.Normal] = "일반",
-        [DamageType.Fire] = "화염",
-        [DamageType.Ice] = "얼음",
-        [DamageType.Electric] = "전기",
-        [DamageType.Dark] = "어둠",
-    };
 
     private readonly Dictionary<DamageType, string> damageColorText = new()
     {
@@ -76,18 +46,6 @@ public class InventoryTooltip : MonoBehaviour
         [DamageType.Ice] = "#9FD4EE", // 얼음
         [DamageType.Electric] = "#E8C547", // 전기
         [DamageType.Dark] = "#A77BD6", // 어둠
-    };
-
-    private readonly Dictionary<WorldObjectType, string> typeText = new()
-    {
-        [WorldObjectType.Tree] = "나무",
-        [WorldObjectType.Flower] = "꽃",
-        [WorldObjectType.Grass] = "풀",
-        [WorldObjectType.Mushroom] = "버섯",
-        [WorldObjectType.Mineral] = "광석",
-        [WorldObjectType.Bone] = "뼈",
-        [WorldObjectType.None] = "",
-
     };
 
     private static readonly WorldObjectType[] PlantTypes =
@@ -151,7 +109,7 @@ public class InventoryTooltip : MonoBehaviour
             //설명
             info = potion.potionDesc;
             // 타입
-            type = potionText[potion.potionType];
+            type = CommonDataLoader.Instance.LoadTooltipData(potion.potionType.ToString());
         }
         // 재료일 경우
         else if (dataManager.TryGetMaterialData(item.itemId, out var material))
@@ -218,7 +176,9 @@ public class InventoryTooltip : MonoBehaviour
                 nametext = applyEffect.statusEffect.statusEffectName;
 
                 string durationText = applyEffect.durationSeconds <= 0 ?
-                    "즉발" : $"{applyEffect.durationSeconds:0.#}초";
+                    CommonDataLoader.Instance.LoadTooltipData("Instance") :
+                    CommonDataLoader.Instance.LoadTooltipData("TimeText")
+                    .Replace($"[{TIME}]", $"{applyEffect.durationSeconds:0.#}");
 
                 string hex = "";
 
@@ -240,7 +200,7 @@ public class InventoryTooltip : MonoBehaviour
                     else
                         hex = decreaseColor;
 
-                    nametext = gaugeText[gaugeEffect.gauge];
+                    nametext = CommonDataLoader.Instance.LoadTooltipData(gaugeEffect.gauge.ToString());
                     effectText = $"<color={hex}>{gaugeEffect.percent}</color>%";
 
                     return (nametext, effectText);
@@ -248,23 +208,23 @@ public class InventoryTooltip : MonoBehaviour
             case HealthChangePotionEffect healthEffect:
                 {
                     string nametextRightSide
-                        = healChangeText[healthEffect.healthChange.changeType];
+                        = CommonDataLoader.Instance.LoadTooltipData(healthEffect.healthChange.changeType.ToString()); 
 
                     if (healthEffect.healthChange.changeType == HealthChangeType.Damage)
                     {
                         DamageType dType = healthEffect.healthChange.damageType;
-                        string left = damageText[dType];
+                        string left = CommonDataLoader.Instance.LoadTooltipData(dType.ToString());
                         nametext =
                             $"<color={damageColorText[dType]}>{left}</color> {nametextRightSide}";
                     }
                     else
                         nametext = nametextRightSide;
 
-
                     if (healthEffect.durationSeconds <= 0 ||
                         healthEffect.healthChange.intervalSeconds <= 0)
-                        effectText = $"{healthEffect.healthChange.amount} / 즉발";
-
+                        effectText = 
+                            CommonDataLoader.Instance.LoadTooltipData("InstanceValue")
+                            .Replace($"[{VALUE}]",$"{healthEffect.healthChange.amount}");
                     else
                     {
                         float perSecond =
@@ -272,7 +232,9 @@ public class InventoryTooltip : MonoBehaviour
                             healthEffect.healthChange.intervalSeconds;
                         float duration = healthEffect.durationSeconds;
                         effectText =
-                            $"초당 {perSecond:0.#} / {duration:0.#}초";
+                            CommonDataLoader.Instance.LoadTooltipData("DurationAttack")
+                            .Replace($"[{VALUE}]", $"{perSecond:0.#}")
+                            .Replace($"[{TIME}]",$"{duration:0.#}");
                     }
 
                     return (nametext, effectText);
@@ -282,16 +244,16 @@ public class InventoryTooltip : MonoBehaviour
                     var targets = worldObjectEffect.targetTypes;
                     targetParts.Clear();
 
-                    AppendGroup(targets, PlantTypes, "초목");
-                    AppendGroup(targets, MineralTypes, "광물");
+                    AppendGroup(targets, PlantTypes, CommonDataLoader.Instance.LoadTooltipData("PlantGroup"));
+                    AppendGroup(targets, MineralTypes, CommonDataLoader.Instance.LoadTooltipData("MineralGroup"));
 
-                    nametext = "파괴 가능";
+                    nametext = CommonDataLoader.Instance.LoadTooltipData("Breakable");
                     effectText = $"<color={destroyedObjectColor}>{string.Join(", ", targetParts)}</color>";
                     return (nametext, effectText);
                 }
             default:
                 Debug.Log("효과가 없는 포션");
-                return ("효과 없음", "");
+                return (CommonDataLoader.Instance.LoadTooltipData("NoEffect"), "");
         }
     }
 
@@ -311,6 +273,7 @@ public class InventoryTooltip : MonoBehaviour
         }
 
         foreach (WorldObjectType type in group)
-            if (targets.Contains(type)) targetParts.Add(typeText[type]);
+            if (targets.Contains(type)) 
+                targetParts.Add(CommonDataLoader.Instance.LoadTooltipData(type.ToString()));
     }
 }

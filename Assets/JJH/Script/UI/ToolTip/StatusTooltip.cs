@@ -37,49 +37,6 @@ public class StatusTooltip : MonoBehaviour
     #region Json 데이터 대체
     //Json 호출로 뺄 수 있으면 뺄 것
 
-    private readonly string craftFailText = "포션 제조 실패율";
-
-    private readonly Dictionary<StatusEffectType, string> statusEffectText = new()
-    {
-        [StatusEffectType.None] = "",
-        [StatusEffectType.Buff] = "버프",
-        [StatusEffectType.Debuff] = "디버프",
-    };
-
-    private readonly Dictionary<StatType, string> statTypeText = new()
-    {
-        [StatType.None] = "",
-        [StatType.MoveSpeed] = "이동속도",
-        [StatType.AttackPower] = "주는 피해",
-        [StatType.Defense] = "저항",
-        [StatType.Vision] = "시야",
-    };
-
-    private readonly Dictionary<PeriodicActionType, string> periodicTypeText = new()
-    {
-        [PeriodicActionType.None] = "",
-        [PeriodicActionType.StopPlayerMove] = "추위",
-        [PeriodicActionType.ConsumeFirstItem] = "허기",
-        [PeriodicActionType.DrinkHeldPotion] = "갈증",
-    };
-
-    private readonly Dictionary<HealthChangeType, string> healChangeText = new()
-    {
-        [HealthChangeType.None] = "",
-        [HealthChangeType.Damage] = "피해",
-        [HealthChangeType.Heal] = "회복"
-    };
-
-    private readonly Dictionary<DamageType, string> damageText = new()
-    {
-        [DamageType.None] = "고정",
-        [DamageType.Normal] = "일반",
-        [DamageType.Fire] = "화염",
-        [DamageType.Ice] = "얼음",
-        [DamageType.Electric] = "전기",
-        [DamageType.Dark] = "어둠",
-    };
-
     private readonly Dictionary<DamageType, string> damageColorText = new()
     {
         [DamageType.None] = "#B8B2A7", // 고정
@@ -150,7 +107,7 @@ public class StatusTooltip : MonoBehaviour
         //설명
         info = item.statusEffectDesc;
         // 타입
-        type = statusEffectText[item.statusEffectType];
+        type = CommonDataLoader.Instance.LoadTooltipData(item.statusEffectType.ToString());
 
         itemName.SetText(name);
         itemInfo.SetText(info);
@@ -197,7 +154,7 @@ public class StatusTooltip : MonoBehaviour
         {
             case StatModifierModule statEffect:
                 {
-                    nametext = statTypeText[statEffect.stat];
+                    nametext = CommonDataLoader.Instance.LoadTooltipData(statEffect.stat.ToString());
                     int applyEffect = GetAppliedPercent(data, statEffect);
                     string hex = applyEffect >= 0 ? increaseColor : decreaseColor;
 
@@ -208,7 +165,7 @@ public class StatusTooltip : MonoBehaviour
                 {
                     string hex = decreaseColor;
 
-                    nametext = craftFailText;
+                    nametext = CommonDataLoader.Instance.LoadTooltipData("PotionFail");
                     effectText = $"<color={hex}>{craftEffect.FailPercent}</color>%";
 
                     return (nametext, effectText);
@@ -216,12 +173,12 @@ public class StatusTooltip : MonoBehaviour
             case HealthChangeModule healthEffect:
                 {
                     string nametextRightSide
-                        = healChangeText[healthEffect.changeType];
+                        = CommonDataLoader.Instance.LoadTooltipData(healthEffect.changeType.ToString());
 
                     if (healthEffect.changeType == HealthChangeType.Damage)
                     {
                         DamageType dType = healthEffect.damageType;
-                        string left = damageText[dType];
+                        string left =CommonDataLoader.Instance.LoadTooltipData(dType.ToString());
                         nametext =
                             $"<color={damageColorText[dType]}>{left}</color> {nametextRightSide}";
                     }
@@ -234,7 +191,7 @@ public class StatusTooltip : MonoBehaviour
                 }
             case PeriodicActionModule worldObjectEffect:
                 {
-                    string targets = periodicTypeText[worldObjectEffect.ActionType];
+                    string targets = CommonDataLoader.Instance.LoadTooltipData(worldObjectEffect.ActionType.ToString());
 
                     nametext = targets;
                     effectText = $"";
@@ -242,7 +199,7 @@ public class StatusTooltip : MonoBehaviour
                 }
             default:
                 Debug.Log("효과 없음");
-                return ("효과 없음", "");
+                return (CommonDataLoader.Instance.LoadTooltipData("NoEffect"), "");
         }
     }
 
