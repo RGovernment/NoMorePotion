@@ -2516,57 +2516,6 @@ MonoBehaviour:
   m_Center: {x: 0.0070056915, y: 2.5677245, z: -0.3368168}
   m_Area: 1
   m_AffectedAgents: ffffffff
---- !u!1 &36696804
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 36696805}
-  - component: {fileID: 36696806}
-  m_Layer: 0
-  m_Name: Env_Normal_15
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &36696805
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 36696804}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.671559, z: 0, w: 0.7409511}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 833089308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &36696806
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 36696804}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 231f88f07853923478fa67f044c31d36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.EnvironmentZone
-  _overrideTemperature: 1
-  _temperature: 0
-  _overrideBrightness: 1
-  _brightness: 3
-  _priority: 1
-  _center: {x: 0, y: 40, z: 0}
-  _size: {x: 367.69553, y: 180, z: 367.69553}
 --- !u!1001 &36958343
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8743,57 +8692,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 405382, guid: 780bc58852e53a34784cfcb8d82264af, type: 3}
   m_PrefabInstance: {fileID: 111267441}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &112008261
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 112008262}
-  - component: {fileID: 112008263}
-  m_Layer: 0
-  m_Name: Env_Normal_9
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &112008262
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 112008261}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.42755508, z: 0, w: 0.9039893}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 833089308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &112008263
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 112008261}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 231f88f07853923478fa67f044c31d36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.EnvironmentZone
-  _overrideTemperature: 1
-  _temperature: 0
-  _overrideBrightness: 1
-  _brightness: 3
-  _priority: 1
-  _center: {x: 0, y: 40, z: 0}
-  _size: {x: 367.69553, y: 180, z: 367.69553}
 --- !u!1001 &113465568
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12398,57 +12296,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 405382, guid: 780bc58852e53a34784cfcb8d82264af, type: 3}
   m_PrefabInstance: {fileID: 162035494}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &164338695
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 164338696}
-  - component: {fileID: 164338697}
-  m_Layer: 0
-  m_Name: Env_Normal_2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &164338696
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 164338695}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.09801714, z: 0, w: 0.9951847}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 833089308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &164338697
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 164338695}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 231f88f07853923478fa67f044c31d36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.EnvironmentZone
-  _overrideTemperature: 1
-  _temperature: 0
-  _overrideBrightness: 1
-  _brightness: 3
-  _priority: 1
-  _center: {x: 0, y: 40, z: 0}
-  _size: {x: 367.69553, y: 180, z: 367.69553}
 --- !u!1001 &164560106
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17877,57 +17724,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 409580, guid: fd479d726efdf3d4da9cb024a97137e4, type: 3}
   m_PrefabInstance: {fileID: 220990514}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &222434402
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 222434403}
-  - component: {fileID: 222434404}
-  m_Layer: 0
-  m_Name: Env_Normal_10
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &222434403
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 222434402}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.4713967, z: 0, w: 0.8819213}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 833089308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &222434404
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 222434402}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 231f88f07853923478fa67f044c31d36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.EnvironmentZone
-  _overrideTemperature: 1
-  _temperature: 0
-  _overrideBrightness: 1
-  _brightness: 3
-  _priority: 1
-  _center: {x: 0, y: 40, z: 0}
-  _size: {x: 367.69553, y: 180, z: 367.69553}
 --- !u!1001 &223556768
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -38996,57 +38792,6 @@ MonoBehaviour:
   m_Center: {x: -0.19833243, y: 1.3708392, z: 0.06705493}
   m_Area: 1
   m_AffectedAgents: ffffffff
---- !u!1 &509437778
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 509437779}
-  - component: {fileID: 509437780}
-  m_Layer: 0
-  m_Name: Env_Normal_11
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &509437779
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 509437778}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.51410276, z: 0, w: 0.8577286}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 833089308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &509437780
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 509437778}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 231f88f07853923478fa67f044c31d36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.EnvironmentZone
-  _overrideTemperature: 1
-  _temperature: 0
-  _overrideBrightness: 1
-  _brightness: 3
-  _priority: 1
-  _center: {x: 0, y: 40, z: 0}
-  _size: {x: 367.69553, y: 180, z: 367.69553}
 --- !u!1001 &512424114
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -45798,57 +45543,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 405382, guid: 780bc58852e53a34784cfcb8d82264af, type: 3}
   m_PrefabInstance: {fileID: 600087881}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &600947840
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 600947841}
-  - component: {fileID: 600947842}
-  m_Layer: 0
-  m_Name: Env_Normal_5
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &600947841
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 600947840}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.24298018, z: 0, w: 0.97003126}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 833089308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &600947842
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 600947840}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 231f88f07853923478fa67f044c31d36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.EnvironmentZone
-  _overrideTemperature: 1
-  _temperature: 0
-  _overrideBrightness: 1
-  _brightness: 3
-  _priority: 1
-  _center: {x: 0, y: 40, z: 0}
-  _size: {x: 367.69553, y: 180, z: 367.69553}
 --- !u!1001 &601522907
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -47830,57 +47524,6 @@ MonoBehaviour:
   m_Center: {x: 0.6771543, y: 3.8900495, z: -2.3690648}
   m_Area: 1
   m_AffectedAgents: ffffffff
---- !u!1 &631153966
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 631153967}
-  - component: {fileID: 631153968}
-  m_Layer: 0
-  m_Name: Env_Normal_8
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &631153967
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 631153966}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.38268346, z: 0, w: 0.9238795}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 833089308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &631153968
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 631153966}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 231f88f07853923478fa67f044c31d36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.EnvironmentZone
-  _overrideTemperature: 1
-  _temperature: 0
-  _overrideBrightness: 1
-  _brightness: 3
-  _priority: 1
-  _center: {x: 0, y: 40, z: 0}
-  _size: {x: 367.69553, y: 180, z: 367.69553}
 --- !u!1001 &633726289
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -49518,57 +49161,6 @@ MonoBehaviour:
   m_Center: {x: -1.4346538, y: 8.651748, z: 1.626729}
   m_Area: 1
   m_AffectedAgents: ffffffff
---- !u!1 &667948034
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 667948035}
-  - component: {fileID: 667948036}
-  m_Layer: 0
-  m_Name: Env_Normal_1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &667948035
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 667948034}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.04906768, z: 0, w: 0.9987955}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 833089308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &667948036
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 667948034}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 231f88f07853923478fa67f044c31d36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.EnvironmentZone
-  _overrideTemperature: 1
-  _temperature: 0
-  _overrideBrightness: 1
-  _brightness: 3
-  _priority: 1
-  _center: {x: 0, y: 40, z: 0}
-  _size: {x: 367.69553, y: 180, z: 367.69553}
 --- !u!1001 &669221925
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -61316,6 +60908,7 @@ GameObject:
   m_Component:
   - component: {fileID: 833089308}
   - component: {fileID: 833089309}
+  - component: {fileID: 833089310}
   m_Layer: 0
   m_Name: Env_Plain
   m_TagString: Untagged
@@ -61335,23 +60928,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1660105788}
-  - {fileID: 667948035}
-  - {fileID: 164338696}
-  - {fileID: 1115828415}
-  - {fileID: 1941359106}
-  - {fileID: 600947841}
-  - {fileID: 1307631184}
-  - {fileID: 1351364921}
-  - {fileID: 631153967}
-  - {fileID: 112008262}
-  - {fileID: 222434403}
-  - {fileID: 509437779}
-  - {fileID: 1670910232}
-  - {fileID: 1410067955}
-  - {fileID: 1437127832}
-  - {fileID: 36696805}
+  m_Children: []
   m_Father: {fileID: 913721232}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &833089309
@@ -61372,6 +60949,29 @@ MonoBehaviour:
   boxCount: 16
   height: 180
   centerY: 40
+--- !u!114 &833089310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 833089307}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 231f88f07853923478fa67f044c31d36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.EnvironmentZone
+  _overrideTemperature: 1
+  _temperature: 0
+  _overrideBrightness: 1
+  _brightness: 3
+  _keepBrightnessAtNight: 1
+  _priority: 2
+  _shape: 1
+  _center: {x: 0, y: 50, z: 0}
+  _size: {x: 20, y: 10, z: 20}
+  _radius: 45
+  _height: 180
 --- !u!1001 &833611232
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -69215,9 +68815,13 @@ MonoBehaviour:
   _temperature: 1
   _overrideBrightness: 0
   _brightness: 3
+  _keepBrightnessAtNight: 0
   _priority: 0
+  _shape: 0
   _center: {x: 465, y: 40, z: 465}
   _size: {x: 930, y: 180, z: 930}
+  _radius: 10
+  _height: 10
 --- !u!1001 &943069581
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -80459,57 +80063,6 @@ MonoBehaviour:
   m_Center: {x: -0.8981619, y: 9.592684, z: -1.3058853}
   m_Area: 1
   m_AffectedAgents: ffffffff
---- !u!1 &1115828414
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1115828415}
-  - component: {fileID: 1115828416}
-  m_Layer: 0
-  m_Name: Env_Normal_3
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1115828415
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1115828414}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.14673047, z: 0, w: 0.9891765}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 833089308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1115828416
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1115828414}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 231f88f07853923478fa67f044c31d36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.EnvironmentZone
-  _overrideTemperature: 1
-  _temperature: 0
-  _overrideBrightness: 1
-  _brightness: 3
-  _priority: 1
-  _center: {x: 0, y: 40, z: 0}
-  _size: {x: 367.69553, y: 180, z: 367.69553}
 --- !u!1001 &1115891827
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -94460,57 +94013,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1307631183
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1307631184}
-  - component: {fileID: 1307631185}
-  m_Layer: 0
-  m_Name: Env_Normal_6
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1307631184
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1307631183}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.29028466, z: 0, w: 0.95694035}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 833089308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1307631185
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1307631183}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 231f88f07853923478fa67f044c31d36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.EnvironmentZone
-  _overrideTemperature: 1
-  _temperature: 0
-  _overrideBrightness: 1
-  _brightness: 3
-  _priority: 1
-  _center: {x: 0, y: 40, z: 0}
-  _size: {x: 367.69553, y: 180, z: 367.69553}
 --- !u!1001 &1308744778
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98298,57 +97800,6 @@ MonoBehaviour:
   m_Center: {x: 0.040023565, y: 1.0612669, z: 0.04989648}
   m_Area: 1
   m_AffectedAgents: ffffffff
---- !u!1 &1351364920
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1351364921}
-  - component: {fileID: 1351364922}
-  m_Layer: 0
-  m_Name: Env_Normal_7
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1351364921
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1351364920}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.33688986, z: 0, w: 0.9415441}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 833089308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1351364922
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1351364920}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 231f88f07853923478fa67f044c31d36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.EnvironmentZone
-  _overrideTemperature: 1
-  _temperature: 0
-  _overrideBrightness: 1
-  _brightness: 3
-  _priority: 1
-  _center: {x: 0, y: 40, z: 0}
-  _size: {x: 367.69553, y: 180, z: 367.69553}
 --- !u!1001 &1351800739
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102749,57 +102200,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1649222643972875977, guid: e9311b9d5d5fd3c4cad15c8994af3746, type: 3}
   m_PrefabInstance: {fileID: 1408981564}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1410067954
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1410067955}
-  - component: {fileID: 1410067956}
-  m_Layer: 0
-  m_Name: Env_Normal_13
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1410067955
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1410067954}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.5956993, z: 0, w: 0.8032075}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 833089308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1410067956
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1410067954}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 231f88f07853923478fa67f044c31d36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.EnvironmentZone
-  _overrideTemperature: 1
-  _temperature: 0
-  _overrideBrightness: 1
-  _brightness: 3
-  _priority: 1
-  _center: {x: 0, y: 40, z: 0}
-  _size: {x: 367.69553, y: 180, z: 367.69553}
 --- !u!1001 &1410955936
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -105259,57 +104659,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 405382, guid: 780bc58852e53a34784cfcb8d82264af, type: 3}
   m_PrefabInstance: {fileID: 1436725827}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1437127831
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1437127832}
-  - component: {fileID: 1437127833}
-  m_Layer: 0
-  m_Name: Env_Normal_14
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1437127832
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1437127831}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.6343933, z: 0, w: 0.7730105}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 833089308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1437127833
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1437127831}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 231f88f07853923478fa67f044c31d36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.EnvironmentZone
-  _overrideTemperature: 1
-  _temperature: 0
-  _overrideBrightness: 1
-  _brightness: 3
-  _priority: 1
-  _center: {x: 0, y: 40, z: 0}
-  _size: {x: 367.69553, y: 180, z: 367.69553}
 --- !u!1001 &1438574019
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -122137,57 +121486,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 405382, guid: 780bc58852e53a34784cfcb8d82264af, type: 3}
   m_PrefabInstance: {fileID: 1659046223}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1660105787
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1660105788}
-  - component: {fileID: 1660105789}
-  m_Layer: 0
-  m_Name: Env_Normal_0
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1660105788
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1660105787}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 833089308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1660105789
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1660105787}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 231f88f07853923478fa67f044c31d36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.EnvironmentZone
-  _overrideTemperature: 1
-  _temperature: 0
-  _overrideBrightness: 1
-  _brightness: 3
-  _priority: 1
-  _center: {x: 0, y: 40, z: 0}
-  _size: {x: 367.69553, y: 180, z: 367.69553}
 --- !u!1001 &1662036610
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -122831,57 +122129,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 405382, guid: 780bc58852e53a34784cfcb8d82264af, type: 3}
   m_PrefabInstance: {fileID: 1670573308}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1670910231
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1670910232}
-  - component: {fileID: 1670910233}
-  m_Layer: 0
-  m_Name: Env_Normal_12
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1670910232
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1670910231}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.55557024, z: 0, w: 0.8314696}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 833089308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1670910233
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1670910231}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 231f88f07853923478fa67f044c31d36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.EnvironmentZone
-  _overrideTemperature: 1
-  _temperature: 0
-  _overrideBrightness: 1
-  _brightness: 3
-  _priority: 1
-  _center: {x: 0, y: 40, z: 0}
-  _size: {x: 367.69553, y: 180, z: 367.69553}
 --- !u!1001 &1671203333
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -123563,6 +122810,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.EnvironmentManager
   _defaultTemperature: 0
   _defaultBrightness: 3
+  _darkenAtNight: 1
+  _nightBrightness: 2
   _checkInterval: 0.1
 --- !u!4 &1682425346
 Transform:
@@ -124274,9 +123523,13 @@ MonoBehaviour:
   _temperature: 2
   _overrideBrightness: 1
   _brightness: 2
+  _keepBrightnessAtNight: 0
   _priority: 0
+  _shape: 0
   _center: {x: 465, y: 40, z: 465}
   _size: {x: 930, y: 180, z: 930}
+  _radius: 10
+  _height: 10
 --- !u!1001 &1692244643
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -141820,57 +141073,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 417216, guid: 2cf48913701c4ad46a9aff440e66546e, type: 3}
   m_PrefabInstance: {fileID: 1935352710}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1941359105
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1941359106}
-  - component: {fileID: 1941359107}
-  m_Layer: 0
-  m_Name: Env_Normal_4
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1941359106
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1941359105}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.19509034, z: 0, w: 0.9807853}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 833089308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1941359107
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1941359105}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 231f88f07853923478fa67f044c31d36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.EnvironmentZone
-  _overrideTemperature: 1
-  _temperature: 0
-  _overrideBrightness: 1
-  _brightness: 3
-  _priority: 1
-  _center: {x: 0, y: 40, z: 0}
-  _size: {x: 367.69553, y: 180, z: 367.69553}
 --- !u!1 &1944500437
 GameObject:
   m_ObjectHideFlags: 0
