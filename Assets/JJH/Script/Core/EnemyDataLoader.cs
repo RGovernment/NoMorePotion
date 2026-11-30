@@ -44,11 +44,6 @@ public class EnemyDataLoader : MonoBehaviour
         ResourceLoad();
     }
 
-    public void Start()
-    {
-        
-    }
-
     public void ResourceLoad()
     {
         string normalData = "", bossData = "", localizationData = "", skillData = "";

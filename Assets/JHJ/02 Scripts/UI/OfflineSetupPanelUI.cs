@@ -83,10 +83,10 @@ public class OfflineSetupPanelUI : MonoBehaviour
     {
         if (selected < 0)
             return;
-
+        string saveCheck = CommonDataLoader.Instance.LoadMainData("SaveCheck");
         if (slots[selected].HasData)
         {
-            bool ok = await confirmPopup.ShowAsync("기존 저장이 사라집니다.\n새로 시작할까요?");
+            bool ok = await confirmPopup.ShowAsync(saveCheck);
             if (!ok)
                 return;
         }

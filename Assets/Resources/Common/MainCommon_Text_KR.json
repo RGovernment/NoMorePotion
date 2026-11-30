@@ -1,0 +1,10 @@
+[
+  {
+    "Id": "RankConnect",
+    "Description": "불러오는 중..."
+  },
+  {
+    "Id": "RankConnectFail",
+    "Description": "랭킹을 불러오지 못했습니다."
+  }
+]

@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Main Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Main
+  m_TableCollectionNameGuidString: 60dee65a33cd6964d85cddc3fe516064
+  m_Entries:
+  - m_Id: 13503639552
+    m_Key: Mutil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112820563968
+    m_Key: Single
+    m_Metadata:
+      m_Items: []
+  - m_Id: 165165477888
+    m_Key: Option
+    m_Metadata:
+      m_Items: []
+  - m_Id: 223516635136
+    m_Key: GameExit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1569825304576
+    m_Key: ConnectServer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7471563354112
+    m_Key: Edit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7645073321984
+    m_Key: Ranking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014876717056
+    m_Key: Lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8142316449792
+    m_Key: QuickMatch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9496804012032
+    m_Key: Create
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10147659329536
+    m_Key: RoomCount1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10254798630912
+    m_Key: RoomCount2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12492170407936
+    m_Key: CodeButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12800938291200
+    m_Key: Enter Code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13356025065472
+    m_Key: EditNickName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13523625259008
+    m_Key: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13575001288704
+    m_Key: Save
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39531288014848
+    m_Key: "Close\t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13745428443136
+    m_Key: InputPlaceHolder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26090858950656
+    m_Key: RoomTextEmpty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34076725686272
+    m_Key: MaxPlayer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34384654708736
+    m_Key: Private
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34844887298048
+    m_Key: SortInfo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36514182541312
+    m_Key: 1st
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36573636800512
+    m_Key: 2nd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36602095153152
+    m_Key: 3rd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38224686821376
+    m_Key: Rank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38230554652672
+    m_Key: TeamMembers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38231192186880
+    m_Key: ClearDay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38232261734400
+    m_Key: PlayTime
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 7250889537947959633
+  references:
+    version: 2
+    RefIds:
+    - rid: 7250889537947959633
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1795996809743

@@ -1,6 +1,6 @@
 using TMPro;
 using UnityEngine;
-
+using static JJH_Constants;
 public class RankingPodiumSlotUI : MonoBehaviour
 {
     [SerializeField] private GameObject card;
@@ -12,7 +12,11 @@ public class RankingPodiumSlotUI : MonoBehaviour
     public void Show(RankingEntry entry)
     {
         membersText.text = string.Join(", ", entry.Members);
-        dayCountText.text = $"{entry.DayCount}일차 클리어";
+        string dayCount = CommonDataLoader.Instance.LoadMainData("DayCount");
+        string dayCountChange = dayCount.Replace($"[{NUMBER}]", $"{entry.DayCount}");
+
+        dayCountText.text = dayCountChange;
+
         timeText.text = TimeFormat.ToPlayTime(entry.PlayTime);
         card.SetActive(true);
     }

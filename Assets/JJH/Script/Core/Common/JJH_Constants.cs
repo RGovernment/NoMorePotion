@@ -13,12 +13,19 @@ public static class JJH_Constants
     public const string PLAYER_TAG = "Player";
     public const string CORE_TAG = "Core";
 
+    // 몬스터 데이터 경로
     public const string ASSET_DATA_PATH = "Monster/";
     public const string MONSTER_DATA = "EnemyData";
     public const string NORMAL_TEXT = "Normal";
     public const string BOSS_TEXT = "Boss";
     public const string TEXT = "Text";
+
+    // 범용 데이터 경로
+    public const string COMMON_STRING_ASSET_DATA_PATH = "Common/";
+    public const string MAIN_COMMON_DATA = "MainCommon";
+
     public const string COUNTRY_KR = "KR";
+    public const string COUNTRY_EN = "EN";
 
 
     // 보스 데이터 호출 상수
@@ -54,4 +61,8 @@ public static class JJH_Constants
     // 로컬라이징 할 경우 그곳으로 이전
     public const string COMBINE_TEXT_KR = "조합";
     public const string COMPOSIT_TEXT_KR = "분해";
+
+    // 범용 호출 상수
+    public const string DESCRIPTION = "Description";
+    public const string NUMBER = "Number";
 }

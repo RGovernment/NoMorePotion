@@ -83,6 +83,6 @@ public class LobbyPanelUI : MonoBehaviour
         }
 
         // 개수표시
-        roomCountText.text = $"방 목록 {rooms.Count}개";
+        roomCountText.text = $"{rooms.Count}";
     }
 }

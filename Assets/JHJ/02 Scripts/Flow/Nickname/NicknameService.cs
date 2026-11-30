@@ -2,6 +2,8 @@ using Photon.Pun;
 using R3;
 using System;
 
+using static JJH_Constants;
+
 /// <summary>
 /// 닉네임 값 보관, 검증, 저장, Photon 닉네임 반영.
 /// </summary>
@@ -45,14 +47,19 @@ public class NicknameService : IDisposable
 
         if (string.IsNullOrEmpty(nick))
         {
-            raiseError("닉네임을 입력하세요.");
+            string nicknameBlank = CommonDataLoader.Instance.LoadMainData("NickNameBlank");
+            raiseError(nicknameBlank);
             return false;
         }
 
         // [임시] 닉네임 길이 규칙 확인
         if (nick.Length > NicknameStore.MAX_LENGTH)
         {
-            raiseError($"닉네임 글자 수를 {NicknameStore.MAX_LENGTH}자 이내로 입력하세요.");
+            string nicknameLeng = CommonDataLoader.Instance.LoadMainData("NickNameWarningLeng");
+            string nicknameLengChange = 
+                nicknameLeng.Replace($"[{NUMBER}]", $"{NicknameStore.MAX_LENGTH}");
+
+            raiseError(nicknameLengChange);
             return false;
         }
 
