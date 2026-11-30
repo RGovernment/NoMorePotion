@@ -10,7 +10,7 @@ namespace Enzeun.Runtime
     /// 멀티플레이 : 환경은 각자의 생존 상태에만 영향을 주므로 각 클라이언트가 자기 플레이어만 판정합니다. 네트워크 메시지는 없습니다.
     /// 트리거 이벤트 대신 위치를 주기적으로 검사합니다. 사망, 순간이동, 지역이 꺼질 때 나가는 이벤트를 놓치지 않기 위해서입니다.
     /// 어떤 지역에도 없으면 기본 환경으로 돌아갑니다. 플레이어가 아직 연결되지 않았으면 아무것도 바꾸지 않습니다.
-    /// 밤(TimeManager 의 Night)에는 밝은 지역도 "밤 밝기"(기본 2단계)로 낮춰 판정합니다. 그래서 밤에는 마을에서도 정신력이 줄어듭니다.
+    /// 밤(TimeManager 의 Night)에는 밝은 지역도 "밤 밝기"(기본 2단계)로 낮춰 판정합니다. 단, 밝기를 정한 지역이 "밤에도 밝기 유지"를 켜면(마을 등) 그 지역 밝기를 그대로 씁니다.
     ///
     /// 판정 간격 기본 0.5초 : 환경 효과가 3~5초 주기로 수치를 바꾸므로 진입 후 최대 0.5초 늦어도 체감 차이가 없습니다.
     ///
@@ -110,7 +110,10 @@ namespace Enzeun.Runtime
             BrightnessLevel brightness = brightnessZone != null ? brightnessZone.Brightness : _defaultBrightness;
 
             // 밤이면 밝은 곳도 밤 밝기까지 낮춥니다. (BrightnessLevel 은 값이 클수록 밝음)
-            if (_darkenAtNight && IsNight() && brightness > _nightBrightness)
+            // 밝기를 정한 지역이 "밤에도 밝기 유지"(마을 등)이면 낮추지 않습니다.
+            bool keepAtNight = brightnessZone != null && brightnessZone.KeepsBrightnessAtNight;
+
+            if (_darkenAtNight && !keepAtNight && IsNight() && brightness > _nightBrightness)
             {
                 brightness = _nightBrightness;
             }

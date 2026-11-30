@@ -33,6 +33,10 @@ namespace Enzeun.Runtime
         [SerializeField, LabelText("밝기 환경"), ShowIf(nameof(_overrideBrightness)), BoxGroup("환경")]
         private BrightnessLevel _brightness = BrightnessLevel.Bright;
 
+        // 마을처럼 밤에도 불이 켜져 있는 곳입니다. 켜면 밤이 되어도 이 지역의 밝기를 그대로 씁니다. (EnvironmentManager 의 밤 밝기를 받지 않음)
+        [SerializeField, LabelText("밤에도 밝기 유지"), ShowIf(nameof(_overrideBrightness)), BoxGroup("환경")]
+        private bool _keepBrightnessAtNight;
+
         [SerializeField, LabelText("우선순위"), BoxGroup("겹침 (클수록 우선, 같으면 작은 지역 우선)")]
         private int _priority;
 
@@ -46,6 +50,7 @@ namespace Enzeun.Runtime
         public TemperatureEnvironment Temperature => _temperature;
         public bool OverridesBrightness => _overrideBrightness;
         public BrightnessLevel Brightness => _brightness;
+        public bool KeepsBrightnessAtNight => _keepBrightnessAtNight;
         public int Priority => _priority;
         #endregion
 
