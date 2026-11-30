@@ -102,7 +102,8 @@ public class CombinationController : ItemInventory
                 warningTextToken?.Cancel();
                 warningTextToken = new();
 
-                PotionWarningTextPopup("포션은 분해할 수 없습니다.",
+                PotionWarningTextPopup(
+                    CommonDataLoader.Instance.LoadIngameData("CraftPotionNoSalvage"),
                     warningTextToken.Token).Forget();
 
                 return;
@@ -112,7 +113,8 @@ public class CombinationController : ItemInventory
                 warningTextToken?.Cancel();
                 warningTextToken = new();
 
-                PotionWarningTextPopup("미지의 가루는 분해할 수 없습니다.",
+                PotionWarningTextPopup(
+                    CommonDataLoader.Instance.LoadIngameData("CraftPowderNoSalvage"),
                     warningTextToken.Token).Forget();
 
                 return;
@@ -155,7 +157,8 @@ public class CombinationController : ItemInventory
             warningTextToken?.Cancel();
             warningTextToken = new();
 
-            PotionWarningTextPopup("재료와 포션은 섞을 수 없습니다.",
+            PotionWarningTextPopup(
+                CommonDataLoader.Instance.LoadIngameData("CraftMixed"),
                 warningTextToken.Token).Forget();
 
             Debug.Log("재료와 포션은 섞을 수 없습니다.");
@@ -171,7 +174,8 @@ public class CombinationController : ItemInventory
             warningTextToken?.Cancel();
             warningTextToken = new();
 
-            PotionWarningTextPopup("재료가 부족합니다.",
+            PotionWarningTextPopup(
+                CommonDataLoader.Instance.LoadIngameData("CraftNotEnough"),
                 warningTextToken.Token).Forget();
 
             Debug.Log("재료가 부족합니다.");
@@ -201,7 +205,8 @@ public class CombinationController : ItemInventory
             warningTextToken?.Cancel();
             warningTextToken = new();
 
-            PotionWarningTextPopup("이 조합으로는 만들 수 없습니다.",
+            PotionWarningTextPopup(
+                CommonDataLoader.Instance.LoadIngameData("CraftNoRecipe"),
                 warningTextToken.Token).Forget();
 
             Debug.Log("이 조합으로는 만들 수 없습니다.");
@@ -343,18 +348,21 @@ public class CombinationController : ItemInventory
                 case InventoryDenyReason.Full:
                     reasonText = "공용 인벤토리 가득 참";
 
-                    PotionWarningTextPopup("공용 인벤토리가 가득 찼습니다.",
+                    PotionWarningTextPopup(
+                        CommonDataLoader.Instance.LoadIngameData("TeamInventoryFull"),
                         warningTextToken.Token).Forget();
 
                     break;
                 case InventoryDenyReason.Invalid:
                     reasonText = "조합 오류";
-                    PotionWarningTextPopup("이 조합은 불가능합니다.",
+                    PotionWarningTextPopup(
+                        CommonDataLoader.Instance.LoadIngameData("CraftFailed"),
                         warningTextToken.Token).Forget();
                     break;
                 case InventoryDenyReason.NotEnough:
                     reasonText = "재료가 충분치 않음";
-                    PotionWarningTextPopup("조합에 필요한 소재가 부족합니다.",
+                    PotionWarningTextPopup(
+                        CommonDataLoader.Instance.LoadIngameData("CraftFailNotEnough"),
                         warningTextToken.Token).Forget();
                     break;
                 default:
@@ -394,18 +402,21 @@ public class CombinationController : ItemInventory
                 case InventoryDenyReason.Full:
                     reasonText = "공용 인벤토리 가득 참";
 
-                    PotionWarningTextPopup("공용 인벤토리가 가득 찼습니다.",
+                    PotionWarningTextPopup(
+                        CommonDataLoader.Instance.LoadIngameData("TeamInventoryFull"),
                         warningTextToken.Token).Forget();
 
                     break;
                 case InventoryDenyReason.Invalid:
                     reasonText = "재료가 아님";
-                    PotionWarningTextPopup("재료만 분해할 수 있습니다.",
+                    PotionWarningTextPopup(
+                        CommonDataLoader.Instance.LoadIngameData("SalvageOnlyMaterial"),
                         warningTextToken.Token).Forget();
                     break;
                 case InventoryDenyReason.NotEnough:
                     reasonText = "재료가 충분치 않음";
-                    PotionWarningTextPopup("분해할 재료가 부족합니다.",
+                    PotionWarningTextPopup(
+                        CommonDataLoader.Instance.LoadIngameData("SalvageNotEnough"),
                         warningTextToken.Token).Forget();
                     break;
                 default:
@@ -456,8 +467,10 @@ public class CombinationController : ItemInventory
         }
 
         compositionBtn.image.sprite = btnPressed;
-        sideText.SetText(COMPOSIT_TEXT_KR);
-        combineAndCompositBtnText.SetText(COMPOSIT_TEXT_KR);
+        string compositText = CommonDataLoader.Instance.LoadIngameData("CompositButton");
+
+        sideText.SetText(compositText);
+        combineAndCompositBtnText.SetText(compositText);
 
         combineArrow.SetActive(false);
         combineSuccessText.SetActive(false);
@@ -469,8 +482,9 @@ public class CombinationController : ItemInventory
     public void DecompositionModeReset()
     {
         compositionBtn.image.sprite = btnNormal;
-        combineAndCompositBtnText.SetText(COMBINE_TEXT_KR);
-        sideText.SetText(COMBINE_TEXT_KR);
+        string combineText = CommonDataLoader.Instance.LoadIngameData("CombineButton");
+        combineAndCompositBtnText.SetText(combineText);
+        sideText.SetText(combineText);
 
         compositionArrow.SetActive(false);
 

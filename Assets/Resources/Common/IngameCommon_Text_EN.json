@@ -1,158 +1,184 @@
 [
-  {
-    "Id": "CraftPotionNoSalvage",
-    "Description": "Potions can't be salvaged."
-  },
-  {
-    "Id": "CraftPowderNoSalvage",
-    "Description": "Mysterious Powder can't be salvaged."
-  },
-  {
-    "Id": "CraftMixed",
-    "Description": "Materials and potions can't be mixed."
-  },
-  {
-    "Id": "CraftNotEnough",
-    "Description": "Not enough materials."
-  },
-  {
-    "Id": "CraftNoRecipe",
-    "Description": "Nothing can be crafted from this combination."
-  },
-  {
-    "Id": "TeamInventoryFull",
-    "Description": "The shared inventory is full."
-  },
-  {
-    "Id": "CraftFailed",
-    "Description": "This combination isn't possible."
-  },
-  {
-    "Id": "CraftFailNotEnough",
-    "Description": "Not enough ingredients to craft."
-  },
-  {
-    "Id": "SalvageOnlyMaterial",
-    "Description": "Only materials can be salvaged."
-  },
-  {
-    "Id": "SalvageNotEnough",
-    "Description": "Not enough materials to salvage."
-  },
-  {
-    "Id": "CombineButton",
-    "Description": "Craft"
-  },
-  {
-    "Id": "CompositButton",
-    "Description": "Salvage"
-  },
-  {
-    "Id": "CrystalCore",
-    "Description": "Crystal Orb"
-  },
-  {
-    "Id": "Copied",
-    "Description": "Copied!"
-  },
-  {
-    "Id": "Someone",
-    "Description": "Someone"
-  },
-  {
-    "Id": "AutoSaved",
-    "Description": "Game autosaved."
-  },
-  {
-    "Id": "ResultClear",
-    "Description": "Cleared!"
-  },
-  {
-    "Id": "ResultDefeat",
-    "Description": "Defeat"
-  },
-  {
-    "Id": "DayFormat",
-    "Description": "Day [Number]"
-  },
-  {
-    "Id": "RankSubmitting",
-    "Description": "Submitting to rankings..."
-  },
-  {
-    "Id": "RankSubmitted",
-    "Description": "Added to the rankings!"
-  },
-  {
-    "Id": "RankOffline",
-    "Description": "Rankings aren't recorded in offline mode."
-  },
-  {
-    "Id": "RankSubmitFail",
-    "Description": "Failed to submit to rankings."
-  },
-  {
-    "Id": "RankOnClear",
-    "Description": "Clear the game to get ranked."
-  },
-  {
-    "Id": "UntilNight",
-    "Description": "Until Night"
-  },
-  {
-    "Id": "UntilDay",
-    "Description": "Until Day"
-  },
-  {
-    "Id": "NickNameLimit",
-    "Description": "Max [Number] characters"
-  },
-  {
-    "Id": "ReadyCancel",
-    "Description": "Cancel Ready"
-  },
-  {
-    "Id": "Ready",
-    "Description": "Ready"
-  },
-  {
-    "Id": "RoomWaiting",
-    "Description": "Waiting"
-  },
-  {
-    "Id": "RoomPlaying",
-    "Description": "In Game"
-  },
-  {
-    "Id": "RoomFull",
-    "Description": "Full"
-  },
-  {
-    "Id": "ConfirmToTitle",
-    "Description": "Return to the title screen?"
-  },
-  {
-    "Id": "ConfirmLeaveUnsaved",
-    "Description": "Progress since your last save will be lost.\nLeave the game?"
-  },
-  {
-    "Id": "ConfirmQuitToTitle",
-    "Description": "Quit the game and return to the title screen?"
-  },
-  {
-    "Id": "ConfirmLeaveToLobby",
-    "Description": "Leave the game and return to the lobby?"
-  },
-  {
-    "Id": "SaveStateUnknown",
-    "Description": "Save status unavailable"
-  },
-  {
-    "Id": "TimeSeconds",
-    "Description": "[Time]s"
-  },
-  {
-    "Id": "VoteRequest",
-    "Description": "[Name] wants to travel to the Demon King's Castle."
-  }
+  [
+    {
+      "Id": "CraftPotionNoSalvage",
+      "Description": "Potions can't be salvaged."
+    },
+    {
+      "Id": "CraftPowderNoSalvage",
+      "Description": "Mysterious Powder can't be salvaged."
+    },
+    {
+      "Id": "CraftMixed",
+      "Description": "Materials and potions can't be mixed."
+    },
+    {
+      "Id": "CraftNotEnough",
+      "Description": "Not enough materials."
+    },
+    {
+      "Id": "CraftNoRecipe",
+      "Description": "Nothing can be crafted from this combination."
+    },
+    {
+      "Id": "TeamInventoryFull",
+      "Description": "The shared inventory is full."
+    },
+    {
+      "Id": "CraftFailed",
+      "Description": "This combination isn't possible."
+    },
+    {
+      "Id": "CraftFailNotEnough",
+      "Description": "Not enough ingredients to craft."
+    },
+    {
+      "Id": "SalvageOnlyMaterial",
+      "Description": "Only materials can be salvaged."
+    },
+    {
+      "Id": "SalvageNotEnough",
+      "Description": "Not enough materials to salvage."
+    },
+    {
+      "Id": "CombineButton",
+      "Description": "Craft"
+    },
+    {
+      "Id": "CompositButton",
+      "Description": "Salvage"
+    },
+    {
+      "Id": "CrystalCore",
+      "Description": "Crystal Orb"
+    },
+    {
+      "Id": "Copied",
+      "Description": "Copied!"
+    },
+    {
+      "Id": "Someone",
+      "Description": "Someone"
+    },
+    {
+      "Id": "AutoSaved",
+      "Description": "Game autosaved."
+    },
+    {
+      "Id": "ResultClear",
+      "Description": "Cleared!"
+    },
+    {
+      "Id": "ResultDefeat",
+      "Description": "Defeat"
+    },
+    {
+      "Id": "DayFormat",
+      "Description": "Day [Number]"
+    },
+    {
+      "Id": "Pending",
+      "Description": "Submitting to rankings..."
+    },
+    {
+      "Id": "Submitted",
+      "Description": "Added to the rankings!"
+    },
+    {
+      "Id": "Offline",
+      "Description": "Rankings aren't recorded in offline mode."
+    },
+    {
+      "Id": "Failed",
+      "Description": "Failed to submit to rankings."
+    },
+    {
+      "Id": "NotEligible",
+      "Description": "Clear the game to get ranked."
+    },
+    {
+      "Id": "UntilNight",
+      "Description": "Until Night"
+    },
+    {
+      "Id": "UntilDay",
+      "Description": "Until Day"
+    },
+    {
+      "Id": "NickNameLimit",
+      "Description": "Max [Number] characters"
+    },
+    {
+      "Id": "ReadyCancel",
+      "Description": "Cancel Ready"
+    },
+    {
+      "Id": "Ready",
+      "Description": "Ready"
+    },
+    {
+      "Id": "RoomWaiting",
+      "Description": "Waiting"
+    },
+    {
+      "Id": "RoomPlaying",
+      "Description": "In Game"
+    },
+    {
+      "Id": "RoomFull",
+      "Description": "Full"
+    },
+    {
+      "Id": "ConfirmToTitle",
+      "Description": "Return to the title screen?"
+    },
+    {
+      "Id": "ConfirmLeaveUnsaved",
+      "Description": "Progress since your last save will be lost.\nLeave the game?"
+    },
+    {
+      "Id": "ConfirmQuitToTitle",
+      "Description": "Quit the game and return to the title screen?"
+    },
+    {
+      "Id": "ConfirmLeaveToLobby",
+      "Description": "Leave the game and return to the lobby?"
+    },
+    {
+      "Id": "ActiveTutorial",
+      "Description": "Would you like to play the tutorial?"
+    },
+    {
+      "Id": "ExitGameText",
+      "Description": "Quit the game?"
+    },
+    {
+      "Id": "SaveStateUnknown",
+      "Description": "Save status unavailable"
+    },
+    {
+      "Id": "SaveComplateState",
+      "Description": "Game saved!"
+    },
+    {
+      "Id": "SaveBlockedAtNightState",
+      "Description": "You can't save at night."
+    },
+    {
+      "Id": "SaveBlockedAtNightContinueState",
+      "Description": "You can't save at night.\n(Last save: Day [Number], daytime)"
+    },
+    {
+      "Id": "SaveFailState",
+      "Description": "Failed to save."
+    },
+    {
+      "Id": "TimeSeconds",
+      "Description": "[Time]s"
+    },
+    {
+      "Id": "VoteRequest",
+      "Description": "[Name] wants to travel to the Demon King's Castle."
+    }
+  ]
 ]

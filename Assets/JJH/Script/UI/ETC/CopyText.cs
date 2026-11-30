@@ -23,7 +23,8 @@ public class CopyText : MonoBehaviour
             null,
             out Vector2 localPoint
         );
-        saveText.leftText = "복사되었습니다!";
+
+        saveText.leftText = CommonDataLoader.Instance.LoadIngameData("Copied");
 
         if (Time.unscaledTime < nextNoticeTime) return;
         nextNoticeTime = Time.unscaledTime + copyNoticeCooldown;

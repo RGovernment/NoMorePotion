@@ -12479,7 +12479,7 @@ MonoBehaviour:
   leftSlot: {fileID: 6915573545131833488}
   rightSlot: {fileID: 5236363090731897316}
   resultSlot: {fileID: 4976455802651997030}
-  sideText: {fileID: 0}
+  sideText: {fileID: 4736937172539229346}
   WarningText: {fileID: 6043429315390881631}
   successPerText: {fileID: 8981749171509048385}
   combineArrow: {fileID: 6536088024537095345}
