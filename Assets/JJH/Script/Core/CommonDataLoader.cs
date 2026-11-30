@@ -11,9 +11,13 @@ public class CommonDataLoader : MonoBehaviour
 
     private Dictionary<string, CommonStringData> MainStringData;
     private Dictionary<string, CommonStringData> TooltipStringData;
+    private Dictionary<string, CommonStringData> SystemStringData;
+    private Dictionary<string, CommonStringData> IngameStringData;
 
     public List<CommonStringData> MainStringDataList;
     public List<CommonStringData> TooltipStringDataList;
+    public List<CommonStringData> SystemStringDataList;
+    public List<CommonStringData> IngameStringDataList;
 
     public void Awake()
     {
@@ -27,15 +31,19 @@ public class CommonDataLoader : MonoBehaviour
 
         MainStringData = new();
         MainStringDataList = new();
-        TooltipStringData  = new();
+        TooltipStringData = new();
         TooltipStringDataList = new();
+        SystemStringData = new();
+        SystemStringDataList = new();
+        IngameStringData = new();
+        IngameStringDataList = new();
 
         ResourceLoad();
     }
 
     public void ResourceLoad()
     {
-        string mainData = "";
+        string mainData = "", tooltipData = "", systemData = "", ingameData ="";
 
         // 이후 옵션에서 받아 설정할 것 
         string nowCont = COUNTRY_KR;
@@ -43,7 +51,9 @@ public class CommonDataLoader : MonoBehaviour
         try
         {
             mainData = Resources.Load<TextAsset>($"{COMMON_STRING_ASSET_DATA_PATH}{MAIN_COMMON_DATA}_{TEXT}_{nowCont}").text;
-            mainData = Resources.Load<TextAsset>($"{COMMON_STRING_ASSET_DATA_PATH}{TOOLTIP_COMMON_DATA}_{TEXT}_{nowCont}").text;
+            tooltipData = Resources.Load<TextAsset>($"{COMMON_STRING_ASSET_DATA_PATH}{TOOLTIP_COMMON_DATA}_{TEXT}_{nowCont}").text;
+            systemData = Resources.Load<TextAsset>($"{COMMON_STRING_ASSET_DATA_PATH}{SYSTEM_COMMON_DATA}_{TEXT}_{nowCont}").text;
+            ingameData = Resources.Load<TextAsset>($"{COMMON_STRING_ASSET_DATA_PATH}{INGAME_COMMON_DATA}_{TEXT}_{nowCont}").text;
         }
         catch (Exception e)
         {
@@ -54,11 +64,15 @@ public class CommonDataLoader : MonoBehaviour
         {
             // 리스트 변환
             MainStringDataList = JsonConvert.DeserializeObject<List<CommonStringData>>(mainData);
-            TooltipStringDataList = JsonConvert.DeserializeObject<List<CommonStringData>>(mainData);
+            TooltipStringDataList = JsonConvert.DeserializeObject<List<CommonStringData>>(tooltipData);
+            SystemStringDataList = JsonConvert.DeserializeObject<List<CommonStringData>>(systemData);
+            IngameStringDataList = JsonConvert.DeserializeObject<List<CommonStringData>>(ingameData);
 
             // 딕셔너리 가공
             MainStringData = MainStringDataList?.ToDictionary(x => x.Id) ?? new Dictionary<string, CommonStringData>();
             TooltipStringData = TooltipStringDataList?.ToDictionary(x => x.Id) ?? new Dictionary<string, CommonStringData>();
+            SystemStringData = SystemStringDataList?.ToDictionary(x => x.Id) ?? new Dictionary<string, CommonStringData>();
+            IngameStringData = IngameStringDataList?.ToDictionary(x => x.Id) ?? new Dictionary<string, CommonStringData>();
         }
         catch (JsonException jsonEx)
         {
@@ -102,6 +116,22 @@ public class CommonDataLoader : MonoBehaviour
     public string LoadTooltipData(string id)
     {
         if (TooltipStringData.TryGetValue(id, out CommonStringData data))
+            return data.Description;
+        else
+        {
+            Debug.LogWarning("[DataLoad] 현재 언어에 해당하는 ID가 존재하지 않음.");
+            return "";
+        }
+    }
+
+    /// <summary>
+    /// 툴팁 데이터 호출
+    /// </summary>
+    /// <param name="id">호출하는 데이터 string</param>
+    /// <returns>호출된 데이터 Desc</returns>
+    public string LoadSystemData(string id)
+    {
+        if (SystemStringData.TryGetValue(id, out CommonStringData data))
             return data.Description;
         else
         {

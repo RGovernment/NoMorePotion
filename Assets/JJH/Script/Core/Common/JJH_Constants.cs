@@ -24,6 +24,8 @@ public static class JJH_Constants
     public const string COMMON_STRING_ASSET_DATA_PATH = "Common/";
     public const string MAIN_COMMON_DATA = "MainCommon";
     public const string TOOLTIP_COMMON_DATA = "TooltipCommon";
+    public const string SYSTEM_COMMON_DATA = "SystemCommon";
+    public const string INGAME_COMMON_DATA = "IngameCommon";
 
     public const string COUNTRY_KR = "KR";
     public const string COUNTRY_EN = "EN";
@@ -68,4 +70,5 @@ public static class JJH_Constants
     public const string NUMBER = "Number";
     public const string TIME = "Time";
     public const string VALUE = "Value";
+    public const string NAME = "Name";
 }

@@ -1,3 +1,4 @@
+using Borodar.FarlandSkies.LowPoly;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Enzeun.Runtime;
@@ -21,6 +22,7 @@ public class CombinationController : ItemInventory
     [SF] private CombineSlot resultSlot;
 
     [Header("텍스트")]
+    [SF] private TextMeshProUGUI sideText;
     [SF] private TextMeshProUGUI WarningText;
     [SF] private TextMeshProUGUI successPerText;
 
@@ -454,6 +456,7 @@ public class CombinationController : ItemInventory
         }
 
         compositionBtn.image.sprite = btnPressed;
+        sideText.SetText(COMPOSIT_TEXT_KR);
         combineAndCompositBtnText.SetText(COMPOSIT_TEXT_KR);
 
         combineArrow.SetActive(false);
@@ -467,6 +470,7 @@ public class CombinationController : ItemInventory
     {
         compositionBtn.image.sprite = btnNormal;
         combineAndCompositBtnText.SetText(COMBINE_TEXT_KR);
+        sideText.SetText(COMBINE_TEXT_KR);
 
         compositionArrow.SetActive(false);
 

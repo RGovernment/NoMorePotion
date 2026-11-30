@@ -1,0 +1,158 @@
+[
+  {
+    "Id": "CraftPotionNoSalvage",
+    "Description": "포션은 분해할 수 없습니다."
+  },
+  {
+    "Id": "CraftPowderNoSalvage",
+    "Description": "미지의 가루는 분해할 수 없습니다."
+  },
+  {
+    "Id": "CraftMixed",
+    "Description": "재료와 포션은 섞을 수 없습니다."
+  },
+  {
+    "Id": "CraftNotEnough",
+    "Description": "재료가 부족합니다."
+  },
+  {
+    "Id": "CraftNoRecipe",
+    "Description": "이 조합으로는 만들 수 없습니다."
+  },
+  {
+    "Id": "TeamInventoryFull",
+    "Description": "공용 인벤토리가 가득 찼습니다."
+  },
+  {
+    "Id": "CraftFailed",
+    "Description": "이 조합은 불가능합니다."
+  },
+  {
+    "Id": "CraftFailNotEnough",
+    "Description": "조합에 필요한 소재가 부족합니다."
+  },
+  {
+    "Id": "SalvageOnlyMaterial",
+    "Description": "재료만 분해할 수 있습니다."
+  },
+  {
+    "Id": "SalvageNotEnough",
+    "Description": "분해할 재료가 부족합니다."
+  },
+  {
+    "Id": "CombineButton",
+    "Description": "조합"
+  },
+  {
+    "Id": "CompositButton",
+    "Description": "분해"
+  },
+  {
+    "Id": "CrystalCore",
+    "Description": "수정 구슬"
+  },
+  {
+    "Id": "Copied",
+    "Description": "복사되었습니다!"
+  },
+  {
+    "Id": "Someone",
+    "Description": "누군가"
+  },
+  {
+    "Id": "AutoSaved",
+    "Description": "자동 저장되었습니다."
+  },
+  {
+    "Id": "ResultClear",
+    "Description": "클리어!"
+  },
+  {
+    "Id": "ResultDefeat",
+    "Description": "패배"
+  },
+  {
+    "Id": "DayFormat",
+    "Description": "[Number]일차"
+  },
+  {
+    "Id": "RankSubmitting",
+    "Description": "랭킹 등록 중..."
+  },
+  {
+    "Id": "RankSubmitted",
+    "Description": "랭킹에 등록되었습니다!"
+  },
+  {
+    "Id": "RankOffline",
+    "Description": "오프라인 모드에서는 랭킹에 등록되지 않습니다"
+  },
+  {
+    "Id": "RankSubmitFail",
+    "Description": "랭킹 등록에 실패했습니다."
+  },
+  {
+    "Id": "RankOnClear",
+    "Description": "클리어 시 랭킹에 등록됩니다"
+  },
+  {
+    "Id": "UntilNight",
+    "Description": "밤까지"
+  },
+  {
+    "Id": "UntilDay",
+    "Description": "낮까지"
+  },
+  {
+    "Id": "NickNameLimit",
+    "Description": "[Number]자 이내"
+  },
+  {
+    "Id": "ReadyCancel",
+    "Description": "준비 취소"
+  },
+  {
+    "Id": "Ready",
+    "Description": "준비"
+  },
+  {
+    "Id": "RoomWaiting",
+    "Description": "대기 중"
+  },
+  {
+    "Id": "RoomPlaying",
+    "Description": "게임 중"
+  },
+  {
+    "Id": "RoomFull",
+    "Description": "가득 참"
+  },
+  {
+    "Id": "ConfirmToTitle",
+    "Description": "타이틀로 돌아가시겠습니까?"
+  },
+  {
+    "Id": "ConfirmLeaveUnsaved",
+    "Description": "마지막 저장 이후의 진행은 사라집니다.\n게임을 나가시겠습니까?"
+  },
+  {
+    "Id": "ConfirmQuitToTitle",
+    "Description": "게임을 종료하고 타이틀로 돌아가시겠습니까?"
+  },
+  {
+    "Id": "ConfirmLeaveToLobby",
+    "Description": "게임을 나가 로비로 돌아가시겠습니까?"
+  },
+  {
+    "Id": "SaveStateUnknown",
+    "Description": "저장상태 확인불가"
+  },
+  {
+    "Id": "TimeSeconds",
+    "Description": "[Time]초"
+  },
+  {
+    "Id": "VoteRequest",
+    "Description": "[Name]님이 마왕성 이동을 요청했어요"
+  }
+]

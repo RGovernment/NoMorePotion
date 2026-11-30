@@ -1,0 +1,74 @@
+[
+  {
+    "Id": "RoomJoined",
+    "Description": "You joined the room."
+  },
+  {
+    "Id": "PlayerJoined",
+    "Description": "[Name] joined the room."
+  },
+  {
+    "Id": "PlayerLeft",
+    "Description": "[Name] left the room."
+  },
+  {
+    "Id": "MasterChanged",
+    "Description": "[Name] is now the host."
+  },
+  {
+    "Id": "ChatTooFast",
+    "Description": "You're sending messages too fast."
+  },
+
+  {
+    "Id": "AllBossCleared",
+    "Description": "All area bosses defeated! When you're ready, head to the Crystal Orb to travel to the Demon King's Castle!"
+  },
+  {
+    "Id": "AllReturnedToTown",
+    "Description": "Everyone has returned to town. Get ready, then use the Crystal Orb to head to the Demon King's Castle again!"
+  },
+  {
+    "Id": "RetryLater",
+    "Description": "Please try again later."
+  },
+
+  {
+    "Id": "VoteBlockedBossRemain",
+    "Description": "There are still area bosses left."
+  },
+  {
+    "Id": "VoteBlockedInProgress",
+    "Description": "A vote is already in progress."
+  },
+  {
+    "Id": "VoteBlockedDead",
+    "Description": "You can request after you revive."
+  },
+
+  {
+    "Id": "VotePassed",
+    "Description": "Everyone agreed. Heading to the Demon King's Castle."
+  },
+  {
+    "Id": "VotePlayerChanged",
+    "Description": "The vote was canceled because the party changed."
+  },
+  {
+    "Id": "VoteRejected",
+    "Description": "[Name] declined."
+  },
+  {
+    "Id": "VoteTimeOut",
+    "Description": "Time ran out to respond."
+  },
+  {
+    "Id": "VoteDead",
+    "Description": "The vote was canceled because [Name] went down."
+  },
+
+  {
+    "Id": "PackMaterialFull",
+    "Description": "You can't carry any more [Name]."
+  }
+]

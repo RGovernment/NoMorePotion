@@ -1,0 +1,74 @@
+[
+  {
+    "Id": "RoomJoined",
+    "Description": "방에 입장했습니다"
+  },
+  {
+    "Id": "PlayerJoined",
+    "Description": "[Name]님이 입장했습니다"
+  },
+  {
+    "Id": "PlayerLeft",
+    "Description": "[Name]님이 나갔습니다"
+  },
+  {
+    "Id": "MasterChanged",
+    "Description": "[Name]님이 방장이 되었습니다"
+  },
+  {
+    "Id": "ChatTooFast",
+    "Description": "너무 빠르게 보내고 있어요"
+  },
+
+  {
+    "Id": "AllBossCleared",
+    "Description": "모든 지역 보스를 처치했어요! 마왕성으로 갈 준비가 끝나면 수정구슬로 가보세요!"
+  },
+  {
+    "Id": "AllReturnedToTown",
+    "Description": "모두 마을로 돌아왔어요. 다시 준비해서 수정구슬을 통해 마왕성으로 이동해봐요!"
+  },
+  {
+    "Id": "RetryLater",
+    "Description": "잠시 후 다시 시도해주세요."
+  },
+
+  {
+    "Id": "VoteBlockedBossRemain",
+    "Description": "아직 남은 지역보스가 있어요"
+  },
+  {
+    "Id": "VoteBlockedInProgress",
+    "Description": "이미 진행중이에요"
+  },
+  {
+    "Id": "VoteBlockedDead",
+    "Description": "부활 후 요청가능해요"
+  },
+
+  {
+    "Id": "VotePassed",
+    "Description": "모두 동의했어요. 마왕성으로 이동해요"
+  },
+  {
+    "Id": "VotePlayerChanged",
+    "Description": "인원이 바뀌어 투표가 취소됐어요"
+  },
+  {
+    "Id": "VoteRejected",
+    "Description": "[Name]님이 거절했어요"
+  },
+  {
+    "Id": "VoteTimeOut",
+    "Description": "응답 시간이 지났어요"
+  },
+  {
+    "Id": "VoteDead",
+    "Description": "[Name]님이 쓰러져 투표가 취소됐어요"
+  },
+
+  {
+    "Id": "PackMaterialFull",
+    "Description": "[Name]을(를) 더 이상 담을 수 없어요"
+  }
+]
