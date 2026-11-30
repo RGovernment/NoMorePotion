@@ -3,7 +3,7 @@ using UnityEngine;
 public class NicknameStore
 {
     private const string NICKNAME_KEY = "Nickname";
-    public const int MAX_LENGTH = 10;     // [임시] 글자수 제한(닉네임), 현재 기본 닉네임이 딱 10자
+    public const int MAX_LENGTH = 12;     // 현재는 12자, 한글/영문 너비 기준 제한은 추후 논의필요
 
     public string Load()
     {
