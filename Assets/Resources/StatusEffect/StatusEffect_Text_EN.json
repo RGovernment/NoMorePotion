@@ -1,0 +1,117 @@
+[
+  {
+    "Id": 60001,
+    "Name": "Smarty",
+    "Description": "Removes the chance of brewing a trap potion."
+  },
+  {
+    "Id": 60002,
+    "Name": "Hydrated",
+    "Description": "Has no effect.\nYour voice comes out clearly.\nYou feel good.\nYou drool a lot."
+  },
+  {
+    "Id": 60003,
+    "Name": "Quick Feet",
+    "Description": "Increases move speed."
+  },
+  {
+    "Id": 60004,
+    "Name": "Mighty",
+    "Description": "Increases potion damage."
+  },
+  {
+    "Id": 60005,
+    "Name": "Sturdy",
+    "Description": "Reduces damage taken."
+  },
+  {
+    "Id": 60006,
+    "Name": "Calm",
+    "Description": "Body temp can't rise above 69% for a while."
+  },
+  {
+    "Id": 60007,
+    "Name": "Hot-Blooded",
+    "Description": "Body temp can't drop below 31% for a while."
+  },
+  {
+    "Id": 61001,
+    "Name": "Heatstroke",
+    "Description": "Reduces move speed, and hydration drops 2x faster."
+  },
+  {
+    "Id": 61002,
+    "Name": "Chilled",
+    "Description": "You are incapacitated once every 5 seconds, and satiety drops 2x faster."
+  },
+  {
+    "Id": 61003,
+    "Name": "Confusion",
+    "Description": "Reverses your movement keys and narrows your vision."
+  },
+  {
+    "Id": 61004,
+    "Name": "Thirst",
+    "Description": "Instantly consumes the potion in your hand. If your hand is empty, consumes the next potion the moment it appears."
+  },
+  {
+    "Id": 61005,
+    "Name": "Dehydration",
+    "Description": "Lose health every second."
+  },
+  {
+    "Id": 61006,
+    "Name": "Hunger",
+    "Description": "Consumes the first item in your inventory to fill satiety by 5%.\nTriggers again after 3 seconds if you are still hungry."
+  },
+  {
+    "Id": 61007,
+    "Name": "Starvation",
+    "Description": "Lose health every second."
+  },
+  {
+    "Id": 61008,
+    "Name": "Stuffed",
+    "Description": "Reduces move speed."
+  },
+  {
+    "Id": 61009,
+    "Name": "Drop Dead",
+    "Description": "Confuses you, greatly reduces move speed, and greatly narrows your vision."
+  },
+  {
+    "Id": 61010,
+    "Name": "Dimwit",
+    "Description": "Increases the chance of brewing a trap potion by 50%."
+  },
+  {
+    "Id": 61011,
+    "Name": "Slowpoke",
+    "Description": "Reduces move speed."
+  },
+  {
+    "Id": 61012,
+    "Name": "Weakling",
+    "Description": "Reduces potion damage."
+  },
+  {
+    "Id": 61013,
+    "Name": "Softie",
+    "Description": "Increases damage taken."
+  },
+  {
+    "Id": 61014,
+    "Name": "Huh?",
+    "Description": "5% chance to do the opposite when throwing or drinking a potion."
+  },
+  {
+    "Id": 61015,
+    "Name": "Burn",
+    "Description": "Take fire damage every second."
+  },
+  {
+    "Id": 62001,
+    "Name": "Natural Disaster",
+    "Description": "Reduces move speed. Debuff applied while inside a natural disaster area. (Hidden)"
+  }
+]

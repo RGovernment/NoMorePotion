@@ -15,8 +15,7 @@ MonoBehaviour:
   _potionIcon: {fileID: 21300000, guid: 548e26cce20a9444db116a50c0c49f41, type: 3}
   _potionID: 10025
   _potionName: "\uB2E8\uB2E8 \uD3EC\uC158 (\uC18C)"
-  _potionDesc: "\uC77C\uC815\uC2DC\uAC04 \uBC29\uC5B4\uB825\uC774 \uC99D\uAC00\uD558\uB294
-    \uD3EC\uC158."
+  _potionDesc: "\uC77C\uC815\uC2DC\uAC04 \uBC29\uC5B4\uB825\uC774 \uC99D\uAC00\uD558\uB294 \uD3EC\uC158"
   _potionEffect: "\uBC29\uC5B4\uB825 + 20%\n\uC218\uBD84 + 5%\n\uD3EC\uB9CC\uAC10
     + 5%"
   _potionType: 1
