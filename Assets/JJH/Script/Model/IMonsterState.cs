@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public interface IMonsterState
 {
     public void OnStart();

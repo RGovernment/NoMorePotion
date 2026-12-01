@@ -6,8 +6,10 @@ using System.Linq;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.AI;
+
 using static JJH_Constants;
 using static JJH_Enums;
+
 using SF = UnityEngine.SerializeField;
 
 public class WolfCombat : MonsterCombat

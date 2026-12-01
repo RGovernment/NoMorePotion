@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public class WolfAnimationBridge : MonsterAnimationBridge
 {
     private WolfCombat wolf;

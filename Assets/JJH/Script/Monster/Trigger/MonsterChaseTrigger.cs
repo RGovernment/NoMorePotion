@@ -1,9 +1,10 @@
 using Photon.Pun;
 using System.Collections.Generic;
-using System.Threading;
 using UnityEngine;
+
 using static JJH_Constants;
 using static JJH_Enums;
+
 using SF = UnityEngine.SerializeField;
 
 [RequireComponent(typeof(SphereCollider))]

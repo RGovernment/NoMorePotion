@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using UnityEngine;
 using static JJH_Enums;
 
 public class WolfBoss : BossMonster

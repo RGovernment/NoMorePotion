@@ -6,8 +6,6 @@ using System.Linq;
 using UnityEngine;
 using static JJH_Constants;
 
-using HIn = UnityEngine.HideInInspector;
-
 public class EnemyDataLoader : MonoBehaviour
 {
     public static EnemyDataLoader Instance { get; private set; }
@@ -129,6 +127,8 @@ public class EnemyDataLoader : MonoBehaviour
             // 이외 런타임 에러
             Debug.LogError($"[DataProcessing] 데이터 변환 및 딕셔너리 구성 중 오류 발생: {e.Message}");
         }
+
+        OnReloaded?.Invoke();
     }
     /// <summary>
     /// 몬스터 ID별 스킬 묶음 (SkillNum 순 정렬 + 번호 범위·중복 검사)

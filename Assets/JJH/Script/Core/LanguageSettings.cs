@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 
 public enum GameLanguage
@@ -16,10 +17,14 @@ public static class LanguageSettings
 
     public static GameLanguage Current { get; private set; } = Load();
 
-    /// <summary>지원 언어 개수</summary>
+    /// <summary>
+    /// 지원 언어 개수
+    /// </summary>
     public static int Count => Enum.GetValues(typeof(GameLanguage)).Length;
 
-    /// <summary>리소스 파일 접미사 ("KR", "EN")</summary>
+    /// <summary>
+    /// 리소스 파일 접미사 ("KR", "EN")
+    /// </summary>
     public static string Code => Current.ToString();
 
     public static void Set(GameLanguage language)
@@ -46,9 +51,15 @@ public static class LanguageSettings
                 return (GameLanguage)saved;
         }
 
-        return Application.systemLanguage == SystemLanguage.Korean ? GameLanguage.KR : GameLanguage.EN;
+        return Application.systemLanguage == SystemLanguage.Korean ? 
+            GameLanguage.KR : GameLanguage.EN;
     }
 
+    /// <summary>
+    /// 유니티 Localization 변경용 상수
+    /// </summary>
+    /// <param name="language"></param>
+    /// <returns></returns>
     private static string LocaleCode(GameLanguage language) => language switch
     {
         GameLanguage.KR => "ko-KR",
@@ -56,9 +67,14 @@ public static class LanguageSettings
         _ => "en-US",
     };
 
+    /// <summary>
+    /// 유니티 Localization 변경 함수
+    /// </summary>
     public static void ApplyUnityLocale()
     {
-        var locale = LocalizationSettings.AvailableLocales.GetLocale(LocaleCode(Current));
+        Locale locale = 
+            LocalizationSettings.AvailableLocales.GetLocale(LocaleCode(Current));
+
         if (locale != null)
             LocalizationSettings.SelectedLocale = locale;
     }

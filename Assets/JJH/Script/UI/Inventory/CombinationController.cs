@@ -10,6 +10,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 using static UnityEngine.InputSystem.InputAction;
+
 using SF = UnityEngine.SerializeField;
 public class CombinationController : ItemInventory
 {

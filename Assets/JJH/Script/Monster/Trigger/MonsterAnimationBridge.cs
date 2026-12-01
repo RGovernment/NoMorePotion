@@ -1,4 +1,5 @@
 using UnityEngine;
+
 using static JJH_Constants;
 public class MonsterAnimationBridge : MonoBehaviour
 {

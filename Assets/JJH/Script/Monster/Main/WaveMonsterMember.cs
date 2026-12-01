@@ -1,8 +1,6 @@
 using Photon.Pun;
 using UnityEngine;
 
-using SF = UnityEngine.SerializeField;
-
 public class WaveMonsterMember : MonoBehaviourPun
 {
     private MonsterMove mover;

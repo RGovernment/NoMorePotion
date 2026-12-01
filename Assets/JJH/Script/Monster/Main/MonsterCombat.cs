@@ -3,20 +3,16 @@ using DamageNumbersPro;
 using DG.Tweening;
 using Enzeun.Runtime;
 using Enzeun.SO;
+using MoreMountains.Feedbacks;
 using Photon.Pun;
 using Sirenix.OdinInspector;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using MoreMountains.Feedbacks;
 using UnityEngine;
-
-
 using static CommonStruct;
-using static JJH_Constants;
 using static JJH_Enums;
-
 using SF = UnityEngine.SerializeField;
 
 [RequireComponent(typeof(MonsterAnimationController))]
@@ -148,7 +144,9 @@ public class MonsterCombat : MonoBehaviourPun, IDamageable, IHealable, IPoolable
             statusEffect.OnEffectAdded += ClipSpeedSet;
             statusEffect.OnEffectRemoved += ClipSpeedReset;
         }
-            
+
+        if (EnemyDataLoader.Instance != null)
+            EnemyDataLoader.OnReloaded += NameLocalizationRefresh;
     }
 
     protected virtual void OnDisable()
@@ -170,6 +168,9 @@ public class MonsterCombat : MonoBehaviourPun, IDamageable, IHealable, IPoolable
             statusEffect.OnEffectAdded -= ClipSpeedSet;
             statusEffect.OnEffectRemoved -= ClipSpeedReset;
         }
+
+        if (EnemyDataLoader.Instance != null)
+            EnemyDataLoader.OnReloaded -= NameLocalizationRefresh;
     }
 
     protected void SetData(NormalMonster newData)
@@ -834,6 +835,10 @@ public class MonsterCombat : MonoBehaviourPun, IDamageable, IHealable, IPoolable
     #endregion
 
     #region 기타
+
+    /// <summary>
+    /// 객체를 풀로 반환할 때 상태 초기화
+    /// </summary>
     public void ResetState()
     {
         if (counterEffectObj != null)
@@ -846,5 +851,19 @@ public class MonsterCombat : MonoBehaviourPun, IDamageable, IHealable, IPoolable
 
         mover.EndManualMove();
     }
+
+    private void NameLocalizationRefresh()
+    {
+        if (GetData() is not BossMonster bData) return;
+
+        MonsterTextData textData = EnemyDataLoader.Instance.LoadTextData(bData.Id);
+
+        if (textData != null)
+        {
+            bData.Name = textData.Name;
+            bData.Description = textData.Description;
+        }
+    }
+
     #endregion
 }

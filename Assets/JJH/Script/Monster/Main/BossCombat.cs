@@ -1,13 +1,9 @@
+using Photon.Pun;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using Photon.Pun;
-
-using static JJH_Enums;
-
 using SF = UnityEngine.SerializeField;
-using Photon.Pun.Demo.PunBasics;
 
 public class BossCombat : MonsterCombat
 {
@@ -32,6 +28,7 @@ public class BossCombat : MonsterCombat
     {
         Damaged -= OnBossDamaged;
         Died -= OnBossDied;
+
         SetEngaged(false);
         base.OnDisable();
     }

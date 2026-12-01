@@ -1,8 +1,10 @@
 using Photon.Pun;
 using System.Collections.Generic;
 using UnityEngine;
+
 using static CommonStruct;
 using static JJH_Constants;
+
 using SF = UnityEngine.SerializeField;
 
 [RequireComponent(typeof(Collider))]

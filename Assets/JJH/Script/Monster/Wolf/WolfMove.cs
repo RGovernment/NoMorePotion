@@ -1,6 +1,9 @@
 using UnityEngine;
+
 using static JJH_Enums;
+
 using SF = UnityEngine.SerializeField;
+
 public class WolfMove : MonsterMove
 {
     public WolfPack Pack { get; private set; }
