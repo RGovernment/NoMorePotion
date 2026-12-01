@@ -166,5 +166,13 @@
   {
     "Id": "NoEffect",
     "Description": "효과 없음"
+  },
+  {
+    "Id": "ReturnToVillage",
+    "Description": "마을로 귀환"
+  },
+  {
+    "Id": "ReturnBlockedInCastle",
+    "Description": "마왕성 안에서는 마을로 돌아갈 수 없습니다."
   }
 ]

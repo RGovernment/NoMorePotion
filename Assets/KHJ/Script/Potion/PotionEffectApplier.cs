@@ -150,6 +150,14 @@ namespace Enzeun.Runtime
                         }
                         break;
 
+                    case ReturnToVillagePotionEffect returnToVillage:
+                        // 내 플레이어만 옮긴다. 던진 포션이면 범위 안의 팀원도 각자 자기 기기에서 이 분기를 지나 함께 귀환한다.
+                        if (target.IsLocalPlayer)
+                        {
+                            VillageReturn.TryReturnLocalPlayer(returnToVillage.fadeSeconds);
+                        }
+                        break;
+
                     case WorldObjectDamagePotionEffect worldObjectDamage:
                         if (target.WorldObject != null)
                         {

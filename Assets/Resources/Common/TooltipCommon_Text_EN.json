@@ -166,5 +166,13 @@
   {
     "Id": "NoEffect",
     "Description": "No Effect"
+  },
+  {
+    "Id": "ReturnToVillage",
+    "Description": "Return to Village"
+  },
+  {
+    "Id": "ReturnBlockedInCastle",
+    "Description": "You can't return to the village inside the Demon King's castle."
   }
 ]
