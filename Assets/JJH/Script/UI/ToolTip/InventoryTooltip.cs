@@ -270,6 +270,12 @@ public class InventoryTooltip : MonoBehaviour
                     effectText = $"<color={destroyedObjectColor}>{string.Join(", ", targetParts)}</color>";
                     return (nametext, effectText);
                 }
+            // 현준 수정 : 귀환 포션 (마을로 순간이동)
+            case ReturnToVillagePotionEffect:
+                {
+                    nametext = CommonDataLoader.Instance.LoadTooltipData("ReturnToVillage");
+                    return (nametext, effectText);
+                }
             default:
                 Debug.Log("효과가 없는 포션");
                 return (CommonDataLoader.Instance.LoadTooltipData(TOOLTIP_NO_EFFECT), "");

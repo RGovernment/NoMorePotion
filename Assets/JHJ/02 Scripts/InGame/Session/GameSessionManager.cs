@@ -38,6 +38,9 @@ public class GameSessionManager : MonoBehaviour
     [SerializeField] private Player playerPrefab;
     [SerializeField] private PlayerUIBinding playerBinder;
     [SerializeField] private Transform spawnPoint;
+
+    // 현준 수정 : 귀환 포션(VillageReturn)이 부활과 같은 마을 위치로 보내도록 읽기 전용으로 공개
+    public Transform VillagePoint => spawnPoint != null ? spawnPoint : transform;
     [SerializeField] private RespawnManager respawnManager;
     private GameObject spawnedPlayer;
 
