@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using PhotonPlayer = Photon.Realtime.Player;
+using static JJH_Constants;
 
 public class RoomPanelUI : MonoBehaviour
 {
@@ -126,7 +127,7 @@ public class RoomPanelUI : MonoBehaviour
             colorChecks[i].SetActive(i == myColor);
         }
 
-        string readyText = PlayerProps.IsReady(me) ? "ReadyCancel" : "Ready";
+        string readyText = PlayerProps.IsReady(me) ? INGAME_READY_CANCEL : INGAME_READY;
         readyBtnText.text = CommonDataLoader.Instance.LoadIngameData(readyText);
     }
 }

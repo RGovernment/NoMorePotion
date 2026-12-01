@@ -47,7 +47,7 @@ public class NicknameService : IDisposable
 
         if (string.IsNullOrEmpty(nick))
         {
-            string nicknameBlank = CommonDataLoader.Instance.LoadMainData("NickNameBlank");
+            string nicknameBlank = CommonDataLoader.Instance.LoadMainData(MAIN_NICK_NAME_BLANK);
             raiseError(nicknameBlank);
             return false;
         }
@@ -55,7 +55,7 @@ public class NicknameService : IDisposable
         // [임시] 닉네임 길이 규칙 확인
         if (nick.Length > NicknameStore.MAX_LENGTH)
         {
-            string nicknameLeng = CommonDataLoader.Instance.LoadMainData("NickNameWarningLeng");
+            string nicknameLeng = CommonDataLoader.Instance.LoadMainData(MAIN_NICK_NAME_WARNING_LENG);
             string nicknameLengChange = 
                 nicknameLeng.Replace($"[{NUMBER}]", $"{NicknameStore.MAX_LENGTH}");
 

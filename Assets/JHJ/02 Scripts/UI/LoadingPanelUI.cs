@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static JJH_Constants;
 
 public class LoadingPanelUI : MonoBehaviour
 {
@@ -35,7 +36,7 @@ public class LoadingPanelUI : MonoBehaviour
 
         progress.SetActive(true);
         target = total > 0 ? (float)loaded / total : 0;
-        string readyMent = CommonDataLoader.Instance.LoadMainData("ReadyMent");
+        string readyMent = CommonDataLoader.Instance.LoadMainData(MAIN_READY_MENT);
         statusText.text = $"{readyMent} {loaded} / {total}";
     }
 

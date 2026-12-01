@@ -2,6 +2,7 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 using SF = UnityEngine.SerializeField;
+using static JJH_Constants;
 
 public class OfflineSetupPanelUI : MonoBehaviour
 {
@@ -87,7 +88,7 @@ public class OfflineSetupPanelUI : MonoBehaviour
     {
         if (selected < 0)
             return;
-        string saveCheck = CommonDataLoader.Instance.LoadMainData("SaveCheck");
+        string saveCheck = CommonDataLoader.Instance.LoadMainData(MAIN_SAVE_CHECK);
         if (slots[selected].HasData)
         {
             bool ok = await confirmPopup.ShowAsync(saveCheck);

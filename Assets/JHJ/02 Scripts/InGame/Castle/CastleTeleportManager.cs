@@ -7,6 +7,7 @@ using Hashtable = ExitGames.Client.Photon.Hashtable;
 using PhotonPlayer = Photon.Realtime.Player;
 using Cysharp.Threading.Tasks;
 using MoreMountains.Tools;
+using static JJH_Constants;
 
 public class CastleTeleportManager : MonoBehaviourPunCallbacks
 {
@@ -321,7 +322,7 @@ public class CastleTeleportManager : MonoBehaviourPunCallbacks
         PhotonPlayer requester = PhotonNetwork.CurrentRoom.GetPlayer(requesterActor);
         
         string requesterName = requester != null ? requester.NickName :
-            CommonDataLoader.Instance.LoadIngameData("Someone");
+            CommonDataLoader.Instance.LoadIngameData(INGAME_SOMEONE);
 
         isVoteOpen = true;
         this.deadline = deadline;

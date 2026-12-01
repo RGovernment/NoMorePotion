@@ -44,7 +44,7 @@ public class TimeHUDUI : MonoBehaviour
         }
 
         timeManager.DayCount.Subscribe(day => {
-            string dayString = CommonDataLoader.Instance.LoadIngameData("DayFormat");
+            string dayString = CommonDataLoader.Instance.LoadIngameData(INGAME_DAY_FORMAT);
             string dayStringChange = dayString.Replace($"[{NUMBER}]", $"{day}");
             dayText.SetText(dayStringChange);
         }).AddTo(this);
@@ -53,7 +53,7 @@ public class TimeHUDUI : MonoBehaviour
         {
             bool isDay = phase == TimePhase.Day;
 
-            string phaseString = isDay ? "UntilNight" : "UntilDay";
+            string phaseString = isDay ? INGAME_UNTIL_NIGHT : INGAME_UNTIL_DAY;
             phaseLabelText.text = CommonDataLoader.Instance.LoadIngameData(phaseString);
 
             clockFill.color = isDay ? dayColor : nightColor;
@@ -79,14 +79,14 @@ public class TimeHUDUI : MonoBehaviour
 
     private void TextUpdate()
     {
-        string dayString = CommonDataLoader.Instance.LoadIngameData("DayFormat");
+        string dayString = CommonDataLoader.Instance.LoadIngameData(INGAME_DAY_FORMAT);
         string dayStringChange = 
             dayString.Replace($"[{NUMBER}]", $"{timeManager.DayCount.CurrentValue}");
         dayText.SetText(dayStringChange);
 
         bool isDay = timeManager.Phase.CurrentValue == TimePhase.Day;
 
-        string phaseString = isDay ? "UntilNight" : "UntilDay";
+        string phaseString = isDay ? INGAME_UNTIL_NIGHT : INGAME_UNTIL_DAY;
         phaseLabelText.text = CommonDataLoader.Instance.LoadIngameData(phaseString);
     }
 }

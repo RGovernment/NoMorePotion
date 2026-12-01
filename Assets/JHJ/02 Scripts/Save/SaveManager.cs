@@ -7,6 +7,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using SF = UnityEngine.SerializeField;
+using static JJH_Constants;
 
 // 세이브 결과
 public enum SaveResult { Saved, BlockedAtNight, Failed }
@@ -326,7 +327,7 @@ public class SaveManager : MonoBehaviour
             Debug.Log($"[SaveManager] 체크포인트 저장 : {lastSavedDay}일차");
 
             NotificationUI
-                .Show(CommonDataLoader.Instance.LoadIngameData("AutoSaved"));
+                .Show(CommonDataLoader.Instance.LoadIngameData(INGAME_AUTO_SAVED));
         }
     }
 

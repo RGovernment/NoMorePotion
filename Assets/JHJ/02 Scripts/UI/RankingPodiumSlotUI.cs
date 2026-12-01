@@ -12,7 +12,7 @@ public class RankingPodiumSlotUI : MonoBehaviour
     public void Show(RankingEntry entry)
     {
         membersText.text = string.Join(", ", entry.Members);
-        string dayCount = CommonDataLoader.Instance.LoadMainData("DayCount");
+        string dayCount = CommonDataLoader.Instance.LoadMainData(MAIN_DAY_COUNT);
         string dayCountChange = dayCount.Replace($"[{NUMBER}]", $"{entry.DayCount}");
 
         dayCountText.text = dayCountChange;

@@ -215,10 +215,10 @@ public class SettingsPopupUI : MonoBehaviour
             return;
         }
 
-        string message = !isInGame ? "ConfirmToTitle"
-                : PhotonNetwork.OfflineMode && SaveSession.HasSlot() ? "ConfirmLeaveUnsaved"
-                : PhotonNetwork.OfflineMode ? "ConfirmQuitToTitle"  // 추후 튜토리얼에서 사용될 예정
-                : "ConfirmLeaveToLobby";
+        string message = !isInGame ? INGAME_CONFIRM_TO_TITLE
+                : PhotonNetwork.OfflineMode && SaveSession.HasSlot() ? INGAME_CONFIRM_LEAVE_UNSAVED
+                : PhotonNetwork.OfflineMode ? INGAME_CONFIRM_QUIT_TO_TITLE  // 추후 튜토리얼에서 사용될 예정
+                : INGAME_CONFIRM_LEAVE_TO_LOBBY;
 
         string messageText = CommonDataLoader.Instance.LoadIngameData(message);
 
@@ -252,7 +252,7 @@ public class SettingsPopupUI : MonoBehaviour
             return;
         }
 
-        if (!await Confirm(CommonDataLoader.Instance.LoadIngameData("ActiveTutorial")))
+        if (!await Confirm(CommonDataLoader.Instance.LoadIngameData(INGAME_ACTIVE_TUTORIAL)))
             return;
 
         Close();
@@ -261,7 +261,7 @@ public class SettingsPopupUI : MonoBehaviour
 
     private async UniTaskVoid QuitFlow()
     {
-        if (!await Confirm(CommonDataLoader.Instance.LoadIngameData("ExitGameText")))
+        if (!await Confirm(CommonDataLoader.Instance.LoadIngameData(INGAME_EXIT_GAME_TEXT)))
             return;
 
         Close();
@@ -290,19 +290,19 @@ public class SettingsPopupUI : MonoBehaviour
 
         SaveResult result = SaveManager.Instance.SaveNow();
 
-        string message = CommonDataLoader.Instance.LoadIngameData("SaveStateUnknown");
+        string message = CommonDataLoader.Instance.LoadIngameData(INGAME_SAVE_STATE_UNKNOWN);
 
         switch (result)
         {
             case SaveResult.Saved:
-                message = CommonDataLoader.Instance.LoadIngameData("SaveComplateState"); 
+                message = CommonDataLoader.Instance.LoadIngameData(INGAME_SAVE_COMPLATE_STATE); 
                 break;
 
             case SaveResult.BlockedAtNight:
                 if (SaveManager.Instance.LastSavedDay > 0)
                 {
                     string nightSave = 
-                        CommonDataLoader.Instance.LoadIngameData("SaveBlockedAtNightState");
+                        CommonDataLoader.Instance.LoadIngameData(INGAME_SAVE_BLOCKED_AT_NIGHT_STATE);
 
                     string nightSaveChange = 
                         nightSave.Replace($"[{NUMBER}]", 
@@ -312,11 +312,11 @@ public class SettingsPopupUI : MonoBehaviour
                 }
                 else
                     message = 
-                        CommonDataLoader.Instance.LoadIngameData("SaveBlockedAtNightState");
+                        CommonDataLoader.Instance.LoadIngameData(INGAME_SAVE_BLOCKED_AT_NIGHT_STATE);
                 break;
 
             case SaveResult.Failed:
-                message = CommonDataLoader.Instance.LoadIngameData("SaveFailState");
+                message = CommonDataLoader.Instance.LoadIngameData(INGAME_SAVE_FAIL_STATE);
                 break;
 
             default:

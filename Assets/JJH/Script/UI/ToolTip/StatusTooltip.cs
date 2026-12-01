@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 using SF = UnityEngine.SerializeField;
+using static JJH_Constants;
 
 public class StatusTooltip : MonoBehaviour
 {
@@ -173,7 +174,7 @@ public class StatusTooltip : MonoBehaviour
                 {
                     string hex = decreaseColor;
 
-                    nametext = CommonDataLoader.Instance.LoadTooltipData("PotionFail");
+                    nametext = CommonDataLoader.Instance.LoadTooltipData(TOOLTIP_POTION_FAIL);
                     effectText = $"<color={hex}>{craftEffect.FailPercent}</color>%";
 
                     return (nametext, effectText);
@@ -207,7 +208,7 @@ public class StatusTooltip : MonoBehaviour
                 }
             default:
                 Debug.Log("효과 없음");
-                return (CommonDataLoader.Instance.LoadTooltipData("NoEffect"), "");
+                return (CommonDataLoader.Instance.LoadTooltipData(TOOLTIP_NO_EFFECT), "");
         }
     }
 
