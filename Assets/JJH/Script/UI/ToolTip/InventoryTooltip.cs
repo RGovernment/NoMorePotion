@@ -103,25 +103,40 @@ public class InventoryTooltip : MonoBehaviour
                     potionEffectList.Add(dummy);
                 }
             }
-            
+            PotionTextData potionData = 
+                ItemDataLoader.Instance.LoadPotionData(potion.potionID);
+            if (potionData == null)
+            {
+                Debug.LogWarning("[Tooltip] 포션 Json 데이터 로드 에러");
+                return;
+            }
+
             //이름
-            name = potion.potionName;
+            name = potionData.Name;
             //설명
-            info = potion.potionDesc;
+            info = potionData.Description;
             // 타입
             type = CommonDataLoader.Instance.LoadTooltipData(potion.potionType.ToString());
         }
         // 재료일 경우
-        else if (dataManager.TryGetMaterialData(item.itemId, out var material))
+        else if (dataManager.TryGetMaterialData(item.itemId, out _))
         {
             // 포션 효과 비활성화
             potionEffectDivideInfo.SetActive(false);
             potionEffect.gameObject.SetActive(false);
 
+            MaterialTextData matData =
+                ItemDataLoader.Instance.LoadMaterialData(item.itemId);
+            if (matData == null)
+            {
+                Debug.LogWarning("[Tooltip] 재료 Json 데이터 로드 에러");
+                return;
+            }
+
             //이름
-            name = material.materialName;
+            name = matData.Name;
             //설명
-            info = material.materialDesc;
+            info = matData.Description;
             // 타입
             type = CommonDataLoader.Instance.LoadTooltipData("Material");
         }
@@ -168,12 +183,16 @@ public class InventoryTooltip : MonoBehaviour
     {
         string nametext = "";
         string effectText = "";
-
+        StatusTextData textData;
         switch (effect)
         {
             case ApplyStatusPotionEffect applyEffect:
-                { 
-                nametext = applyEffect.statusEffect.statusEffectName;
+                {
+                    textData = ItemDataLoader.Instance.LoadStatusData(applyEffect.statusEffect.ID);
+
+                    if (textData == null) return 
+                            (CommonDataLoader.Instance.LoadTooltipData("NoEffect"), "");
+                    nametext = textData.Name;
 
                 string durationText = applyEffect.durationSeconds <= 0 ?
                     CommonDataLoader.Instance.LoadTooltipData("Instance") :

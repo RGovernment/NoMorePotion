@@ -102,10 +102,18 @@ public class StatusTooltip : MonoBehaviour
                 potionEffect.gameObject.SetActive(true);
         }
 
+        StatusTextData textData = ItemDataLoader.Instance.LoadStatusData(item.ID);
+
+        if(textData == null)
+        {
+            Debug.LogWarning("[Tooltip] 스테이터스 Json 데이터 로드 에러");
+            return;
+        }
+
         //이름
-        name = item.statusEffectName;
+        name = textData.Name;
         //설명
-        info = item.statusEffectDesc;
+        info = textData.Description;
         // 타입
         type = CommonDataLoader.Instance.LoadTooltipData(item.statusEffectType.ToString());
 

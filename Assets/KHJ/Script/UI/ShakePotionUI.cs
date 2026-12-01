@@ -169,12 +169,22 @@ public class ShakePotionUI : MonoBehaviour
             // 아이콘이 없는 포션은 sprite 가 비어 있는 Image 가 흰 사각형으로 보이지 않도록 Image 를 끕니다.
             icon.sprite = potion.Data.potionIcon;
             icon.enabled = icon.sprite != null;
-            nameText.SetText(potion.Data.potionName);
+            PotionTextData potData = ItemDataLoader.Instance.LoadPotionData(potion.Data.ID);
+            string potionName = potData != null ? potData.Name : "";
+            nameText.SetText(potionName);
 
             // 함정인지는 Inspect 로만 확인합니다. (IsTrap 같은 실제 값을 직접 읽지 않음) 정상 포션은 키워드 칸을 비웁니다.
             bool isTrap = potion.Inspect(out TrapPotionKeyword keyword);
             trapTagImage.gameObject.SetActive(isTrap);
-            trapText.SetText(isTrap && keyword != null ? string.Format(trapFormat, keyword.KeywordName) : string.Empty);
+            string trapTextData = string.Empty;
+            if (isTrap)
+            {
+                TrapTextData trapData = ItemDataLoader.Instance.LoadTrapData(keyword.ID);
+
+                if (trapData != null)
+                    trapTextData = trapData.Name; 
+            }
+            trapText.SetText(isTrap && keyword != null ? string.Format(trapFormat, trapText) : string.Empty);
 
             if (shown)
             {

@@ -161,6 +161,12 @@ namespace Enzeun.Runtime
                 _shownSeconds = -1;
             }
         }
+
+        public void SetTimeFormat(string timeFormat)
+        {
+            _timeFormat = timeFormat;
+            _shownSeconds = -1; // 갱신용
+        }
         #endregion
 
         #region 툴팁용

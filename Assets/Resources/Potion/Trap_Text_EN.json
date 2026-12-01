@@ -1,0 +1,77 @@
+[
+  {
+    "Id": 50001,
+    "Name": "Dim",
+    "Description": "Sanity - 25%"
+  },
+  {
+    "Id": 50002,
+    "Name": "Dry",
+    "Description": "Hydration - 25%"
+  },
+  {
+    "Id": 50003,
+    "Name": "Queasy",
+    "Description": "Satiety - 25%"
+  },
+  {
+    "Id": 50004,
+    "Name": "Hot",
+    "Description": "Body Temp + 25%"
+  },
+  {
+    "Id": 50005,
+    "Name": "Frozen",
+    "Description": "Body Temp - 25%"
+  },
+  {
+    "Id": 50006,
+    "Name": "Toxic",
+    "Description": "HP - 25%"
+  },
+  {
+    "Id": 50007,
+    "Name": "Explosive",
+    "Description": "Deals area explosion damage\nwhere the potion is drunk or shattered"
+  },
+  {
+    "Id": 50008,
+    "Name": "Healing",
+    "Description": "HP + 25%"
+  },
+  {
+    "Id": 50009,
+    "Name": "Snail",
+    "Description": "Slowpoke debuff 30s (20%)"
+  },
+  {
+    "Id": 50010,
+    "Name": "Rabbit",
+    "Description": "Quick Feet buff 30s (20%)"
+  },
+  {
+    "Id": 50011,
+    "Name": "Hearty",
+    "Description": "Mighty buff 30s (20%)"
+  },
+  {
+    "Id": 50012,
+    "Name": "Feeble",
+    "Description": "Weakling debuff 30s (20%)"
+  },
+  {
+    "Id": 50013,
+    "Name": "Squishy",
+    "Description": "Softie debuff 30s (20%)"
+  },
+  {
+    "Id": 51001,
+    "Name": "Black Hole",
+    "Description": "Summons a black hole."
+  },
+  {
+    "Id": 51002,
+    "Name": "Firestorm",
+    "Description": "Summons a firestorm."
+  }
+]

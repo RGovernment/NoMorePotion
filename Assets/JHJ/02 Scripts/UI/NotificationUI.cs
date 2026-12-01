@@ -112,10 +112,10 @@ public class NotificationUI : MonoBehaviour
             return null;
 
         if (kind == TeamInventoryState.ItemKindMaterial && dataManager.TryGetMaterialData(id, out var materialData))
-            return materialData.materialName;
+            return ItemDataLoader.Instance.LoadMaterialData(id).Name;
 
         if (kind == TeamInventoryState.ItemKindPotion && dataManager.TryGetPotionData(id, out var potionData))
-            return potionData.potionName;
+            return ItemDataLoader.Instance.LoadPotionData(id).Name;
 
         return null;
     }

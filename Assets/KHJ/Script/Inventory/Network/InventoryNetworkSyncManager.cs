@@ -204,11 +204,23 @@ namespace Enzeun.Runtime
             {
                 if (PotionDataManager.Instance.TryGetMaterialData(logMaterialId, out var materialData))
                 {
-                    objName = materialData.materialName;
+                    MaterialTextData matData = 
+                        ItemDataLoader.Instance.LoadMaterialData(logMaterialId);
+
+                    if (matData == null)
+                        objName = "";
+                    else 
+                        objName = matData.Name;
                 }
                 else if (PotionDataManager.Instance.TryGetPotionData(logMaterialId, out var potionData))
                 {
-                    objName = potionData.potionName;
+                    PotionTextData potData =
+                        ItemDataLoader.Instance.LoadPotionData(logMaterialId);
+
+                    if (potData == null)
+                        objName = "";
+                    else
+                        objName = potData.Name;
                 }
             }
             Debug.Log($"[InventoryNetworkSyncManager] : '{objName}'(번호 {logMaterialId}) 아이템을 '{from.Kind}' 에서 '{to.Kind}' 로 옮깁니다. 갯수 : {logCount}개");

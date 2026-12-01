@@ -22,10 +22,17 @@ public static class JJH_Constants
 
     // 범용 데이터 경로
     public const string COMMON_STRING_ASSET_DATA_PATH = "Common/";
+    public const string POTION_STRING_ASSET_DATA_PATH = "Potion/";
+    public const string STATUS_STRING_ASSET_DATA_PATH = "StatusEffect/";
+    public const string MATERIAL_STRING_ASSET_DATA_PATH = "Material/";
     public const string MAIN_COMMON_DATA = "MainCommon";
     public const string TOOLTIP_COMMON_DATA = "TooltipCommon";
     public const string SYSTEM_COMMON_DATA = "SystemCommon";
     public const string INGAME_COMMON_DATA = "IngameCommon";
+    public const string POTION_DATA = "Potion";
+    public const string STATUS_DATA = "StatusEffect";
+    public const string TRAP_DATA = "Trap";
+    
 
     public const string COUNTRY_KR = "KR";
     public const string COUNTRY_EN = "EN";
@@ -71,4 +78,5 @@ public static class JJH_Constants
     public const string TIME = "Time";
     public const string VALUE = "Value";
     public const string NAME = "Name";
+    public const string MATERIAL = "Material";
 }

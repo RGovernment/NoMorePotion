@@ -73,6 +73,7 @@ namespace Enzeun.Runtime
 
             for (int i = 0; i < _slots.Count; i++)
             {
+                _timeFormat = LoadTimeFormat();
                 _slots[i].Initialize(_defaultIcon, _countFormat, _timeFormat);
             }
         }
@@ -82,10 +83,14 @@ namespace Enzeun.Runtime
             _cts = new CancellationTokenSource();
             BindWhenReadyAsync(_cts.Token).Forget();
             TimerLoopAsync(_cts.Token).Forget();
+
+            CommonDataLoader.OnReloaded += RefreshTimeFormat;
         }
 
         private void OnDisable()
         {
+            CommonDataLoader.OnReloaded -= RefreshTimeFormat;
+
             _cts?.Cancel();
             _cts?.Dispose();
             _cts = null;
@@ -273,6 +278,21 @@ namespace Enzeun.Runtime
             }
 
             _hasTimed = false;
+        }
+        #endregion
+        //JJH
+        #region 텍스트 로컬라이징
+        private string LoadTimeFormat()
+        {
+            return CommonDataLoader.Instance.LoadTooltipData("TimeText")
+                .Replace("[Time]", "{0:0}");
+        }
+
+        private void RefreshTimeFormat()
+        {
+            _timeFormat = LoadTimeFormat();
+            foreach (var slot in _slots)
+                slot.SetTimeFormat(_timeFormat);
         }
         #endregion
     }

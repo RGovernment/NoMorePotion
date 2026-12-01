@@ -1,6 +1,6 @@
 using UnityEngine;
 using Enzeun.Runtime;
-using Enzeun.SO;
+using static JJH_Constants;
 
 public class InventoryNoticeRelay : MonoBehaviour
 {
@@ -26,10 +26,10 @@ public class InventoryNoticeRelay : MonoBehaviour
     private void OnPackFull(int materialId)
     {
         string materialName;
-        if (PotionDataManager.Instance != null && PotionDataManager.Instance.TryGetMaterialData(materialId, out MaterialData data))
-            materialName = data.materialName;
+        if (PotionDataManager.Instance != null && PotionDataManager.Instance.TryGetMaterialData(materialId, out _))
+            materialName = ItemDataLoader.Instance.LoadMaterialData(materialId).Name;
         else
-            materialName = CommonDataLoader.Instance.LoadTooltipData("Material");
+            materialName = CommonDataLoader.Instance.LoadTooltipData(MATERIAL);
 
         SystemNotice.Show(SystemNoticeType.PackMaterialFull, materialName);
     }
