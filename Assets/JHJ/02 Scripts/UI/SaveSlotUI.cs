@@ -29,7 +29,7 @@ public class SaveSlotUI : MonoBehaviour
     public void Setup(int slot, Action onChanged)
     {
         this.slot = slot;
-        string slotText = CommonDataLoader.Instance.LoadMainData("SaveSlot");
+        string slotText = CommonDataLoader.Instance.LoadMainData(MAIN_SAVE_SLOT);
         slotNumberText.text = $"{slotText} {slot + 1}";
 
         toggle.onValueChanged.AddListener(_ => onChanged());
@@ -39,9 +39,9 @@ public class SaveSlotUI : MonoBehaviour
     {
         SaveStore.TryLoad(slot, out SaveData loaded);
         Data = loaded;
-        string emptySlotText = CommonDataLoader.Instance.LoadMainData("EmptySaveSlot");
-        string savePlayTimeText = CommonDataLoader.Instance.LoadMainData("SavePlayTime");
-        string saveTimeText = CommonDataLoader.Instance.LoadMainData("SaveTime");
+        string emptySlotText = CommonDataLoader.Instance.LoadMainData(MAIN_EMPTY_SAVE_SLOT);
+        string savePlayTimeText = CommonDataLoader.Instance.LoadMainData(MAIN_SAVE_PLAY_TIME);
+        string saveTimeText = CommonDataLoader.Instance.LoadMainData(MAIN_SAVE_TIME);
         if (!HasData)
         {
             titleText.text = $"{emptySlotText}";
@@ -51,9 +51,9 @@ public class SaveSlotUI : MonoBehaviour
         }
         else
         {
-            string dayText = CommonDataLoader.Instance.LoadMainData("DayCountShort");
+            string dayText = CommonDataLoader.Instance.LoadMainData(MAIN_DAY_COUNT_SHORT);
             string dayTextChange = dayText.Replace($"[{NUMBER}]", $"{Data.Clock.DayCount}");
-            string bossText = CommonDataLoader.Instance.LoadMainData("SaveBossText");
+            string bossText = CommonDataLoader.Instance.LoadMainData(MAIN_SAVE_BOSS_TEXT);
             titleText.text = $"{dayTextChange}";
             detailText.text = $"{bossText} {Data.ClearedBossArea?.Count ?? 0} / 6";
             playTimeText.text = $"{savePlayTimeText}  {TimeFormat.ToPlayTime(Data.Clock.TotalElapsed)}";

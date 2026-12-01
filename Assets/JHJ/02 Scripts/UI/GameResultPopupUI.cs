@@ -63,7 +63,7 @@ public class GameResultPopupUI : MonoBehaviour
     {
         bool isClear = record.Result == GameResult.Clear;
 
-        string resultText = isClear ? "ResultClear" : "ResultDefeat";
+        string resultText = isClear ? INGAME_RESULT_CLEAR : INGAME_RESULT_DEFEAT;
         CommonDataLoader.Instance.LoadIngameData(resultText);
 
         titleText.text = CommonDataLoader.Instance.LoadIngameData(resultText);
@@ -71,7 +71,7 @@ public class GameResultPopupUI : MonoBehaviour
 
         playTimeText.text = TimeFormat.ToPlayTime(record.PlayTime);
 
-        string dayString = CommonDataLoader.Instance.LoadIngameData("DayFormat");
+        string dayString = CommonDataLoader.Instance.LoadIngameData(INGAME_DAY_FORMAT);
         string dayStringChange = dayString.Replace($"[{NUMBER}]", $"{record.DayCount}");
         dayText.SetText(dayStringChange);
 

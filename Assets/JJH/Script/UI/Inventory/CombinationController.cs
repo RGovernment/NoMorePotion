@@ -12,6 +12,7 @@ using UnityEngine.UI;
 using static UnityEngine.InputSystem.InputAction;
 
 using SF = UnityEngine.SerializeField;
+using static JJH_Constants;
 public class CombinationController : ItemInventory
 {
     [Header("슬롯")]
@@ -63,7 +64,7 @@ public class CombinationController : ItemInventory
 
     private void Start()
     {
-        string combineText = CommonDataLoader.Instance.LoadIngameData("CombineButton");
+        string combineText = CommonDataLoader.Instance.LoadIngameData(INGAME_COMBINE_BUTTON);
         combineAndCompositBtnText.SetText(combineText);
         sideText.SetText(combineText);
     }
@@ -108,7 +109,7 @@ public class CombinationController : ItemInventory
                 warningTextToken = new();
 
                 PotionWarningTextPopup(
-                    CommonDataLoader.Instance.LoadIngameData("CraftPotionNoSalvage"),
+                    CommonDataLoader.Instance.LoadIngameData(INGAME_CRAFT_POTION_NO_SALVAGE),
                     warningTextToken.Token).Forget();
 
                 return;
@@ -119,7 +120,7 @@ public class CombinationController : ItemInventory
                 warningTextToken = new();
 
                 PotionWarningTextPopup(
-                    CommonDataLoader.Instance.LoadIngameData("CraftPowderNoSalvage"),
+                    CommonDataLoader.Instance.LoadIngameData(INGAME_CRAFT_POWDER_NO_SALVAGE),
                     warningTextToken.Token).Forget();
 
                 return;
@@ -163,7 +164,7 @@ public class CombinationController : ItemInventory
             warningTextToken = new();
 
             PotionWarningTextPopup(
-                CommonDataLoader.Instance.LoadIngameData("CraftMixed"),
+                CommonDataLoader.Instance.LoadIngameData(INGAME_CRAFT_MIXED),
                 warningTextToken.Token).Forget();
 
             Debug.Log("재료와 포션은 섞을 수 없습니다.");
@@ -180,7 +181,7 @@ public class CombinationController : ItemInventory
             warningTextToken = new();
 
             PotionWarningTextPopup(
-                CommonDataLoader.Instance.LoadIngameData("CraftNotEnough"),
+                CommonDataLoader.Instance.LoadIngameData(INGAME_CRAFT_NOT_ENOUGH),
                 warningTextToken.Token).Forget();
 
             Debug.Log("재료가 부족합니다.");
@@ -211,7 +212,7 @@ public class CombinationController : ItemInventory
             warningTextToken = new();
 
             PotionWarningTextPopup(
-                CommonDataLoader.Instance.LoadIngameData("CraftNoRecipe"),
+                CommonDataLoader.Instance.LoadIngameData(INGAME_CRAFT_NO_RECIPE),
                 warningTextToken.Token).Forget();
 
             Debug.Log("이 조합으로는 만들 수 없습니다.");
@@ -354,20 +355,20 @@ public class CombinationController : ItemInventory
                     reasonText = "공용 인벤토리 가득 참";
 
                     PotionWarningTextPopup(
-                        CommonDataLoader.Instance.LoadIngameData("TeamInventoryFull"),
+                        CommonDataLoader.Instance.LoadIngameData(INGAME_TEAM_INVENTORY_FULL),
                         warningTextToken.Token).Forget();
 
                     break;
                 case InventoryDenyReason.Invalid:
                     reasonText = "조합 오류";
                     PotionWarningTextPopup(
-                        CommonDataLoader.Instance.LoadIngameData("CraftFailed"),
+                        CommonDataLoader.Instance.LoadIngameData(INGAME_CRAFT_FAILED),
                         warningTextToken.Token).Forget();
                     break;
                 case InventoryDenyReason.NotEnough:
                     reasonText = "재료가 충분치 않음";
                     PotionWarningTextPopup(
-                        CommonDataLoader.Instance.LoadIngameData("CraftFailNotEnough"),
+                        CommonDataLoader.Instance.LoadIngameData(INGAME_CRAFT_FAIL_NOT_ENOUGH),
                         warningTextToken.Token).Forget();
                     break;
                 default:
@@ -408,20 +409,20 @@ public class CombinationController : ItemInventory
                     reasonText = "공용 인벤토리 가득 참";
 
                     PotionWarningTextPopup(
-                        CommonDataLoader.Instance.LoadIngameData("TeamInventoryFull"),
+                        CommonDataLoader.Instance.LoadIngameData(INGAME_TEAM_INVENTORY_FULL),
                         warningTextToken.Token).Forget();
 
                     break;
                 case InventoryDenyReason.Invalid:
                     reasonText = "재료가 아님";
                     PotionWarningTextPopup(
-                        CommonDataLoader.Instance.LoadIngameData("SalvageOnlyMaterial"),
+                        CommonDataLoader.Instance.LoadIngameData(INGAME_SALVAGE_ONLY_MATERIAL),
                         warningTextToken.Token).Forget();
                     break;
                 case InventoryDenyReason.NotEnough:
                     reasonText = "재료가 충분치 않음";
                     PotionWarningTextPopup(
-                        CommonDataLoader.Instance.LoadIngameData("SalvageNotEnough"),
+                        CommonDataLoader.Instance.LoadIngameData(INGAME_SALVAGE_NOT_ENOUGH),
                         warningTextToken.Token).Forget();
                     break;
                 default:
@@ -472,7 +473,7 @@ public class CombinationController : ItemInventory
         }
 
         compositionBtn.image.sprite = btnPressed;
-        string compositText = CommonDataLoader.Instance.LoadIngameData("CompositButton");
+        string compositText = CommonDataLoader.Instance.LoadIngameData(INGAME_COMPOSIT_BUTTON);
 
         sideText.SetText(compositText);
         combineAndCompositBtnText.SetText(compositText);
@@ -487,7 +488,7 @@ public class CombinationController : ItemInventory
     public void DecompositionModeReset()
     {
         compositionBtn.image.sprite = btnNormal;
-        string combineText = CommonDataLoader.Instance.LoadIngameData("CombineButton");
+        string combineText = CommonDataLoader.Instance.LoadIngameData(INGAME_COMBINE_BUTTON);
         combineAndCompositBtnText.SetText(combineText);
         sideText.SetText(combineText);
 

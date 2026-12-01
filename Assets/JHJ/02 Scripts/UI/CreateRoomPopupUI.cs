@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static JJH_Constants;
 
 public class CreateRoomPopupUI : MonoBehaviour
 {
@@ -45,7 +46,7 @@ public class CreateRoomPopupUI : MonoBehaviour
     private void BuildPlayerCountOptions()
     {
         List<string> options = new List<string>();
-        string dropdownText = CommonDataLoader.Instance.LoadMainData("RoomCountDropDown");
+        string dropdownText = CommonDataLoader.Instance.LoadMainData(MAIN_ROOM_COUNT_DROP_DOWN);
         for (int i = RoomRules.MIN_PLAYERS; i <= RoomRules.MAX_PLAYERS; i++)
             options.Add($"{i}{dropdownText}");
 

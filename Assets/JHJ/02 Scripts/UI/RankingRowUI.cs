@@ -14,7 +14,7 @@ public class RankingRowUI : MonoBehaviour
 
         rankText.text = rank.ToString();
         membersText.text = string.Join(", ", entry.Members);
-        string dayCount = CommonDataLoader.Instance.LoadMainData("DayCountShort");
+        string dayCount = CommonDataLoader.Instance.LoadMainData(MAIN_DAY_COUNT_SHORT);
         string dayCountChange = dayCount.Replace($"[{NUMBER}]", $"{entry.DayCount}");
         dayText.text = $"{dayCountChange}";
         timeText.text = TimeFormat.ToPlayTime(entry.PlayTime);

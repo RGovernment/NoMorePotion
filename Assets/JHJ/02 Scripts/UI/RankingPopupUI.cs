@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
 using System;
+using static JJH_Constants;
 
 /// <summary>
 /// 로비 랭킹 창. 열 때마다 서버에서 상위 10개 조회
@@ -53,7 +54,7 @@ public class RankingPopupUI : MonoBehaviour
     {
         CancelLoad();
         loadCts = CancellationTokenSource.CreateLinkedTokenSource(this.GetCancellationTokenOnDestroy());
-        string connect = CommonDataLoader.Instance.LoadMainData("RankConnect");
+        string connect = CommonDataLoader.Instance.LoadMainData(MAIN_RANK_CONNECT);
         
 
         ShowMessage(connect);
@@ -69,7 +70,7 @@ public class RankingPopupUI : MonoBehaviour
         }
         catch (Exception e)
         {
-            string fail = CommonDataLoader.Instance.LoadMainData("RankConnectFail");
+            string fail = CommonDataLoader.Instance.LoadMainData(MAIN_RANK_CONNECT_FAIL);
             Debug.LogWarning($"[RankingPopupUI] 랭킹 조회 실패: {e.Message}");
             ShowMessage(fail);
             return;

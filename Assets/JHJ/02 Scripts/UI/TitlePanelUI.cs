@@ -2,6 +2,7 @@ using Cysharp.Threading.Tasks;
 using R3;
 using UnityEngine;
 using UnityEngine.UI;
+using static JJH_Constants;
 public class TitlePanelUI : MonoBehaviour
 {
     [Header("UI")]
@@ -47,8 +48,8 @@ public class TitlePanelUI : MonoBehaviour
 
     private async UniTaskVoid AskTutorialFlow()
     {
-        string tuto1 = CommonDataLoader.Instance.LoadMainData("Tutorial1");
-        string tuto2 = CommonDataLoader.Instance.LoadMainData("Tutorial2");
+        string tuto1 = CommonDataLoader.Instance.LoadMainData(MAIN_TUTORIAL_1);
+        string tuto2 = CommonDataLoader.Instance.LoadMainData(MAIN_TUTORIAL_2);
         bool start = await Confirm(tuto1);
 
         tutorialStore.MarkPrompted();
@@ -61,7 +62,7 @@ public class TitlePanelUI : MonoBehaviour
 
     private async UniTaskVoid QuitFlow()
     {
-        string quick = CommonDataLoader.Instance.LoadMainData("QuickGameText");
+        string quick = CommonDataLoader.Instance.LoadMainData(MAIN_QUICK_GAME_TEXT);
 
         if (await Confirm(quick))
             QuitGame.Quit();

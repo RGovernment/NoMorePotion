@@ -63,7 +63,7 @@ public class TeleportVoteUI : MonoBehaviour
         int remaining = Mathf.Max(0, deadline - PhotonNetwork.ServerTimestamp);
         timerFill.fillAmount = (float)remaining / totalMs;
 
-        string timeString = CommonDataLoader.Instance.LoadIngameData("TimeSeconds");
+        string timeString = CommonDataLoader.Instance.LoadIngameData(INGAME_TIME_SECONDS);
         string timeStringChange = timeString
             .Replace($"[{TIME}]", $"{Mathf.CeilToInt((float)remaining / 1000)}");
 
@@ -97,7 +97,7 @@ public class TeleportVoteUI : MonoBehaviour
         this.deadline = data.deadline;
         totalMs = Mathf.Max(1, deadline - PhotonNetwork.ServerTimestamp);
 
-        string dayString = CommonDataLoader.Instance.LoadIngameData("VoteRequest");
+        string dayString = CommonDataLoader.Instance.LoadIngameData(INGAME_VOTE_REQUEST);
         string dayStringChange = dayString.Replace($"[{NAME}]", $"{data.requester}");
 
         requestText.text = dayStringChange;

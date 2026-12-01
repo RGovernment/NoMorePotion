@@ -4,6 +4,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using static JJH_Constants;
 
 
 namespace Enzeun.Runtime
@@ -284,7 +285,7 @@ namespace Enzeun.Runtime
         #region 텍스트 로컬라이징
         private string LoadTimeFormat()
         {
-            return CommonDataLoader.Instance.LoadTooltipData("TimeText")
+            return CommonDataLoader.Instance.LoadTooltipData(TOOLTIP_TIME_TEXT)
                 .Replace("[Time]", "{0:0}");
         }
 

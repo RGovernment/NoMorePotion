@@ -138,7 +138,7 @@ public class InventoryTooltip : MonoBehaviour
             //설명
             info = matData.Description;
             // 타입
-            type = CommonDataLoader.Instance.LoadTooltipData("Material");
+            type = CommonDataLoader.Instance.LoadTooltipData(MATERIAL);
         }
 
         itemName.SetText(name);
@@ -191,12 +191,12 @@ public class InventoryTooltip : MonoBehaviour
                     textData = ItemDataLoader.Instance.LoadStatusData(applyEffect.statusEffect.ID);
 
                     if (textData == null) return 
-                            (CommonDataLoader.Instance.LoadTooltipData("NoEffect"), "");
+                            (CommonDataLoader.Instance.LoadTooltipData(TOOLTIP_NO_EFFECT), "");
                     nametext = textData.Name;
 
                 string durationText = applyEffect.durationSeconds <= 0 ?
-                    CommonDataLoader.Instance.LoadTooltipData("Instance") :
-                    CommonDataLoader.Instance.LoadTooltipData("TimeText")
+                    CommonDataLoader.Instance.LoadTooltipData(TOOLTIP_INSTANCE) :
+                    CommonDataLoader.Instance.LoadTooltipData(TOOLTIP_TIME_TEXT)
                     .Replace($"[{TIME}]", $"{applyEffect.durationSeconds:0.#}");
 
                 string hex = "";
@@ -242,7 +242,7 @@ public class InventoryTooltip : MonoBehaviour
                     if (healthEffect.durationSeconds <= 0 ||
                         healthEffect.healthChange.intervalSeconds <= 0)
                         effectText = 
-                            CommonDataLoader.Instance.LoadTooltipData("InstanceValue")
+                            CommonDataLoader.Instance.LoadTooltipData(TOOLTIP_INSTANCE_VALUE)
                             .Replace($"[{VALUE}]",$"{healthEffect.healthChange.amount}");
                     else
                     {
@@ -251,7 +251,7 @@ public class InventoryTooltip : MonoBehaviour
                             healthEffect.healthChange.intervalSeconds;
                         float duration = healthEffect.durationSeconds;
                         effectText =
-                            CommonDataLoader.Instance.LoadTooltipData("DurationAttack")
+                            CommonDataLoader.Instance.LoadTooltipData(TOOLTIP_DURATION_ATTACK)
                             .Replace($"[{VALUE}]", $"{perSecond:0.#}")
                             .Replace($"[{TIME}]",$"{duration:0.#}");
                     }
@@ -263,16 +263,16 @@ public class InventoryTooltip : MonoBehaviour
                     var targets = worldObjectEffect.targetTypes;
                     targetParts.Clear();
 
-                    AppendGroup(targets, PlantTypes, CommonDataLoader.Instance.LoadTooltipData("PlantGroup"));
-                    AppendGroup(targets, MineralTypes, CommonDataLoader.Instance.LoadTooltipData("MineralGroup"));
+                    AppendGroup(targets, PlantTypes, CommonDataLoader.Instance.LoadTooltipData(TOOLTIP_PLANT_GROUP));
+                    AppendGroup(targets, MineralTypes, CommonDataLoader.Instance.LoadTooltipData(TOOLTIP_MINERAL_GROUP));
 
-                    nametext = CommonDataLoader.Instance.LoadTooltipData("Breakable");
+                    nametext = CommonDataLoader.Instance.LoadTooltipData(TOOLTIP_BREAKABLE);
                     effectText = $"<color={destroyedObjectColor}>{string.Join(", ", targetParts)}</color>";
                     return (nametext, effectText);
                 }
             default:
                 Debug.Log("효과가 없는 포션");
-                return (CommonDataLoader.Instance.LoadTooltipData("NoEffect"), "");
+                return (CommonDataLoader.Instance.LoadTooltipData(TOOLTIP_NO_EFFECT), "");
         }
     }
 

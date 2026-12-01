@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 using SF = UnityEngine.SerializeField;
+using static JJH_Constants;
 
 public class CopyText : MonoBehaviour
 {
@@ -24,7 +25,7 @@ public class CopyText : MonoBehaviour
             out Vector2 localPoint
         );
 
-        saveText.leftText = CommonDataLoader.Instance.LoadIngameData("Copied");
+        saveText.leftText = CommonDataLoader.Instance.LoadIngameData(INGAME_COPIED);
 
         if (Time.unscaledTime < nextNoticeTime) return;
         nextNoticeTime = Time.unscaledTime + copyNoticeCooldown;

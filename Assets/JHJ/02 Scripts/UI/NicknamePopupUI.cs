@@ -16,7 +16,7 @@ public class NicknamePopupUI : MonoBehaviour
     {
         nameInput.characterLimit = NicknameStore.MAX_LENGTH;
 
-        string dayString = CommonDataLoader.Instance.LoadIngameData("NickNameLimit");
+        string dayString = CommonDataLoader.Instance.LoadIngameData(INGAME_NICK_NAME_LIMIT);
         string dayStringChange = 
             dayString.Replace($"[{NUMBER}]", $"{NicknameStore.MAX_LENGTH}");
 
@@ -30,7 +30,7 @@ public class NicknamePopupUI : MonoBehaviour
     {
         gameObject.SetActive(true);
 
-        string dayString = CommonDataLoader.Instance.LoadIngameData("NickNameLimit");
+        string dayString = CommonDataLoader.Instance.LoadIngameData(INGAME_NICK_NAME_LIMIT);
         string dayStringChange =
             dayString.Replace($"[{NUMBER}]", $"{NicknameStore.MAX_LENGTH}");
 
