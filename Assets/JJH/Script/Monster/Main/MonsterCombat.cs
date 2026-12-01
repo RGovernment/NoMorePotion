@@ -76,8 +76,8 @@ public class MonsterCombat : MonoBehaviourPun, IDamageable, IHealable, IPoolable
     {
         TakeDamage(new AttackInfo()
         {
-            Damage = 100
-        }, new SH(DamageType.Fire));
+            Damage = 1000
+        }, new SH(DamageType.Dark));
     }
 
     private class SH : IAttacker
@@ -224,7 +224,12 @@ public class MonsterCombat : MonoBehaviourPun, IDamageable, IHealable, IPoolable
     {
         skillCanceled = false;    // 새 스킬마다 초기화
         mover.IsAnimation = true;
-        if (vfx != null) vfx.ResetWarningPositions();
+        if (vfx != null)
+        {
+            vfx.ResetWarningPositions();
+            vfx.ClearSkillEffects();
+        }
+
         if (aim != null) aim.Aim();
     }
     public void SkillHitOn(int skillNum, float skillDist, float duration)
@@ -814,8 +819,12 @@ public class MonsterCombat : MonoBehaviourPun, IDamageable, IHealable, IPoolable
         foreach (SkillHitbox h in skillHitboxes)
             h.Hitbox.gameObject.SetActive(false);
 
-        if(vfx != null) 
+        if(vfx != null)
+        {
             vfx.HideAllWarnings();
+            vfx.StopSkillEffects();
+        }
+            
         if (aim != null) aim.ResetAim();
 
         anim.IsCountered();
@@ -852,6 +861,15 @@ public class MonsterCombat : MonoBehaviourPun, IDamageable, IHealable, IPoolable
         mover.EndManualMove();
     }
 
+    // MonsterCombat.cs
+    /// <summary>
+    /// 전투 상태 초기화 (카운터 게이지, 스킬 쿨타임)
+    /// </summary>
+    protected void ResetCombatState()
+    {
+        totalCounterDamage = 0;
+        mover.AttackSelector.ResetCooldowns();
+    }
     private void NameLocalizationRefresh()
     {
         if (GetData() is not BossMonster bData) return;

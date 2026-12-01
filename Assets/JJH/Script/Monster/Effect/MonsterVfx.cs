@@ -1,7 +1,7 @@
-using System;
-using UnityEngine;
 using MoreMountains.Feedbacks;
-
+using System;
+using System.Collections.Generic;
+using UnityEngine;
 using SF = UnityEngine.SerializeField;
 
 /// <summary>
@@ -56,6 +56,7 @@ public class MonsterVfx : MonoBehaviour
     [SF] private AttackVfx[] skills = new AttackVfx[4];
 
     private MonsterMove mover;
+    private readonly List<GameObject> skillEffects = new();
     private readonly GameObject[] activeWarnings = new GameObject[5];
     private readonly Vector3[] lastWarningPos = new Vector3[5];
     private readonly bool[] hasWarningPos = new bool[5];
@@ -121,8 +122,8 @@ public class MonsterVfx : MonoBehaviour
             pos = point.position;
             rot = point.rotation;
         }
-
-        PoolManager.Instance.Get(vfx.HitEffect, pos, rot);
+        GameObject effect = PoolManager.Instance.Get(vfx.HitEffect, pos, rot);
+        if (slot > 0) skillEffects.Add(effect);
         PlayImpact(slot, pos);
     }
     #endregion
@@ -229,6 +230,25 @@ public class MonsterVfx : MonoBehaviour
 
         vfx.Impact.PlayFeedbacks(pos);
     }
+
+    /// <summary>
+    /// 카운터 등으로 스킬이 끊기면 남아 있는 스킬 이펙트 즉시 반납
+    /// </summary>
+    public void StopSkillEffects()
+    {
+        foreach (GameObject effect in skillEffects)
+        {
+            // 이미 끝나서 반납된 건 건너뜀
+            if (effect != null && effect.activeInHierarchy)
+                PoolManager.Instance.Release(effect);
+        }
+        skillEffects.Clear();
+    }
+
+    /// <summary>
+    /// 새 시전 시작 시 이전 기록 비우기
+    /// </summary>
+    public void ClearSkillEffects() => skillEffects.Clear();
 
     private void OnDisable()
     {

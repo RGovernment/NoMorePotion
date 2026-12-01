@@ -2201,6 +2201,8 @@ MonoBehaviour:
   counterEffect: {fileID: 643597903100466925, guid: 82ae892356c9ec947ae973819d2e956c, type: 3}
   counterFeedback: {fileID: 8587266323607189627}
   engageHoldTime: 15
+  resetDelay: 1
+  resetOnCastleReturn: 0
 --- !u!65 &5250858409850006286
 BoxCollider:
   m_ObjectHideFlags: 0

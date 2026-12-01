@@ -90,6 +90,9 @@ public class MonsterMove : MonoBehaviourPunCallbacks
     private bool isAnimation;
     private float animationLockedAt;
 
+    // 마왕용
+    private Vector3 homePosition;
+    private Quaternion homeRotation;
 
     [HIn] public bool IsAnimation
     {
@@ -380,13 +383,14 @@ public class MonsterMove : MonoBehaviourPunCallbacks
     public async UniTask StartAI(float speed, MonsterCombat combat)
     {
         SnapToNavMesh();
+        RecordHome();
         if (!agent.enabled) agent.enabled = true;
 
         attackSelector.ResetCooldowns();
         StopAI();
         anim.AnimatorRebind();
         anim.SetMoveAnimationSpeed();
-        // 마스터가 아니라면 이동 및 애니메이션은 포톤이 전달
+
         if (!GameAuthority.HasAuthority)
         {
             ApplyTarget(null);
@@ -742,6 +746,31 @@ public class MonsterMove : MonoBehaviourPunCallbacks
         ApplyTarget(NetTarget.FromViewId(viewId));
     }
     #endregion
+
+    /// <summary>
+    /// 스폰 지점으로 즉시 복귀하고 전투 상태 해제 (방장만)
+    /// </summary>
+    public void ResetToHome()
+    {
+        if (!GameAuthority.HasAuthority) return;
+
+        provokedUntil = 0f;
+        SetTarget(null);
+        IsAnimation = false;
+        EndManualMove();
+
+        agent.Warp(homePosition);
+        agent.ResetPath();
+        transform.rotation = homeRotation;
+
+        state.ChangeState(stateGroup[MonsterState.Idle]);
+    }
+
+    private void RecordHome()
+    {
+        homePosition = transform.position;
+        homeRotation = transform.rotation;
+    }
 
     public void StopAI()
     {
