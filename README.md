@@ -57,7 +57,9 @@ NoMorePotion은 **생존, 채집, 전투를 포션으로 해결하는 미드코�
 | :---: | :---: |
 | [스크린샷 추가 예정] | [스크린샷 추가 예정] |
 
-**플레이 영상:** [링크 추가 예정]
+**트레일러:**
+
+[![NoMorePotion 트레일러](https://img.youtube.com/vi/JrN0puRmUKM/maxresdefault.jpg)](https://youtu.be/JrN0puRmUKM)
 
 ---
 
