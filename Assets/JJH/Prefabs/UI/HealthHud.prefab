@@ -312,7 +312,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 1
+  m_PresetInfoIsWorld: 0
 --- !u!114 &2152863422831946512
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -325,7 +325,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f07a5b401ff6354ea12e8da3ba3c040, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterHPUI
-  combat: {fileID: 0}
   healthCanvas: {fileID: 1421547262554515315}
   canvasGroup: {fileID: 5641618674072738841}
   healthBar: {fileID: 3074870256550052489}
@@ -333,6 +332,8 @@ MonoBehaviour:
   nameText: {fileID: 0}
   nowHealthText: {fileID: 2457961481133955621}
   maxHealthText: {fileID: 8987329720157017756}
+  nowCounterVal: {fileID: 0}
+  maxCounterVal: {fileID: 0}
   chipDelay: 0.4
   chipDuration: 0.25
   chipEase: 6
