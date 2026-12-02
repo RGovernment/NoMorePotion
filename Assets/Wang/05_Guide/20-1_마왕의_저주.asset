@@ -14,12 +14,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SOEventText
   texts:
   - text: "\uAC00\uB729\uC774\uB098 \uBA4D\uCCAD\uD55C \uC6B0\uB9AC \uBCF4\uBCF4\uB9C8\uC744
-      \uC0AC\uB78C\uB4E4\uD55C\uD14C \uB9C8\uC655\uC774 \uC800\uC8FC\uAE4C\uC9C0
+      \uC0AC\uB78C\uB4E4\uD55C\uD14C\n\uB9C8\uC655\uC774 \uC800\uC8FC\uAE4C\uC9C0
       \uAC78\uC5C8\uC5B4\uC694."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 44328706048
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0.03
-  - text: "\uC815\uC2E0\uB825\uC774 10%\uAE4C\uC9C0 \uB5A8\uC5B4\uC9C0\uBA74 \u2018\uC8FD\uC5B4\uB77C\u2019
+  - text: "\uC815\uC2E0\uB825\uC774 10%\uAE4C\uC9C0 \uB5A8\uC5B4\uC9C0\uBA74\n\u2018\uC8FD\uC5B4\uB77C\u2019
       \uC800\uC8FC\uAC00 \uB098\uD0C0\uB098\uC694."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 44328706049
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0.03
   - text: "\uC815\uC2E0\uB825\uC774 0\uC774 \uB418\uBA74 \uB9C8\uC655\uC758 \uC800\uC8FC\uB85C
       \uC4F0\uB7EC\uC838\uC694."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 44328706050
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0.03
+  references:
+    version: 2
+    RefIds: []

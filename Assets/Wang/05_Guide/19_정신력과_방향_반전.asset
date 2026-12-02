@@ -13,22 +13,79 @@ MonoBehaviour:
   m_Name: "19_\uC815\uC2E0\uB825\uACFC_\uBC29\uD5A5_\uBC18\uC804"
   m_EditorClassIdentifier: Assembly-CSharp::SOEventText
   texts:
-  - text: "\uBAAC\uC2A4\uD130\uC640 \uC2F8\uC6B0\uAE30 \uC804\uC5D0 \uC815\uC2E0\uB825\uB3C4
+  - text: "\uBAAC\uC2A4\uD130\uC640 \uC2F8\uC6B0\uAE30 \uC804\uC5D0\n\uC815\uC2E0\uB825\uB3C4
       \uD655\uC778\uD574\uBCFC\uAE4C\uC694?"
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 42390937600
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0.03
-  - text: "\uC815\uC2E0\uB825\uC774 30 \uC774\uD558\uAC00 \uB418\uBA74 \uD63C\uB780
+  - text: "\uC815\uC2E0\uB825\uC774 30 \uC774\uD558\uAC00 \uB418\uBA74\n\uD63C\uB780
       \uB54C\uBB38\uC5D0 \uC774\uB3D9 \uBC29\uD5A5\uC774 \uBC18\uB300\uB85C \uBC14\uB00C\uC5B4\uC694."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 42390937601
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0.03
   - text: "\uC774\uBC88\uC5D0\uB294 \uC815\uC2E0\uB825\uC744 \uC7A0\uC2DC 20\uC73C\uB85C
       \uB0AE\uCDB0\uBCFC\uAC8C\uC694."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 42390937602
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0.03
-  - text: "W\uB294 \uB4A4\uB85C, S\uB294 \uC55E\uC73C\uB85C, A\uB294 \uC624\uB978\uCABD\uC73C\uB85C,
+  - text: "W\uB294 \uB4A4\uB85C, S\uB294 \uC55E\uC73C\uB85C,\nA\uB294 \uC624\uB978\uCABD\uC73C\uB85C,
       D\uB294 \uC67C\uCABD\uC73C\uB85C \uC6C0\uC9C1\uC5EC\uC694."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 42390937603
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0.03
-  - text: "\uC548\uB0B4 \uADF8\uB9BC\uC744 \uBCF4\uBA74\uC11C W, A, S, D\uB85C \uC9C1\uC811
+  - text: "\uC548\uB0B4 \uADF8\uB9BC\uC744 \uBCF4\uBA74\uC11C\nW, A, S, D\uB85C \uC9C1\uC811
       \uC6C0\uC9C1\uC5EC\uBCF4\uC138\uC694."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 42390937604
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0.03
-  - text: "\uB4A4\uBC14\uB010 \uBC29\uD5A5\uC73C\uB85C 5\uCD08 \uB3D9\uC548 \uAC78\uC5B4
-      \uBCF4\uC138\uC694. \uADF8\uB2E4\uC74C\uC5D4 \uC815\uC2E0\uB825\uC774 \uB354
-      \uB5A8\uC5B4\uC9C0\uBA74 \uC5B4\uB5BB\uAC8C \uB418\uB294\uC9C0 \uC54C\uB824\uB4DC\uB9B4\uAC8C\uC694."
+  - text: "\uB4A4\uBC14\uB010 \uBC29\uD5A5\uC73C\uB85C 5\uCD08\uAC04 \uAC78\uC5B4
+      \uBCF4\uC138\uC694.\n\uADF8\uB2E4\uC74C\uC5D4 \uB354 \uB0AE\uC740 \uC815\uC2E0\uB825\uC744
+      \uCCB4\uD5D8\uD560\uAC8C\uC694."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 42390937605
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0.03
+  references:
+    version: 2
+    RefIds: []

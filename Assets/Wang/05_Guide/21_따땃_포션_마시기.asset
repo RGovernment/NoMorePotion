@@ -13,17 +13,55 @@ MonoBehaviour:
   m_Name: "21_\uB530\uB543_\uD3EC\uC158_\uB9C8\uC2DC\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SOEventText
   texts:
-  - text: "\uC774\uC81C \uB530\uB543 \uD3EC\uC158\uC744 \uB9C8\uC154 \uCD94\uC704\uB97C
+  - text: "\uC774\uC81C \uB530\uB543 \uD3EC\uC158\uC744 \uB9C8\uC154\n\uCD94\uC704\uB97C
       \uBC97\uC5B4\uB098\uBCFC\uAE4C\uC694?"
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 52822171648
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0.03
-  - text: "1\uBC88 \uC2AC\uB86F\uC5D0 \uB530\uB543 \uD3EC\uC158\uC744 \uC900\uBE44\uD574\uB4DC\uB9B4\uAC8C\uC694.
-      \uC22B\uC790 1\uC744 \uB20C\uB7EC \uAEBC\uB0B4\uC8FC\uC138\uC694."
+  - text: "1\uBC88 \uC2AC\uB86F\uC5D0 \uB530\uB543 \uD3EC\uC158\uC744 \uC900\uBE44\uD574\uB4DC\uB9B4\uAC8C\uC694.\n\uC22B\uC790
+      1\uC744 \uB20C\uB7EC \uAEBC\uB0B4\uC8FC\uC138\uC694."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 52822171649
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0.03
   - text: "\uB9C8\uC6B0\uC2A4 \uC67C\uCABD \uBC84\uD2BC\uC744 \uAFB9 \uB20C\uB7EC
-      \uB9C8\uC2DC\uACE0, \uCCB4\uC628 \uAC8C\uC774\uC9C0\uAC00 \uC62C\uB77C\uAC00\uB294
-      \uAC83\uC744 \uD655\uC778\uD574\uBCF4\uC138\uC694."
+      \uB9C8\uC2DC\uACE0,\n\uCCB4\uC628 \uAC8C\uC774\uC9C0\uAC00 \uC624\uB974\uB294\uC9C0
+      \uD655\uC778\uD574\uBCF4\uC138\uC694."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 52822171650
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0.03
-  - text: "\uB530\uB543 \uD3EC\uC158\uC740 \uCCB4\uC628\uC744 15 \uC62C\uB824\uC918\uC694.
-      \uCD94\uC704\uC5D0\uC11C \uBC97\uC5B4\uB098\uBA74 \uC6D0\uB798 \uCCB4\uC628\uC73C\uB85C
-      \uBCF5\uC6D0\uD560\uAC8C\uC694."
+  - text: "\uB530\uB543 \uD3EC\uC158\uC740 \uCCB4\uC628\uC744 15 \uC62C\uB824\uC918\uC694.\n\uCD94\uC704\uAC00
+      \uD480\uB9AC\uBA74 \uC6D0\uB798 \uCCB4\uC628\uC73C\uB85C \uB3CC\uB824\uB4DC\uB824\uC694."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 52822171651
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0.03
+  references:
+    version: 2
+    RefIds: []

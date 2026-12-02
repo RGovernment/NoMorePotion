@@ -13,7 +13,19 @@ MonoBehaviour:
   m_Name: "14_\uACF5\uC6A9_\uC778\uBCA4\uD1A0\uB9AC_\uC5F4\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SOEventText
   texts:
-  - text: "\uACF5\uC6A9 \uC778\uBCA4\uD1A0\uB9AC\uC758 \uD3EC\uC158\uC744 \uAC1C\uC778
-      \uC2AC\uB86F\uC73C\uB85C \uC62E\uACA8\uBCFC\uAC8C\uC694. Enter\uB85C \uC548\uB0B4\uB97C
-      \uB118\uAE34 \uB4A4 Tab \uD0A4\uB85C \uC778\uBCA4\uD1A0\uB9AC\uB97C \uC5F4\uC5B4\uC8FC\uC138\uC694."
+  - text: "\uACF5\uC6A9 \uD3EC\uC158\uC744 \uAC1C\uC778 \uC2AC\uB86F\uC73C\uB85C
+      \uC62E\uACA8\uBCFC\uAC8C\uC694.\nEnter\uB85C \uB118\uAE30\uACE0 Tab\uC73C\uB85C
+      \uC778\uBCA4\uD1A0\uB9AC\uB97C \uC5F4\uC5B4\uC694."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 30047100928
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0
+  references:
+    version: 2
+    RefIds: []
