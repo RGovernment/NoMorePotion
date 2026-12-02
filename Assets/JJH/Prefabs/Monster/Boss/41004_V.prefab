@@ -52,7 +52,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 50
+  m_Radius: 70
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &6288444594677788964
 MonoBehaviour:
@@ -2201,7 +2201,7 @@ MonoBehaviour:
   counterEffect: {fileID: 643597903100466925, guid: 82ae892356c9ec947ae973819d2e956c, type: 3}
   counterFeedback: {fileID: 8587266323607189627}
   engageHoldTime: 15
-  resetDelay: 1
+  resetDelay: 5
   resetOnCastleReturn: 0
 --- !u!65 &5250858409850006286
 BoxCollider:
