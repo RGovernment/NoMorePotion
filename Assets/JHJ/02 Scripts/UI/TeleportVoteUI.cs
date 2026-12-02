@@ -17,8 +17,12 @@ public class TeleportVoteUI : MonoBehaviour
     [SF] private TMP_Text countText;
     [SF] private TMP_Text resultText;
     [SF] private Image timerFill;
-    [SF] private GameObject[] slots;
-    [SF] private GameObject[] slotChecks;
+    [SF] private Image[] slots;
+    [SF] private Sprite emptySprite;
+    [SF] private Sprite selectedSprite;
+    [SF] private Image[] slotIcons;     // 슬롯 안 User 아이콘
+    [SF] private Color onColor = new Color(1f, 0.82f, 0.35f);
+    [SF] private Color offColor = new Color(0.55f, 0.5f, 0.44f);
     [SF] private GameObject keyGuide;
     [SF] private GameObject waitingText;
     [SF] private GameObject deadText;
@@ -112,8 +116,10 @@ public class TeleportVoteUI : MonoBehaviour
         countText.text = $"{data.agreed}/{data.total}";
         for(int i = 0; i < slots.Length; i++)
         {
-            slots[i].SetActive(i < data.total);
-            slotChecks[i].SetActive(i < data.agreed);
+            slots[i].gameObject.SetActive(i < data.total);
+            bool on = i < data.agreed;
+            slots[i].sprite = on ? selectedSprite : emptySprite;
+            slotIcons[i].color = on ? onColor : offColor;
         }
     }
 
