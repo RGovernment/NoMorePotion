@@ -7,6 +7,8 @@ public sealed class PlayerJumpState : PlayerState
     private static readonly int jumpHash = Animator.StringToHash("Jump");
     private readonly float jumpSpeed;
     private bool applyJump;
+    private bool hasStartedDescending;
+    private bool hasLanded;
    
     public PlayerJumpState(FSM owner, SOState data, float jumpSpeed)
         : base(owner, data)
@@ -48,13 +50,15 @@ public sealed class PlayerJumpState : PlayerState
         owner.Animator.SetTrigger(jumpHash);
 
         applyJump = true;
+        hasStartedDescending = false;
+        hasLanded = false;
 
         owner.ClearGroundContact();
     }
 
     private void HoldPose(AnimationEvent animationEvent)
     {
-        if (owner.IsGrounded == false)
+        if (hasLanded == false && owner.IsGrounded == false)
             owner.Animator.SetFloat(AnimationSpeedHash, 0f);
     }
 
@@ -65,12 +69,23 @@ public sealed class PlayerJumpState : PlayerState
             // 최초 한 번만 점프 속도를 주고, 이후 중력은 FSM/Rigidbody에 맡긴다.
             owner.AddVel(Vector3.up * (jumpSpeed - owner.Rigidbody.linearVelocity.y));
             applyJump = false;
+            return;
         }
+
+        // 경사면이 충돌 후 속도를 위로 꺾기 전에 하강 진입을 기록한다.
+        if (owner.Rigidbody.linearVelocity.y <= 0f)
+            hasStartedDescending = true;
+    }
+
+    internal void OnFootSupport()
+    {
+        if (hasStartedDescending)
+            hasLanded = true;
     }
 
     public override void UpdateState()
     {
-        if (applyJump == false && owner.IsGrounded == true)
+        if (applyJump == false && (hasLanded || owner.IsGrounded))
             owner.ChangeState(FSM.StateType.Idle);
     }
 
