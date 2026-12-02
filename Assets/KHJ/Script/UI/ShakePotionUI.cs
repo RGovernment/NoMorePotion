@@ -184,7 +184,7 @@ public class ShakePotionUI : MonoBehaviour
                 if (trapData != null)
                     trapTextData = trapData.Name; 
             }
-            trapText.SetText(isTrap && keyword != null ? string.Format(trapFormat, trapText) : string.Empty);
+            trapText.SetText(isTrap && keyword != null ? string.Format(trapFormat, trapTextData) : string.Empty);
 
             if (shown)
             {
