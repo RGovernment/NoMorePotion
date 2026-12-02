@@ -1,6 +1,7 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using Enzeun.Runtime;
 using Enzeun.SO;
+using System.Collections.Generic;
+using UnityEngine;
 
 /*///////////////////////////////////////////
                   ThrowAim
@@ -16,6 +17,13 @@ public sealed class ThrowAim : MonoBehaviour
     [SerializeField] private LayerMask targetLayers;
     [SerializeField, Min(0.01f)] private float maxAimDistance = 40f;
     [SerializeField, Min(0.01f)] private float groundProbeDistance = 100f;
+
+    [SerializeField] private LayerMask worldObjectMask;
+    private static readonly Collider[] buf = new Collider[64];
+    private readonly HashSet<InteractionOutlineTarget> found = new();
+    private float checkTimer;
+    private int targetMask;
+
     #endregion
 
     #region ArcSettings
@@ -62,6 +70,47 @@ public sealed class ThrowAim : MonoBehaviour
         Hide();
     }
 
+    private void UpdateOutline()
+    {
+        checkTimer -= Time.deltaTime;
+        if (checkTimer > 0f) return;
+        checkTimer = 0.05f;
+        int n = 0;
+        found.Clear();
+
+        // 채집용 포션이 아니면(대미지 효과 없음) 외곽선을 켜지 않는다.
+        if (targetMask != 0)
+        {
+            n = Physics.OverlapSphereNonAlloc(landingPosition, explosionRadius, buf,
+                worldObjectMask, QueryTriggerInteraction.Collide);
+            for (int i = 0; i < n; i++)
+            {
+                Collider col = buf[i];
+                WorldObject wo = col.GetComponentInParent<WorldObject>();
+                if (wo == null) { Debug.Log($"[AimOutline] {col.name}: WorldObject 없음", col); continue; }
+                if (wo.isDepleted) { Debug.Log($"[AimOutline] {col.name}: 이미 소진됨", col); continue; }
+                if (wo.data == null) { Debug.Log($"[AimOutline] {col.name}: data 없음", col); continue; }
+
+                var d = wo.data;
+                if (d.worldObjectDropType != WorldObjectDropType.Destroying)
+                { Debug.Log($"[AimOutline] {col.name}: 드롭타입={d.worldObjectDropType} (Destroying 아님)", col); continue; }
+
+                if ((targetMask & (1 << (int)d.worldObjectType)) == 0)
+                { Debug.Log($"[AimOutline] {col.name}: 종류={d.worldObjectType} (포션 대상 아님)", col); continue; }
+
+                var t = wo.GetComponentInChildren<InteractionOutlineTarget>(true);
+                if (t == null) { Debug.Log($"[AimOutline] {col.name}: InteractionOutlineTarget 없음", col); continue; }
+
+                found.Add(t);
+            }
+        }
+
+        InteractionOutlineTarget.SetAimTargets(found, aimCamera);
+    }
+
+
+    private void ClearOutline() => InteractionOutlineTarget.SetAimTargets(null, null);
+
     // throwOrigin: 움직이는 손의 월드 출발 위치
     public void Show(Transform throwOrigin)
     {
@@ -71,6 +120,11 @@ public sealed class ThrowAim : MonoBehaviour
         collisionMask = potion.CollisionMask;
         explosionRadius = PotionExplosionConfig.Instance.GetRadius(potion.Data.potionExplosionRange);
         enabled = true;
+
+        targetMask = 0;
+        foreach (PotionEffect effect in potion.Data.effects)
+            if (effect is WorldObjectDamagePotionEffect wd && wd.damage > 0)
+                targetMask |= WorldObjectRules.ToTargetMask(wd.targetTypes);
     }
 
     public void Hide()
@@ -148,6 +202,7 @@ public sealed class ThrowAim : MonoBehaviour
     {
         if (hasLandingPoint == false)
         {
+            ClearOutline();
             if (rangeRenderer != null)
                 rangeRenderer.gameObject.SetActive(false);
             return;
@@ -164,6 +219,8 @@ public sealed class ThrowAim : MonoBehaviour
         rangeRenderer.transform.localScale = Vector3.one * explosionRadius;
         rangeRenderer.gameObject.SetActive(true);
         rangeRenderer.enabled = true;
+
+        UpdateOutline();
     }
 
     // 바닥을 못 찍으면 최대 조준 거리 지점에서 수직 아래의 바닥을 찾는다.
@@ -221,6 +278,7 @@ public sealed class ThrowAim : MonoBehaviour
 
     private void ClearLine()
     {
+        ClearOutline();
         HasTarget = false;
         hasLandingPoint = false;
         positions.Clear();
@@ -247,5 +305,6 @@ public sealed class ThrowAim : MonoBehaviour
         if (lineRenderer != null)
             lineRenderer.enabled = false;
         ReleaseRange();
+        ClearOutline();
     }
 }

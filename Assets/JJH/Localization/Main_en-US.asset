@@ -214,6 +214,14 @@ MonoBehaviour:
     m_Localized: Me
     m_Metadata:
       m_Items: []
+  - m_Id: 795457687203840
+    m_Localized: Join
+    m_Metadata:
+      m_Items: []
+  - m_Id: 874398863142912
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -146,6 +146,10 @@ MonoBehaviour:
     m_Localized: You can respond after you revive.
     m_Metadata:
       m_Items: []
+  - m_Id: 694635016040448
+    m_Localized: Salvage
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

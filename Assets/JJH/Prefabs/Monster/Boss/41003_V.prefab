@@ -1497,7 +1497,7 @@ MonoBehaviour:
   counterEffect: {fileID: 643597903100466925, guid: 9643d9cd4290e48448f95626dc216723, type: 3}
   counterFeedback: {fileID: 1502527766328254640}
   engageHoldTime: 5
-  resetDelay: 1
+  resetDelay: 3
   resetOnCastleReturn: 0
 --- !u!136 &3122226324200288157
 CapsuleCollider:

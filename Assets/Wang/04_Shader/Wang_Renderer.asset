@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractionOutlineFeature
   m_Active: 1
   outlineShader: {fileID: 4800000, guid: 354a9b3dee1eec748ad3acc06ff391b5, type: 3}
+  aimColor: {r: 0.19999999, g: 0.43099174, b: 1, a: 1}
+  aimWidth: 4
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
