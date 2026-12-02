@@ -30,6 +30,11 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f70fc1f7401d82d4a843a28459f776c3
+    m_Address: Assets/JJH/Localization/Guide Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 13ed8c149fb7bca488cee14c364cac0b, type: 2}
   m_SchemaSet:

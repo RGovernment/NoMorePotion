@@ -14,10 +14,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SOEventText
   texts:
   - text: "\uC624\uB978\uCABD \uCC3D\uACE0\uC758 [\uD3EC\uC158] \uBC84\uD2BC\uC744
-      \uB9C8\uC6B0\uC2A4 \uC67C\uCABD\uC73C\uB85C \uD074\uB9AD\uD55C \uB4A4, \uD3EC\uC158
+      \uB9C8\uC6B0\uC2A4 \uC67C\uCABD\uC73C\uB85C \uD074\uB9AD\uD55C \uB4A4,\n\uD3EC\uC158
       \uD558\uB098\uB97C \uC67C\uCABD \uD074\uB9AD\uD574 \uACF5\uC6A9 \uC778\uBCA4\uD1A0\uB9AC\uB85C
       \uC62E\uACA8\uC8FC\uC138\uC694."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 28235161600
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0
-  - text: "\uACF5\uC6A9 \uC778\uBCA4\uD1A0\uB9AC\uB85C \uC62E\uACBC\uC5B4\uC694!
-      1\uCD08 \uB4A4 \uC778\uBCA4\uD1A0\uB9AC\uAC00 \uB2EB\uD799\uB2C8\uB2E4."
+  - text: "\uACF5\uC6A9 \uC778\uBCA4\uD1A0\uB9AC\uB85C \uC62E\uACBC\uC5B4\uC694!\n1\uCD08
+      \uB4A4 \uC778\uBCA4\uD1A0\uB9AC\uAC00 \uB2EB\uD799\uB2C8\uB2E4."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 28235161601
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0
+  references:
+    version: 2
+    RefIds: []

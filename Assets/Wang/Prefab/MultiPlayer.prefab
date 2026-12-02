@@ -3887,7 +3887,7 @@ MonoBehaviour:
   aimCamera: {fileID: 0}
   targetLayers:
     serializedVersion: 2
-    m_Bits: 1088
+    m_Bits: 1344
   maxAimDistance: 40
   groundProbeDistance: 100
   minArcHeight: 0.01

@@ -31,13 +31,13 @@ public sealed class PlayerPickState : PlayerState
     {
         base.Init();
         InputManager.Instance.InteractAction.performed += RequestPick;
-        animEvent.RegisterFrame(clip, clipEvents[0], Pick);
+        //animEvent.RegisterFrame(clip, clipEvents[0], Pick);
         animEvent.RegisterFrame(clip, clipEvents[1], FinishPick);
     }
 
     public override void Dispose()
     {
-        animEvent.UnregisterFrame(clip, clipEvents[0], Pick);
+        //animEvent.UnregisterFrame(clip, clipEvents[0], Pick);
         animEvent.UnregisterFrame(clip, clipEvents[1], FinishPick);
 
         if (InputManager.Instance != null)
@@ -58,6 +58,10 @@ public sealed class PlayerPickState : PlayerState
             return false;
 
         Target = detector.Get();
+
+        if(Target != null)
+            Pick();
+
         return Target != null;
     }
 
@@ -69,7 +73,7 @@ public sealed class PlayerPickState : PlayerState
         owner.Animator.SetTrigger(pickHash);
     }
 
-    private void Pick(AnimationEvent animationEvent)
+    private void Pick()
     {
         if (hasPicked == true || Target == null || Target.activeInHierarchy == false)
             return;

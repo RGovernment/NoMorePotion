@@ -196,8 +196,8 @@ public sealed class FSM : MonoBehaviour
             rotateY = Mathf.Repeat(rotateY + Instance.InputInfo.Delta.x * rotateSensitivity, 360f);
         }
 
-        CurrentState?.UpdateState();
-        CurrentActionState?.UpdateState();
+        CurrentState?.UpdateState();        //전체 동작
+        CurrentActionState?.UpdateState();  //현재 동작
     }
 
     public void FixedUpdateState()

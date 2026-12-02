@@ -15,12 +15,51 @@ MonoBehaviour:
   texts:
   - text: "\uD3EC\uC158\uC740 \uC591\uC190\uC5D0 \uD558\uB098\uC529 \uB4E4 \uC218
       \uC788\uC5B4\uC694."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 16948289536
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0.03
-  - text: "\uC190\uC774 \uBE44\uC5C8\uB2E4\uBA74 F\uB098 \uD035\uC2AC\uB86F\uC73C\uB85C
-      \uD3EC\uC158\uC744 \uAEBC\uB0B4\uBCF4\uC138\uC694."
+  - text: "\uC190\uC774 \uBE44\uC5C8\uB2E4\uBA74 F\uB098 \uD035\uC2AC\uB86F\uC73C\uB85C\n\uD3EC\uC158\uC744
+      \uAEBC\uB0B4\uBCF4\uC138\uC694."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 16948289537
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0.03
   - text: "Q\uB97C \uB204\uB974\uBA74 \uC0AC\uC6A9\uD560 \uC190\uC774 \uBC14\uB00C\uC5B4\uC694."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 16948289538
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0.03
-  - text: "\uD654\uBA74 \uC544\uB798\uC758 \uC190 \uC120\uD0DD \uD45C\uC2DC\uB97C
-      \uBCF4\uBA74\uC11C Q\uB97C \uB20C\uB7EC\uBCF4\uC138\uC694."
+  - text: "\uD654\uBA74 \uC544\uB798\uC758 \uC190 \uC120\uD0DD \uD45C\uC2DC\uB97C\n\uBCF4\uBA74\uC11C
+      Q\uB97C \uB20C\uB7EC\uBCF4\uC138\uC694."
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 16948289539
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0.03
+  references:
+    version: 2
+    RefIds: []

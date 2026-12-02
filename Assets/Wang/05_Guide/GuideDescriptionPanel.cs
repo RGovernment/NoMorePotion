@@ -4,6 +4,9 @@ using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 [DisallowMultipleComponent]
 public sealed class GuideDescriptionPanel : MonoBehaviour
@@ -13,9 +16,12 @@ public sealed class GuideDescriptionPanel : MonoBehaviour
 
     private CancellationTokenSource revealCancellation;
     private InputAction nextTextAction;
+    private LocalizedString activeTranslation;
+    private AsyncOperationHandle<LocalizedStringDatabase.TableEntryResult> translationLoad;
     private int textIndex;
     private int characterCount;
     private bool isShowing;
+    private bool isLineReady;
 
     public event Action Completed;
 
@@ -43,6 +49,7 @@ public sealed class GuideDescriptionPanel : MonoBehaviour
 
     private void ShowText()
     {
+        UnbindTranslation();
         if (textIndex >= soEventText.Texts.Count)
         {
             Stop();
@@ -51,10 +58,40 @@ public sealed class GuideDescriptionPanel : MonoBehaviour
         }
 
         SOEventText.EventText line = soEventText.Texts[textIndex];
-        descriptionText.SetText(line.text);
+        if (line.localizedText == null || line.localizedText.IsEmpty)
+        {
+            SetLineText(line.text);
+            return;
+        }
+
+        activeTranslation = line.localizedText;
+        descriptionText.SetText(string.Empty);
+        activeTranslation.StringChanged += SetLineText;
+        if (isLineReady)
+            return;
+
+        translationLoad = activeTranslation.CurrentLoadingOperationHandle;
+        if (translationLoad.IsValid())
+            translationLoad.Completed += OnTranslationLoadCompleted;
+        else
+            SetLineText(line.text);
+    }
+
+    private void OnTranslationLoadCompleted(AsyncOperationHandle<LocalizedStringDatabase.TableEntryResult> operation)
+    {
+        if (!isLineReady && operation.Status == AsyncOperationStatus.Failed)
+            SetLineText(null);
+    }
+
+    private void SetLineText(string value)
+    {
+        CancelReveal();
+        SOEventText.EventText line = soEventText.Texts[textIndex];
+        descriptionText.SetText(string.IsNullOrEmpty(value) ? line.text : value);
         descriptionText.maxVisibleCharacters = int.MaxValue;
         descriptionText.ForceMeshUpdate();
         characterCount = descriptionText.textInfo.characterCount;
+        isLineReady = true;
         if (line.speed <= 0f)
             return;
 
@@ -78,7 +115,7 @@ public sealed class GuideDescriptionPanel : MonoBehaviour
 
     private void OnNextText(InputAction.CallbackContext context)
     {
-        if (!isShowing)
+        if (!isShowing || !isLineReady)
             return;
 
         CancelReveal();
@@ -95,12 +132,24 @@ public sealed class GuideDescriptionPanel : MonoBehaviour
     public void Stop()
     {
         CancelReveal();
+        UnbindTranslation();
         if (!isShowing)
             return;
 
         isShowing = false;
         nextTextAction.Disable();
         gameObject.SetActive(false);
+    }
+
+    private void UnbindTranslation()
+    {
+        if (translationLoad.IsValid())
+            translationLoad.Completed -= OnTranslationLoadCompleted;
+        translationLoad = default;
+        if (activeTranslation != null)
+            activeTranslation.StringChanged -= SetLineText;
+        activeTranslation = null;
+        isLineReady = false;
     }
 
     private void CancelReveal()
