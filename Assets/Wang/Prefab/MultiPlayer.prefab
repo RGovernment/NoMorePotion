@@ -3890,6 +3890,9 @@ MonoBehaviour:
     m_Bits: 1344
   maxAimDistance: 40
   groundProbeDistance: 100
+  worldObjectMask:
+    serializedVersion: 2
+    m_Bits: 17408
   minArcHeight: 0.01
   maxArcHeight: 1
   pointCount: 40

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 using UnityEngine.Rendering;
@@ -10,7 +11,8 @@ using UnityEngine.Rendering.Universal;
 public sealed class InteractionOutlineFeature : ScriptableRendererFeature
 {
     [SerializeField] private Shader outlineShader;
-
+    [SerializeField] private Color aimColor = new Color(1f, 0.85f, 0.2f, 1f);
+    [SerializeField, Range(1, 4)] private int aimWidth = 2;
     private Material material;
     private OutlinePass outlinePass;
 
@@ -28,17 +30,22 @@ public sealed class InteractionOutlineFeature : ScriptableRendererFeature
 
     public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
     {
-        InteractionOutlineTarget target = InteractionOutlineTarget.Instance;
-        if (outlinePass == null || target == null || !target.isActiveAndEnabled)
-            return;
+        if (outlinePass == null) return;
 
-        // 로컬 디텍터가 지정한 게임 카메라에만 그린다.
+        var cam = renderingData.cameraData.camera;
         if (renderingData.cameraData.cameraType != CameraType.Game ||
-            renderingData.cameraData.renderType != CameraRenderType.Base ||
-            renderingData.cameraData.camera != InteractionOutlineTarget.SelectedCamera)
+            renderingData.cameraData.renderType != CameraRenderType.Base)
             return;
 
-        outlinePass.Setup(target);
+        InteractionOutlineTarget single =
+            cam == InteractionOutlineTarget.SelectedCamera ? InteractionOutlineTarget.Instance : null;
+        bool hasAim = cam == InteractionOutlineTarget.AimCamera
+                      && InteractionOutlineTarget.AimTargets.Count > 0;
+
+        if ((single == null || !single.isActiveAndEnabled) && !hasAim)
+            return;
+
+        outlinePass.Setup(single, hasAim, aimColor, aimWidth);   // 인자 추가
         renderer.EnqueuePass(outlinePass);
     }
 
@@ -55,8 +62,13 @@ public sealed class InteractionOutlineFeature : ScriptableRendererFeature
         private static readonly int WidthId = Shader.PropertyToID("_OutlineWidth");
         private static readonly int TexelSizeId = Shader.PropertyToID("_OutlineTexelSize");
 
+        private readonly List<InteractionOutlineTarget.Entry> entries = new();  // 재사용
+
         private readonly Material material;
         private InteractionOutlineTarget target;
+
+        private Color color;
+        private int width;
 
         // 대상 마스크를 그리는 데 필요한 데이터.
         private sealed class MaskPassData
@@ -84,9 +96,25 @@ public sealed class InteractionOutlineFeature : ScriptableRendererFeature
             ConfigureInput(ScriptableRenderPassInput.Depth);
         }
 
-        public void Setup(InteractionOutlineTarget target)
+        public void Setup(InteractionOutlineTarget single, bool includeAim, Color aimColor, int aimWidth)
         {
-            this.target = target;
+            entries.Clear();
+            if (single != null && single.isActiveAndEnabled)
+            {
+                entries.AddRange(single.Entries);
+                color = single.OutlineColor;
+                width = single.OutlineWidth;
+            }
+            else
+            {
+                color = aimColor;
+                width = aimWidth;
+            }
+
+            if (includeAim)
+                foreach (var t in InteractionOutlineTarget.AimTargets)
+                    if (t != null && t.isActiveAndEnabled)
+                        entries.AddRange(t.Entries);
         }
 
         //이번 카메라 화면을 그릴 때 어떤 렌더링 작업을 할지 등록하는 함수
@@ -95,8 +123,7 @@ public sealed class InteractionOutlineFeature : ScriptableRendererFeature
         //frameData는 현재 카메라의 렌더링 상태와 텍스처 정보를 제공
         public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)
         {
-            if (target == null || !target.isActiveAndEnabled)
-                return;
+            if (entries.Count == 0) return;
 
             //UniversalResourceData는 URP가 이번 프레임에서 사용하는 렌더링 텍스처들에 접근하기 위한 데이터
             //UniversalCameraData에서는 카메라 설정
@@ -125,7 +152,7 @@ public sealed class InteractionOutlineFeature : ScriptableRendererFeature
             using (var builder = renderGraph.AddRasterRenderPass<MaskPassData>(
                 "Interaction Outline Mask", out var passData))
             {
-                passData.Entries = target.Entries;
+                passData.Entries = entries.ToArray();
                 passData.Material = material;
                 passData.CullingMask = cameraData.camera.cullingMask;
 
@@ -159,8 +186,8 @@ public sealed class InteractionOutlineFeature : ScriptableRendererFeature
             {
                 passData.Mask = mask;
                 passData.Material = material;
-                passData.Color = target.OutlineColor;
-                passData.Width = Mathf.Clamp(target.OutlineWidth, 1, 4);
+                passData.Color = color;
+                passData.Width = Mathf.Clamp(width, 1, 4);
                 // PS_Outline에서 주변 픽셀을 찾을 때 쓸 UV 간격(xy)과 마스크 해상도(zw).
                 passData.TexelSize = new Vector4( 1f / descriptor.width, 1f / descriptor.height,
                     descriptor.width, descriptor.height);

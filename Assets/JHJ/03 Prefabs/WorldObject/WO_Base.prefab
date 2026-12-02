@@ -296,6 +296,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7310000000000000022}
   - component: {fileID: 7310000000000000023}
+  - component: {fileID: 9053343727822230651}
   m_Layer: 10
   m_Name: Collider
   m_TagString: Untagged
@@ -339,6 +340,21 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0.5, z: 0}
+--- !u!114 &9053343727822230651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7310000000000000021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4909b43245720a44fa76f98b57117edc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractionOutlineTarget
+  outlineRenderers: []
+  outlineColor: {r: 0, g: 0.07667971, b: 1, a: 1}
+  outlineWidth: 4
 --- !u!1 &7310000000000000031
 GameObject:
   m_ObjectHideFlags: 0
