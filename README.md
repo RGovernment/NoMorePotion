@@ -45,7 +45,7 @@ NoMorePotion은 **생존, 채집, 전투를 전부 포션 하나로 해결하는
 | 레퍼런스 | 발헤임, 돈스타브 투게더 |
 | 개발 기간 | 2026.11.02 ~ 2026.12 (CBT 11.12 · OBT 11.27 · 최종 발표 12.08) |
 | 개발 인원 | 개발 4인 |
-| 배포 | [itch.io](https://devel-rocket.itch.io/nomorepotion) |
+| 배포 | [itch.io 상점 링크](https://devel-rocket.itch.io/nomorepotion) |
 
 ---
 
