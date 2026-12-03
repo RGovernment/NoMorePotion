@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SOPickState
   clip: {fileID: 7400000, guid: c08878c9d7e9c0b4daddda3e165e93b1, type: 2}
   animationSpeed: 1
+  pickupClip: {fileID: 8300000, guid: af10310fe6aee9142b9082e1b669d2a1, type: 3}
