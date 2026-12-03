@@ -20,7 +20,7 @@ MonoBehaviour:
     AppIdVideo: 
     AppVersion: 
     UseNameServer: 1
-    FixedRegion: 
+    FixedRegion: kr
     Server: 
     Port: 0
     ProxyServer: 
@@ -40,6 +40,53 @@ MonoBehaviour:
   - DestroySpaceship
   - Fire
   - RespawnSpaceship
+  - RpcApply
+  - RpcDenied
+  - RpcReady
+  - RpcRequest
+  - RpcSnapshot
+  - RpcTakeOutPotion
+  - RpcExplode
+  - RpcThrowPotion
+  - RpcApplyState
+  - RpcRequestState
+  - RpcApplyEnded
+  - RpcStart
+  - RpcRequestPhase
+  - RpcHeal
+  - RpcReset
+  - RpcSyncHP
+  - RpcTakeDamage
+  - RpcSetTarget
+  - RpcEngaged
+  - RpcExplode
+  - RpcPlayRagdoll
+  - RpcClearUpperBodyAnimation
+  - RpcUpperBodyPose
+  - RpcMarkAsWave
+  - RpcRevive
+  - RpcChangeColor
+  - RpcRequestCounter
+  - RpcSkillCanceled
+  - RpcShowDamageNumber
+  - RpcBossEngaged
+  - RpcArrive
+  - RpcBegin
+  - RpcVanish
+  - RpcRespawn
+  - RpcMeteor
+  - RpcReleasePotion
+  - RpcReportDeath
+  - RpcRespawnReady
+  - RpcCounterGauge
+  - RpcAnswer
+  - RpcCloseVote
+  - RpcNotify
+  - RpcOpenVote
+  - RpcRequestVote
+  - RpcVoteProgress
+  - RpcAgreedDied
+  - RpcTeleport
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 0

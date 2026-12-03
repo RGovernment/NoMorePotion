@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 026a58e7b23002145b8e52f31e777c28, type: 3}
+  m_Name: 10001
+  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.SO.PotionData
+  _potionIcon: {fileID: 21300000, guid: dc18d3115f073634a965e9785e1a0fdb, type: 3}
+  _potionID: 10001
+  _potionName: "\uBBF8\uC9C0\uC758 \uD3EC\uC158 (\uC18C)"
+  _potionDesc: "\uAE30\uBCF8\uC801\uC778 \uD3EC\uC158\uC774\uB2E4."
+  _potionEffect: "\uBB34\uC18D\uC131 \uB300\uBBF8\uC9C0 50\nHP + 2%\n\uC218\uBD84
+    + 2%\n\uD3EC\uB9CC\uAC10 + 2%\n\uCCB4\uC628 + 1%\n\uC815\uC2E0\uB825 + 1%"
+  _potionType: 1
+  _potionSize: 0
+  _potionColor: {r: 0.56078434, g: 0.49019608, b: 0.7607843, a: 1}
+  _potionExplosionRange: 1
+  _potionCombinationType: 1
+  _maxHoldCount: 1
+  _explosionPrefab: {fileID: 1745905483756109270, guid: 19f6d238496ec094aab050a5d8a4471e, type: 3}
+  _recipeMaterials:
+  - {fileID: 11400000, guid: 46648b85f610f414698e5eb9e7f14db7, type: 2}
+  - {fileID: 11400000, guid: 46648b85f610f414698e5eb9e7f14db7, type: 2}
+  _effects:
+  - rid: 4119466663539376501
+  - rid: 4119466663539376503
+  - rid: 4119466663539376504
+  - rid: 4119466663539376505
+  - rid: 4119466663539376506
+  references:
+    version: 2
+    RefIds:
+    - rid: 4119466663539376501
+      type: {class: HealthChangePotionEffect, ns: Enzeun.SO, asm: Assembly-CSharp}
+      data:
+        _healthChange:
+          _changeType: 2
+          _damageType: 1
+          _amount: 50
+          _intervalSeconds: 0
+        _durationSeconds: 0
+    - rid: 4119466663539376503
+      type: {class: GaugeChangePotionEffect, ns: Enzeun.SO, asm: Assembly-CSharp}
+      data:
+        _gauge: 3
+        _percent: 2
+    - rid: 4119466663539376504
+      type: {class: GaugeChangePotionEffect, ns: Enzeun.SO, asm: Assembly-CSharp}
+      data:
+        _gauge: 4
+        _percent: 2
+    - rid: 4119466663539376505
+      type: {class: GaugeChangePotionEffect, ns: Enzeun.SO, asm: Assembly-CSharp}
+      data:
+        _gauge: 1
+        _percent: 1
+    - rid: 4119466663539376506
+      type: {class: GaugeChangePotionEffect, ns: Enzeun.SO, asm: Assembly-CSharp}
+      data:
+        _gauge: 2
+        _percent: 1

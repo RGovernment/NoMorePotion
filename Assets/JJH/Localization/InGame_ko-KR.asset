@@ -1,0 +1,158 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: InGame_ko-KR
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: ko-KR
+  m_SharedData: {fileID: 11400000, guid: b430352e34b170648b51441cc885ab58, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 9011539968
+    m_Localized: "\uCE74\uC6B4\uD130 \uD53C\uD574 : "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 923457892352
+    m_Localized: "\uC9C0\uC5ED \uBCF4\uC2A4"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1191155150848
+    m_Localized: "\uD3C9\uC57C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244846436352
+    m_Localized: "\uC232"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1291554205696
+    m_Localized: "\uC0AC\uB9C9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1327419699200
+    m_Localized: "\uBE59\uD558"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1376446918656
+    m_Localized: "\uC6A9\uC554"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395960586240
+    m_Localized: "\uCCB4\uC628"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2748680581120
+    m_Localized: "\uC815\uC2E0\uB825"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2778850209792
+    m_Localized: "\uC218\uBD84"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2821263011840
+    m_Localized: "\uD3EC\uB9CC\uAC10"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4228904988672
+    m_Localized: "\uD604\uC7AC \uC190"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34429852528640
+    m_Localized: "\uC4F0\uB7EC\uC84C\uC5B4\uC694!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34659796856832
+    m_Localized: "\uBCF4\uBCF4\uB9C8\uC744\uC5D0\uC11C \uB2E4\uC2DC \uC77C\uC5B4\uB0A0
+      \uC218 \uC788\uC5B4\uC694."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34863270932480
+    m_Localized: "\uC4F0\uB7EC\uC9C4 \uC790\uB9AC\uC5D0 \uC0C1\uC790\uAC00 \uB0A8\uC544
+      \uC788\uC5B4\uC694."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35073858547712
+    m_Localized: "\uBD80\uD65C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35435340443648
+    m_Localized: "\uACB0\uACFC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35674315108352
+    m_Localized: "\uCD1D \uD50C\uB808\uC774 \uD0C0\uC784"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35841416179712
+    m_Localized: "\uC0DD\uC874 \uC77C\uCC28"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36481563439104
+    m_Localized: "\uACF5\uC6A9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36545111339008
+    m_Localized: "\uAC1C\uC778"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36595849834496
+    m_Localized: "\uC7AC\uB8CC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36756877553664
+    m_Localized: "\uD3EC\uC158"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40939634634752
+    m_Localized: "\uC81C\uC791 \uD6C4 \uBE44\uC6B0\uC9C0 \uC54A\uAE30"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40938208571392
+    m_Localized: "\uC131\uACF5 \uD655\uB960"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41221655441408
+    m_Localized: "\uCC3D\uACE0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41790033965056
+    m_Localized: "\uC0C1\uC790"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42471927132160
+    m_Localized: "\uB9C8\uC655\uC131 \uC774\uB3D9 \uD22C\uD45C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42826094161920
+    m_Localized: "\uB3D9\uC758"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43273873862656
+    m_Localized: "\uAC70\uC808"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43423660847104
+    m_Localized: "\uBD80\uD65C \uD6C4 \uC751\uB2F5\uD560 \uC218 \uC788\uC5B4\uC694"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43502345990144
+    m_Localized: "\uB2E4\uB978 \uD50C\uB808\uC774\uC5B4\uC758 \uC751\uB2F5\uC744
+      \uAE30\uB2E4\uB9AC\uB294 \uC911..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 694635016040448
+    m_Localized: "\uBD84\uD574"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

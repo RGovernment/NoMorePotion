@@ -1,0 +1,155 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: InGame_en-US
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en-US
+  m_SharedData: {fileID: 11400000, guid: b430352e34b170648b51441cc885ab58, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 9011539968
+    m_Localized: 'Counter : '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 923457892352
+    m_Localized: Region Bosses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1191155150848
+    m_Localized: Plain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244846436352
+    m_Localized: Forest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1291554205696
+    m_Localized: Desert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1327419699200
+    m_Localized: Glacier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1376446918656
+    m_Localized: Volcano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395960586240
+    m_Localized: Body Temp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2748680581120
+    m_Localized: Sanity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2778850209792
+    m_Localized: Hydration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2821263011840
+    m_Localized: Satiety
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4228904988672
+    m_Localized: Active Hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34429852528640
+    m_Localized: You're down!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34659796856832
+    m_Localized: Revive in Bobo Village.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34863270932480
+    m_Localized: Your chest is where you fell.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35073858547712
+    m_Localized: Respawn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35435340443648
+    m_Localized: Result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35674315108352
+    m_Localized: Total Play Time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35841416179712
+    m_Localized: Days Survived
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36481563439104
+    m_Localized: Public
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36545111339008
+    m_Localized: Private
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36595849834496
+    m_Localized: Mat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36756877553664
+    m_Localized: Pot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40939634634752
+    m_Localized: Keep Ingredients
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40938208571392
+    m_Localized: Success Rate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41221655441408
+    m_Localized: Storage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41790033965056
+    m_Localized: Box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42471927132160
+    m_Localized: Demon King's Castle Vote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42826094161920
+    m_Localized: Agree
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43273873862656
+    m_Localized: Decline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43502345990144
+    m_Localized: Waiting for other players to respond...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43423660847104
+    m_Localized: You can respond after you revive.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 694635016040448
+    m_Localized: Salvage
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

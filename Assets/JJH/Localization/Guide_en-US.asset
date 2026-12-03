@@ -1,0 +1,755 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Guide_en-US
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en-US
+  m_SharedData: {fileID: 11400000, guid: f70fc1f7401d82d4a843a28459f776c3, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 6408003584
+    m_Localized: Welcome to Bobo Village!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6479306752
+    m_Localized: 'People here have a habit of
+
+      acting before they think.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6483501056
+    m_Localized: 'Since the Demon King''s curse,
+
+      monsters come every night.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6483501057
+    m_Localized: 'Defeat every region''s boss.
+
+      That breaks the castle''s barrier.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6483501058
+    m_Localized: 'Defeat the Demon King,
+
+      and our village can live in peace.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6483501059
+    m_Localized: 'Please lift the curse
+
+      on Bobo Village!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6483501060
+    m_Localized: 'But first, let''s learn
+
+      how to survive out here.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8261885952
+    m_Localized: Let's start by getting you moving.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8261885953
+    m_Localized: 'Use W, A, S, and D to move.
+
+      Move the mouse to look around.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8261885954
+    m_Localized: 'Press Space to jump over
+
+      the small obstacle ahead.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8261885955
+    m_Localized: Head to the marked spot!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10027687936
+    m_Localized: 'See that Crystal Orb?
+
+      That''s what they''re after.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10027687937
+    m_Localized: 'At night, monsters raid the village
+
+      and attack the Crystal
+      Orb.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10027687938
+    m_Localized: 'If the Crystal Orb breaks,
+
+      the village won''t hold out.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10027687939
+    m_Localized: 'Prepare outside by day.
+
+      Return at night to guard the orb.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11743158272
+    m_Localized: 'Here, you''ll need potions
+
+      to fight and stay alive.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11743158273
+    m_Localized: Press F to take out a potion.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11743158274
+    m_Localized: 'Pressing F draws
+
+      a potion at random.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11743158275
+    m_Localized: 'Check the bottom of the screen
+
+      to see which hand holds a
+      potion.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11743158276
+    m_Localized: 'Soon I''ll show you how
+
+      to pick a specific potion.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13471211520
+    m_Localized: Now let's try drinking a potion.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13471211521
+    m_Localized: 'If your hands are empty,
+
+      press F to take out a potion.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13471211522
+    m_Localized: 'Without aiming, hold
+
+      the left mouse button.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13471211523
+    m_Localized: 'Drink the whole potion.
+
+      Then we''ll move on.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15203459072
+    m_Localized: 'Let''s use a potion to break
+
+      the target ahead.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15203459073
+    m_Localized: 'You''re holding a mining potion.
+
+      Use it to break the rock.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15203459074
+    m_Localized: 'Tap the left mouse button
+
+      to throw it right away.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15203459075
+    m_Localized: 'Hold right-click to aim at it.
+
+      Tap the left button to throw.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15203459076
+    m_Localized: 'A miss returns the potion
+
+      to your hand. Aim and try again.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15203459077
+    m_Localized: 'Break the rock with a blast
+
+      to finish the exercise.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16948289536
+    m_Localized: 'You can hold one potion
+
+      in each hand.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16948289537
+    m_Localized: 'With a hand free, press F
+
+      or use a quick slot for a potion.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16948289538
+    m_Localized: 'Press Q to switch
+
+      which hand you use.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16948289539
+    m_Localized: 'Press Q to switch hands.
+
+      Watch the hand indicator below.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19066413056
+    m_Localized: Ready to make your own potions?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19066413057
+    m_Localized: 'First, you''ll need
+
+      to gather some ingredients.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19066413058
+    m_Localized: 'Walk up to an ingredient
+
+      and press E to pick it up.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19066413059
+    m_Localized: 'Gather the ingredients
+
+      marked ahead.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20815437824
+    m_Localized: 'Use a quick slot to take out
+
+      the potion you want.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20815437825
+    m_Localized: 'Slot 1 has a Perk-Up Potion.
+
+      Drink it to restore health.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20815437826
+    m_Localized: 'With a hand free,
+
+      press 1 to take it out.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20815437827
+    m_Localized: 'Hold the left mouse button
+
+      to drink the potion.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20815437828
+    m_Localized: 'When your health bar goes up,
+
+      the exercise is complete.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22627377152
+    m_Localized: 'Let''s craft a potion with
+
+      the ingredients you''ve gathered.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22627377153
+    m_Localized: Press Tab to open your inventory.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22627377154
+    m_Localized: 'Follow the prompts and right-click
+
+      Mysterious Powder, then
+      Craft.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22627377155
+    m_Localized: 'A trap potion still counts
+
+      for this crafting exercise.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24368013312
+    m_Localized: '1. Right-click an ingredient slot
+
+      to add the first ingredient.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24368013313
+    m_Localized: '2. Right-click a slot to add the second ingredient.
+
+      You
+      can use the same ingredient twice.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24368013314
+    m_Localized: 3. Left-click [Craft] to make the potion.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24368013315
+    m_Localized: Potion crafted! The inventory will close in 1 second.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26213507072
+    m_Localized: 'Open the village chest to see
+
+      the shared inventory and storage.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26213507073
+    m_Localized: 'Follow the arrow to the chest.
+
+      Press E to open it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26213507074
+    m_Localized: 'Follow the inventory prompts
+
+      to move a potion.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28235161600
+    m_Localized: 'Left-click [Potions] in storage on the right.
+
+      Left-click
+      a potion to move it to the shared inventory.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28235161601
+    m_Localized: 'Potion moved to the shared inventory!
+
+      The inventory will
+      close in 1 second.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30047100928
+    m_Localized: 'Move a potion to a personal slot.
+
+      Press Enter, then Tab
+      to open.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31930343424
+    m_Localized: 'Left-click [Potions] in the shared inventory.
+
+      Left-click
+      a potion to place it in a personal slot.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31930343425
+    m_Localized: 'Potion moved to a personal slot!
+
+      The inventory will close
+      in 1 second.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33876500480
+    m_Localized: 'Pick up small materials.
+
+      Use a potion to break trees.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33876500481
+    m_Localized: 'Snip-Snip Potion is in slot 4.
+
+      Press 4 to take it out for
+      logging.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33876500482
+    m_Localized: 'Hold right-click to aim.
+
+      Left-click to throw at the tree.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33876500483
+    m_Localized: 'A broken tree drops materials.
+
+      Get close and press E to
+      pick up.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33876500484
+    m_Localized: 'Go ahead and break
+
+      the marked tree!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36208533504
+    m_Localized: 'Breaking a tree drops
+
+      a bag of materials on the ground.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36208533505
+    m_Localized: 'Walk up to the dropped wood
+
+      and press E to pick it up.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36208533506
+    m_Localized: 'The shared inventory holds them.
+
+      Use them to craft potions.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38498623488
+    m_Localized: 'A potion that looks safe
+
+      might still be a trap.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38498623489
+    m_Localized: 'I''ve set up a trap potion
+
+      in quick slot 1 for this exercise.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38498623490
+    m_Localized: Press 1 to take out the potion.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38498623491
+    m_Localized: 'Hold R to shake
+
+      the potion you''re holding.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38498623492
+    m_Localized: 'In the inspection window, read
+
+      the trap keyword below its
+      name.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38498623493
+    m_Localized: 'Release R when you''re done
+
+      inspecting the potion.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40482529280
+    m_Localized: 'The potion you just inspected
+
+      has a Black Hole trap.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40482529281
+    m_Localized: 'Try throwing or drinking it
+
+      to see what happens.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40482529282
+    m_Localized: 'Tap the left mouse button
+
+      to throw it right away.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40482529283
+    m_Localized: 'Hold right-click to aim.
+
+      Tap the left button to throw.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40482529284
+    m_Localized: 'Hold the left mouse button
+
+      without aiming to drink it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40482529285
+    m_Localized: 'Drinking it spawns a black hole.
+
+      Stay inside and you''ll
+      take damage.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40482529286
+    m_Localized: 'Even healing potions can be traps.
+
+      Use it, then get out
+      of range.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42390937600
+    m_Localized: 'Before fighting monsters,
+
+      let''s check your sanity.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42390937601
+    m_Localized: 'At 30 sanity or below, confusion
+
+      reverses your movement
+      controls.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42390937602
+    m_Localized: 'For a moment, I''ll drop
+
+      your sanity to 20.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42390937603
+    m_Localized: 'W goes back and S goes forward.
+
+      A goes right and D goes
+      left.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42390937604
+    m_Localized: 'Follow the diagram and try
+
+      moving with W, A, S, and D.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42390937605
+    m_Localized: 'Walk with reversed keys for 5 sec.
+
+      Then see what lower sanity
+      does.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44328706048
+    m_Localized: 'Bobo Village had enough fools.
+
+      Then the Demon King cursed
+      us.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44328706049
+    m_Localized: 'When your sanity hits 10%,
+
+      the ''Die!'' curse appears.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44328706050
+    m_Localized: 'At 0 sanity, the Demon King''s
+
+      curse knocks you down.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46492966912
+    m_Localized: Oh! Wait a second!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48850165760
+    m_Localized: 'Phew, you''re back in Bobo Village!
+
+      Your potions are where
+      you fell.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48850165761
+    m_Localized: 'Follow the arrow to the chest.
+
+      Press E to open it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48850165762
+    m_Localized: 'Click a potion in the chest
+
+      to put it back in your inventory.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50813100032
+    m_Localized: 'Now take a look at
+
+      the body temperature gauge.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50813100033
+    m_Localized: 'Your temp drops in cold regions
+
+      and rises in hot ones.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50813100034
+    m_Localized: 'You become cold at 30 or below,
+
+      and hot at 70 or above.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50813100035
+    m_Localized: 'While cold, you can''t move
+
+      for 1 second every 5 seconds.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50813100036
+    m_Localized: 'See the gauge drop to 20.
+
+      Watch for freezing over 7s.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52822171648
+    m_Localized: 'Let''s warm up with
+
+      a Toasty Potion.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52822171649
+    m_Localized: 'There''s a Toasty Potion in slot 1.
+
+      Press 1 to take it out.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52822171650
+    m_Localized: 'Hold the left button to drink.
+
+      Watch your temperature rise.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52822171651
+    m_Localized: 'Toasty Potion raises temp by 15.
+
+      I''ll reset it once you
+      warm up.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54600556544
+    m_Localized: The sun's going down already!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54600556545
+    m_Localized: 'You''ve learned the basics.
+
+      Time to put them to use.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54600556546
+    m_Localized: 'At night, monsters swarm
+
+      toward the Crystal Orb.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54600556547
+    m_Localized: 'Get your potions ready
+
+      and move near the Crystal Orb.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54600556548
+    m_Localized: 'Stop the monsters
+
+      before they reach it!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56496381952
+    m_Localized: 'You survived the first night!
+
+      Ready to face a regional boss?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56496381953
+    m_Localized: 'Defeat each region''s boss
+
+      to break the castle barrier.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56496381954
+    m_Localized: 'You''ll face the regional boss
+
+      who leads the wolf pack.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56496381955
+    m_Localized: 'Follow the arrow to the marked
+
+      entrance to the boss area.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58497064960
+    m_Localized: 'The wolf pack''s leader ahead
+
+      is the regional boss you''ll
+      face.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58497064961
+    m_Localized: 'I''ll fully restore your HP
+
+      and reset survival stats first.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58497064962
+    m_Localized: 'Fight with potions. Watch out
+
+      for the boss''s pack of wolves.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58497064963
+    m_Localized: 'Get potions from your inventory.
+
+      If hurt, drink a healing
+      potion.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58497064964
+    m_Localized: 'Defeat the wolf leader
+
+      to finish the final exercise!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60459999232
+    m_Localized: 'You defeated the regional boss!
+
+      That''s the end of your
+      training.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60459999233
+    m_Localized: 'Gather ingredients by day
+
+      and craft the potions you need.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60459999234
+    m_Localized: 'When night falls, return to town
+
+      to defend the Crystal Orb.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60459999235
+    m_Localized: 'Beat the other regional bosses
+
+      to break the rest of the
+      barrier.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60459999236
+    m_Localized: 'Defeat the Demon King
+
+      and lift the curse on Bobo Village!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60459999237
+    m_Localized: 'And be careful what you
+
+      gulp down out there.'
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

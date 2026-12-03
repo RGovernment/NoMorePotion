@@ -1,0 +1,227 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Main_en-US
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en-US
+  m_SharedData: {fileID: 11400000, guid: 60dee65a33cd6964d85cddc3fe516064, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 13503639552
+    m_Localized: MultiPlay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112820563968
+    m_Localized: SinglePlay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 165165477888
+    m_Localized: Option
+    m_Metadata:
+      m_Items: []
+  - m_Id: 223516635136
+    m_Localized: Exit Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1569825304576
+    m_Localized: Connecting to the server...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7471563354112
+    m_Localized: Edit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7645073321984
+    m_Localized: Ranking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014876717056
+    m_Localized: Lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8142316449792
+    m_Localized: Quick Match
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9496804012032
+    m_Localized: Create
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10147659329536
+    m_Localized: 'Current Rooms : '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10254798630912
+    m_Localized: ' '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12492170407936
+    m_Localized: Enter Room Code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12800938291200
+    m_Localized: Code...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13356025065472
+    m_Localized: Edit Nickname
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13523625259008
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13575001288704
+    m_Localized: Save
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13745428443136
+    m_Localized: Max 10 characters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26090858950656
+    m_Localized: 'Default : [Nickname]''s Room'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34076725686272
+    m_Localized: Max Player
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34384654708736
+    m_Localized: Private
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34844887298048
+    m_Localized: "Fastest Clears \xB7 Top 10 Teams"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36514182541312
+    m_Localized: 1st
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36573636800512
+    m_Localized: 2nd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36602095153152
+    m_Localized: 3rd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38224686821376
+    m_Localized: Rank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38230554652672
+    m_Localized: Team Members
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38231192186880
+    m_Localized: Clear Day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38232261734400
+    m_Localized: Play Time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39531288014848
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44130015195136
+    m_Localized: Loading...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45217489170432
+    m_Localized: Choose Player Color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45395990360064
+    m_Localized: Game Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45498029387776
+    m_Localized: Ready!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45665596026880
+    m_Localized: Message...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45862929641472
+    m_Localized: Send
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46000465063936
+    m_Localized: Exit Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46284138426368
+    m_Localized: Player
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46506042273792
+    m_Localized: Room Code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46913011396608
+    m_Localized: Save Slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47137394077696
+    m_Localized: Go Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47375324360704
+    m_Localized: New Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47431230238720
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79352744194048
+    m_Localized: Confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79773109923840
+    m_Localized: Notice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86072618987520
+    m_Localized: Empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86236553359360
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86550895472640
+    m_Localized: Host
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86686853836800
+    m_Localized: Me
+    m_Metadata:
+      m_Items: []
+  - m_Id: 795457687203840
+    m_Localized: Join
+    m_Metadata:
+      m_Items: []
+  - m_Id: 874398863142912
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

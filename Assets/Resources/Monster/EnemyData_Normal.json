@@ -1,0 +1,73 @@
+[
+  {
+    "Id": 40001,
+    "HP": 300,
+    "Speed": 2.8,
+    "DamageType": "Normal",
+    "AtkPoint": 100,
+    "AttackPower": 1,
+    "Immune": {
+      "2": -10
+    },
+    "SpawnArea": "Plain"
+  },
+  {
+    "Id": 40002,
+    "HP": 500,
+    "Speed": 3,
+    "DamageType": "Normal",
+    "AtkPoint": 150,
+    "AttackPower": 1,
+    "Immune": {
+      "2": -10
+    },
+    "SpawnArea": "Plain"
+  },
+  {
+    "Id": 40003,
+    "HP": 700,
+    "Speed": 3.3,
+    "DamageType": "Normal",
+    "AtkPoint": 250,
+    "AttackPower": 1,
+    "Immune": {
+      "2": -40
+    },
+    "SpawnArea": "Plain"
+  },
+  {
+    "Id": 40004,
+    "HP": 1300,
+    "Speed": 4.4,
+    "DamageType": "Normal",
+    "AtkPoint": 300,
+    "AttackPower": 1,
+    "Immune": {
+    },
+    "SpawnArea": "Plain"
+  },
+  {
+    "Id": 40005,
+    "HP": 1200,
+    "Speed": 3.4,
+    "DamageType": "Normal",
+    "AtkPoint": 250,
+    "AttackPower": 1,
+    "Immune": {
+      "3": -15
+    },
+    "SpawnArea": "Desert"
+  },
+  {
+    "Id": 40006,
+    "HP": 1350,
+    "Speed": 3.6,
+    "DamageType": "Normal",
+    "AtkPoint": 250,
+    "AttackPower": 1,
+    "Immune": {
+      "3": -30
+    },
+    "SpawnArea": "Desert"
+  }
+]

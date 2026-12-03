@@ -1,0 +1,160 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: InGame Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: InGame
+  m_TableCollectionNameGuidString: b430352e34b170648b51441cc885ab58
+  m_Entries:
+  - m_Id: 9011539968
+    m_Key: CounterText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 923457892352
+    m_Key: RegionBosses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1191155150848
+    m_Key: Plain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244846436352
+    m_Key: Forest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1327419699200
+    m_Key: Glacier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1376446918656
+    m_Key: Volcano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1291554205696
+    m_Key: Desert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395960586240
+    m_Key: BodyTemp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2748680581120
+    m_Key: Sanity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2778850209792
+    m_Key: Hydration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2821263011840
+    m_Key: Satiety
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4228904988672
+    m_Key: ActiveHand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34429852528640
+    m_Key: Down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34659796856832
+    m_Key: BoboVilWakeUpMsg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34863270932480
+    m_Key: ChestHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35073858547712
+    m_Key: Respawn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35435340443648
+    m_Key: Result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35674315108352
+    m_Key: TotalPlayTime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35841416179712
+    m_Key: DaysSurvived
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36481563439104
+    m_Key: Public
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36545111339008
+    m_Key: Private
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36595849834496
+    m_Key: Material
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36756877553664
+    m_Key: Potion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40938208571392
+    m_Key: SuccessRate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40939634634752
+    m_Key: KeepIngredients
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41221655441408
+    m_Key: Storage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41790033965056
+    m_Key: Box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42471927132160
+    m_Key: VoteTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42826094161920
+    m_Key: Agree
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43273873862656
+    m_Key: Decline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43502345990144
+    m_Key: VoteDelay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43423660847104
+    m_Key: RespawnDelay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 694635016040448
+    m_Key: Salvage
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 7250889541368939005
+  references:
+    version: 2
+    RefIds:
+    - rid: 7250889541368939005
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796020983107

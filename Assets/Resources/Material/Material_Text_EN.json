@@ -1,0 +1,137 @@
+[
+  {
+    "Id": 20000,
+    "Name": "Mystery Powder",
+    "Description": "A mysterious powder."
+  },
+  {
+    "Id": 20001,
+    "Name": "Fire Stone",
+    "Description": "A stone holding the power of flame."
+  },
+  {
+    "Id": 20002,
+    "Name": "Grass",
+    "Description": "Fresh grass that grows in the fields."
+  },
+  {
+    "Id": 20003,
+    "Name": "Mushroom Powder",
+    "Description": "Fine powder shed from a mushroom."
+  },
+  {
+    "Id": 20004,
+    "Name": "Dry Stone Shard",
+    "Description": "A stone shard baked dry by long hours of sunlight."
+  },
+  {
+    "Id": 20005,
+    "Name": "Bone Shard",
+    "Description": "A hard bone fragment of unknown origin."
+  },
+  {
+    "Id": 20006,
+    "Name": "Mushroom",
+    "Description": "A mushroom with a moist cap and a plump stem."
+  },
+  {
+    "Id": 20007,
+    "Name": "Cactus",
+    "Description": "A cactus that holds water beneath its sharp spines."
+  },
+  {
+    "Id": 20008,
+    "Name": "Fire Powder",
+    "Description": "Hot powder that glitters with tiny sparks."
+  },
+  {
+    "Id": 20009,
+    "Name": "Ice Crystal",
+    "Description": "A clear crystal holding a biting chill."
+  },
+  {
+    "Id": 20010,
+    "Name": "Wood",
+    "Description": "A piece of wood with a faint scent of the forest."
+  },
+  {
+    "Id": 20011,
+    "Name": "Stone Shard",
+    "Description": "A small shard broken off a solid rock."
+  },
+  {
+    "Id": 20012,
+    "Name": "Dry Wood",
+    "Description": "A piece of wood, light and brittle from drying out."
+  },
+  {
+    "Id": 20013,
+    "Name": "Petal",
+    "Description": "A soft petal carrying a gentle fragrance."
+  },
+  {
+    "Id": 20014,
+    "Name": "Yellow Powder",
+    "Description": "Yellow mushroom powder that stings your fingertips."
+  },
+  {
+    "Id": 20015,
+    "Name": "Purple Powder",
+    "Description": "Purple powder with a sharp scent that tickles your nose."
+  },
+  {
+    "Id": 20016,
+    "Name": "Blue Powder",
+    "Description": "Fine mushroom powder with a clear blue glow."
+  },
+  {
+    "Id": 20017,
+    "Name": "Red Powder",
+    "Description": "Red mushroom powder holding a gentle warmth."
+  },
+  {
+    "Id": 20018,
+    "Name": "Black Powder",
+    "Description": "Pitch-black mushroom powder that seems to swallow light."
+  },
+  {
+    "Id": 20019,
+    "Name": "Ice Shard",
+    "Description": "A shard of ice that chills your hand when held."
+  },
+  {
+    "Id": 20020,
+    "Name": "Frost Wood",
+    "Description": "Cold wood with frost formed between its grains."
+  },
+  {
+    "Id": 20021,
+    "Name": "Desert Petal",
+    "Description": "A tough petal that endured the scorching sandstorms."
+  },
+  {
+    "Id": 20022,
+    "Name": "Frost Petal",
+    "Description": "A cold petal covered in a thin layer of frost."
+  },
+  {
+    "Id": 20023,
+    "Name": "Aloe",
+    "Description": "Aloe whose thick leaves are full of cool sap."
+  },
+  {
+    "Id": 20024,
+    "Name": "Ice Powder",
+    "Description": "Mushroom powder, white and cold as snow."
+  },
+  {
+    "Id": 20025,
+    "Name": "Dry Grass",
+    "Description": "Grass dried crisp in the sun, rustling at a touch."
+  },
+  {
+    "Id": 20026,
+    "Name": "Black Stone",
+    "Description": "A black stone with a faint aura of darkness."
+  }
+]

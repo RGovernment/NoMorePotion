@@ -1,0 +1,178 @@
+[
+  {
+    "Id": "Battle",
+    "Description": "전투"
+  },
+  {
+    "Id": "Gathering",
+    "Description": "채집"
+  },
+  {
+    "Id": "Status",
+    "Description": "상태변화"
+  },
+
+  {
+    "Id": "BodyTemperature",
+    "Description": "체온"
+  },
+  {
+    "Id": "MentalStrength",
+    "Description": "정신력"
+  },
+  {
+    "Id": "Hydration",
+    "Description": "수분"
+  },
+  {
+    "Id": "Satiation",
+    "Description": "포만감"
+  },
+
+  {
+    "Id": "Damage",
+    "Description": "피해"
+  },
+  {
+    "Id": "Heal",
+    "Description": "회복"
+  },
+
+  {
+    "Id": "None",
+    "Description": "고정"
+  },
+  {
+    "Id": "Normal",
+    "Description": "일반"
+  },
+  {
+    "Id": "Fire",
+    "Description": "화염"
+  },
+  {
+    "Id": "Ice",
+    "Description": "얼음"
+  },
+  {
+    "Id": "Electric",
+    "Description": "전기"
+  },
+  {
+    "Id": "Dark",
+    "Description": "어둠"
+  },
+
+  {
+    "Id": "Tree",
+    "Description": "나무"
+  },
+  {
+    "Id": "Flower",
+    "Description": "꽃"
+  },
+  {
+    "Id": "Grass",
+    "Description": "풀"
+  },
+  {
+    "Id": "Mushroom",
+    "Description": "버섯"
+  },
+  {
+    "Id": "Mineral",
+    "Description": "광석"
+  },
+  {
+    "Id": "Bone",
+    "Description": "뼈"
+  },
+
+  {
+    "Id": "Buff",
+    "Description": "버프"
+  },
+  {
+    "Id": "Debuff",
+    "Description": "디버프"
+  },
+
+  {
+    "Id": "MoveSpeed",
+    "Description": "이동속도"
+  },
+  {
+    "Id": "AttackPower",
+    "Description": "주는 피해"
+  },
+  {
+    "Id": "Defense",
+    "Description": "저항"
+  },
+  {
+    "Id": "Vision",
+    "Description": "시야"
+  },
+
+  {
+    "Id": "StopPlayerMove",
+    "Description": "추위"
+  },
+  {
+    "Id": "ConsumeFirstItem",
+    "Description": "허기"
+  },
+  {
+    "Id": "DrinkHeldPotion",
+    "Description": "갈증"
+  },
+
+  {
+    "Id": "PotionFail",
+    "Description": "포션 제조 실패율"
+  },
+  {
+    "Id": "Material",
+    "Description": "재료"
+  },
+  {
+    "Id": "Instance",
+    "Description": "즉발"
+  },
+  {
+    "Id": "TimeText",
+    "Description": "[Time]초"
+  },
+  {
+    "Id": "InstanceValue",
+    "Description": "[Value] / 즉발"
+  },
+  {
+    "Id": "DurationAttack",
+    "Description": "초당 [Value] / [Time]초"
+  },
+  {
+    "Id": "PlantGroup",
+    "Description": "초목"
+  },
+  {
+    "Id": "MineralGroup",
+    "Description": "광물"
+  },
+  {
+    "Id": "Breakable",
+    "Description": "파괴 가능"
+  },
+  {
+    "Id": "NoEffect",
+    "Description": "효과 없음"
+  },
+  {
+    "Id": "ReturnToVillage",
+    "Description": "마을로 귀환"
+  },
+  {
+    "Id": "ReturnBlockedInCastle",
+    "Description": "마왕성 안에서는 마을로 돌아갈 수 없습니다."
+  }
+]

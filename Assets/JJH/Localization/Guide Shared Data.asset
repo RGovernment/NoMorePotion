@@ -1,0 +1,516 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Guide Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Guide
+  m_TableCollectionNameGuidString: f70fc1f7401d82d4a843a28459f776c3
+  m_Entries:
+  - m_Id: 6408003584
+    m_Key: 01GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6479306752
+    m_Key: 01GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6483501056
+    m_Key: 01GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6483501057
+    m_Key: 01GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6483501058
+    m_Key: 01GuideEvent_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6483501059
+    m_Key: 01GuideEvent_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6483501060
+    m_Key: 01GuideEvent_07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8261885952
+    m_Key: 02GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8261885953
+    m_Key: 02GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8261885954
+    m_Key: 02GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8261885955
+    m_Key: 02GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10027687936
+    m_Key: 03GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10027687937
+    m_Key: 03GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10027687938
+    m_Key: 03GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10027687939
+    m_Key: 03GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11743158272
+    m_Key: 04GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11743158273
+    m_Key: 04GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11743158274
+    m_Key: 04GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11743158275
+    m_Key: 04GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11743158276
+    m_Key: 04GuideEvent_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13471211520
+    m_Key: 05GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13471211521
+    m_Key: 05GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13471211522
+    m_Key: 05GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13471211523
+    m_Key: 05GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15203459072
+    m_Key: 06GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15203459073
+    m_Key: 06GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15203459074
+    m_Key: 06GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15203459075
+    m_Key: 06GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15203459076
+    m_Key: 06GuideEvent_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15203459077
+    m_Key: 06GuideEvent_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16948289536
+    m_Key: 07GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16948289537
+    m_Key: 07GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16948289538
+    m_Key: 07GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16948289539
+    m_Key: 07GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19066413056
+    m_Key: 08GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19066413057
+    m_Key: 08GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19066413058
+    m_Key: 08GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19066413059
+    m_Key: 08GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20815437824
+    m_Key: 09GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20815437825
+    m_Key: 09GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20815437826
+    m_Key: 09GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20815437827
+    m_Key: 09GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20815437828
+    m_Key: 09GuideEvent_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22627377152
+    m_Key: 10GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22627377153
+    m_Key: 10GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22627377154
+    m_Key: 10GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22627377155
+    m_Key: 10GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24368013312
+    m_Key: 11GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24368013313
+    m_Key: 11GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24368013314
+    m_Key: 11GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24368013315
+    m_Key: 11GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26213507072
+    m_Key: 12GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26213507073
+    m_Key: 12GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26213507074
+    m_Key: 12GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28235161600
+    m_Key: 13GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28235161601
+    m_Key: 13GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30047100928
+    m_Key: 14GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31930343424
+    m_Key: 15GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31930343425
+    m_Key: 15GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33876500480
+    m_Key: 16GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33876500481
+    m_Key: 16GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33876500482
+    m_Key: 16GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33876500483
+    m_Key: 16GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33876500484
+    m_Key: 16GuideEvent_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36208533504
+    m_Key: 17GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36208533505
+    m_Key: 17GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36208533506
+    m_Key: 17GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38498623488
+    m_Key: 18GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38498623489
+    m_Key: 18GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38498623490
+    m_Key: 18GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38498623491
+    m_Key: 18GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38498623492
+    m_Key: 18GuideEvent_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38498623493
+    m_Key: 18GuideEvent_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40482529280
+    m_Key: 19GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40482529281
+    m_Key: 19GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40482529282
+    m_Key: 19GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40482529283
+    m_Key: 19GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40482529284
+    m_Key: 19GuideEvent_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40482529285
+    m_Key: 19GuideEvent_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40482529286
+    m_Key: 19GuideEvent_07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42390937600
+    m_Key: 20GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42390937601
+    m_Key: 20GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42390937602
+    m_Key: 20GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42390937603
+    m_Key: 20GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42390937604
+    m_Key: 20GuideEvent_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42390937605
+    m_Key: 20GuideEvent_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44328706048
+    m_Key: 21GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44328706049
+    m_Key: 21GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44328706050
+    m_Key: 21GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46492966912
+    m_Key: 22GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48850165760
+    m_Key: 24GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48850165761
+    m_Key: 24GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48850165762
+    m_Key: 24GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50813100032
+    m_Key: 25GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50813100033
+    m_Key: 25GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50813100034
+    m_Key: 25GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50813100035
+    m_Key: 25GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50813100036
+    m_Key: 25GuideEvent_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52822171648
+    m_Key: 26GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52822171649
+    m_Key: 26GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52822171650
+    m_Key: 26GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52822171651
+    m_Key: 26GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54600556544
+    m_Key: 27GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54600556545
+    m_Key: 27GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54600556546
+    m_Key: 27GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54600556547
+    m_Key: 27GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54600556548
+    m_Key: 27GuideEvent_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56496381952
+    m_Key: 28GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56496381953
+    m_Key: 28GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56496381954
+    m_Key: 28GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56496381955
+    m_Key: 28GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58497064960
+    m_Key: 29GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58497064961
+    m_Key: 29GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58497064962
+    m_Key: 29GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58497064963
+    m_Key: 29GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58497064964
+    m_Key: 29GuideEvent_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60459999232
+    m_Key: 30GuideEvent_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60459999233
+    m_Key: 30GuideEvent_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60459999234
+    m_Key: 30GuideEvent_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60459999235
+    m_Key: 30GuideEvent_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60459999236
+    m_Key: 30GuideEvent_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60459999237
+    m_Key: 30GuideEvent_06
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 8929128477765927108
+  references:
+    version: 2
+    RefIds:
+    - rid: 8929128477765927108
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796174060684

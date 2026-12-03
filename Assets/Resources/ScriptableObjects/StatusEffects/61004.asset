@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28744d3fd95c3b040a4f82bc51b21e13, type: 3}
+  m_Name: 61004
+  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.SO.StatusEffectData
+  _statusEffectIcon: {fileID: 21300000, guid: d5552e1b25178384799129b7e96972d8, type: 3}
+  _statusEffectID: 61004
+  _statusEffectName: "\uAC08\uC99D"
+  _statusEffectDesc: "\uB4E4\uACE0 \uC788\uB294 \uD3EC\uC158\uC744 \uC989\uC2DC \uC18C\uBAA8\uD558\uBA70,
+    \uC544\uBB34\uAC83\uB3C4 \uC5C6\uB2E4\uBA74 \uBB3C\uC57D\uC774 \uC190\uC5D0 \uC0DD\uAE30\uB294
+    \uC21C\uAC04 \uC18C\uBAA8\uD55C\uB2E4."
+  _statusEffectType: 2
+  _hasDuration: 0
+  _stackPolicy: 1
+  _modules:
+  - rid: 4119466663539376511
+  references:
+    version: 2
+    RefIds:
+    - rid: 4119466663539376511
+      type: {class: PeriodicActionModule, ns: Enzeun.SO, asm: Assembly-CSharp}
+      data:
+        _actionType: 3
+        _intervalSeconds: 5
+        _durationSeconds: 0
+        _amount: 0

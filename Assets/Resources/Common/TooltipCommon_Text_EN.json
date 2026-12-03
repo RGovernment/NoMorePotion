@@ -1,0 +1,178 @@
+[
+  {
+    "Id": "Battle",
+    "Description": "Combat"
+  },
+  {
+    "Id": "Gathering",
+    "Description": "Gathering"
+  },
+  {
+    "Id": "Status",
+    "Description": "Status Effect"
+  },
+
+  {
+    "Id": "BodyTemperature",
+    "Description": "Body Temp"
+  },
+  {
+    "Id": "MentalStrength",
+    "Description": "Sanity"
+  },
+  {
+    "Id": "Hydration",
+    "Description": "Hydration"
+  },
+  {
+    "Id": "Satiation",
+    "Description": "Satiety"
+  },
+
+  {
+    "Id": "Damage",
+    "Description": "Damage"
+  },
+  {
+    "Id": "Heal",
+    "Description": "Heal"
+  },
+
+  {
+    "Id": "None",
+    "Description": "Fixed"
+  },
+  {
+    "Id": "Normal",
+    "Description": "Normal"
+  },
+  {
+    "Id": "Fire",
+    "Description": "Fire"
+  },
+  {
+    "Id": "Ice",
+    "Description": "Ice"
+  },
+  {
+    "Id": "Electric",
+    "Description": "Electric"
+  },
+  {
+    "Id": "Dark",
+    "Description": "Dark"
+  },
+
+  {
+    "Id": "Tree",
+    "Description": "Tree"
+  },
+  {
+    "Id": "Flower",
+    "Description": "Flower"
+  },
+  {
+    "Id": "Grass",
+    "Description": "Grass"
+  },
+  {
+    "Id": "Mushroom",
+    "Description": "Mushroom"
+  },
+  {
+    "Id": "Mineral",
+    "Description": "Ore"
+  },
+  {
+    "Id": "Bone",
+    "Description": "Bone"
+  },
+
+  {
+    "Id": "Buff",
+    "Description": "Buff"
+  },
+  {
+    "Id": "Debuff",
+    "Description": "Debuff"
+  },
+
+  {
+    "Id": "MoveSpeed",
+    "Description": "Move Speed"
+  },
+  {
+    "Id": "AttackPower",
+    "Description": "Damage Dealt"
+  },
+  {
+    "Id": "Defense",
+    "Description": "Resistance"
+  },
+  {
+    "Id": "Vision",
+    "Description": "Vision"
+  },
+
+  {
+    "Id": "StopPlayerMove",
+    "Description": "Cold"
+  },
+  {
+    "Id": "ConsumeFirstItem",
+    "Description": "Hunger"
+  },
+  {
+    "Id": "DrinkHeldPotion",
+    "Description": "Thirst"
+  },
+
+  {
+    "Id": "PotionFail",
+    "Description": "Craft Failure Rate"
+  },
+  {
+    "Id": "Material",
+    "Description": "Material"
+  },
+  {
+    "Id": "Instance",
+    "Description": "Instant"
+  },
+  {
+    "Id": "TimeText",
+    "Description": "[Time]s"
+  },
+  {
+    "Id": "InstanceValue",
+    "Description": "[Value] / Instant"
+  },
+  {
+    "Id": "DurationAttack",
+    "Description": "[Value]/s for [Time]s"
+  },
+  {
+    "Id": "PlantGroup",
+    "Description": "Plants"
+  },
+  {
+    "Id": "MineralGroup",
+    "Description": "Minerals"
+  },
+  {
+    "Id": "Breakable",
+    "Description": "Breakable"
+  },
+  {
+    "Id": "NoEffect",
+    "Description": "No Effect"
+  },
+  {
+    "Id": "ReturnToVillage",
+    "Description": "Return to Village"
+  },
+  {
+    "Id": "ReturnBlockedInCastle",
+    "Description": "You can't return to the village inside the Demon King's castle."
+  }
+]

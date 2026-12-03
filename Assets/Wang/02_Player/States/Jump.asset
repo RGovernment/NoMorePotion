@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8716a113d584a4948b65df96d717fa5e, type: 3}
+  m_Name: Jump
+  m_EditorClassIdentifier: Assembly-CSharp::SOJumpState
+  clip: {fileID: -623603649343465320, guid: 514fa51582eb07144878d28b90cefaf4, type: 3}
+  animationSpeed: 1
+  jumpSpeed: 8
+  jumpClip: {fileID: 8300000, guid: 538fc318ee5ae7a4788f483a75baf22b, type: 3}
+  landingClip: {fileID: 8300000, guid: 963b19db881837c4ebf84b1ef7b64eee, type: 3}

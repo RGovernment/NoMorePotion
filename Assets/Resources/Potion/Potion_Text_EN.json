@@ -1,0 +1,470 @@
+[
+  {
+    "Id": 10001,
+    "Name": "Mystery Potion (S)",
+    "Description": "A basic potion.",
+    "Effect": "Neutral Damage 50\nHP + 2%\nHydration + 2%\nSatiety + 2%\nBody Temp + 1%\nSanity + 1%"
+  },
+  {
+    "Id": 10002,
+    "Name": "Mystery Potion (M)",
+    "Description": "A basic potion.\nIts larger size amplifies the effect.",
+    "Effect": "Neutral Damage 80\nHP + 3%\nHydration + 3%\nSatiety + 3%\nBody Temp + 2%\nSanity + 2%"
+  },
+  {
+    "Id": 10003,
+    "Name": "Mystery Potion (L)",
+    "Description": "A basic potion.\nIts larger size amplifies the effect.",
+    "Effect": "Neutral Damage 150\nHP + 5%\nHydration + 5%\nSatiety + 5%\nBody Temp + 3%\nSanity + 3%"
+  },
+  {
+    "Id": 10004,
+    "Name": "Perk-Up Potion (S)",
+    "Description": "A potion that restores health",
+    "Effect": "HP + 20%\nHydration + 5%\nSatiety + 5%"
+  },
+  {
+    "Id": 10005,
+    "Name": "Perk-Up Potion (M)",
+    "Description": "A potion that restores health\nIts larger size amplifies the effect.",
+    "Effect": "HP + 35%\nHydration + 5%\nSatiety + 5%"
+  },
+  {
+    "Id": 10006,
+    "Name": "Perk-Up Potion (L)",
+    "Description": "A potion that restores health\nIts larger size amplifies the effect.",
+    "Effect": "HP + 60%\nHydration + 5%\nSatiety + 5%"
+  },
+  {
+    "Id": 10007,
+    "Name": "Heave-Ho Potion (S)",
+    "Description": "A potion that increases damage dealt for a while",
+    "Effect": "Damage Dealt + 20%\nHydration + 5%\nSatiety + 5%"
+  },
+  {
+    "Id": 10008,
+    "Name": "Heave-Ho Potion (M)",
+    "Description": "A potion that increases damage dealt for a while\nIts larger size amplifies the effect.",
+    "Effect": "Damage Dealt + 35%\nHydration + 5%\nSatiety + 5%"
+  },
+  {
+    "Id": 10009,
+    "Name": "Heave-Ho Potion (L)",
+    "Description": "A potion that increases damage dealt for a while\nIts larger size amplifies the effect.",
+    "Effect": "Damage Dealt + 60%\nHydration + 5%\nSatiety + 5%"
+  },
+  {
+    "Id": 10010,
+    "Name": "Toasty Potion (S)",
+    "Description": "A potion that warms the body",
+    "Effect": "Body Temp + 15%\nHydration - 10%\nSatiety + 5%"
+  },
+  {
+    "Id": 10011,
+    "Name": "Toasty Potion (M)",
+    "Description": "A potion that warms the body\nIts larger size amplifies the effect.",
+    "Effect": "Body Temp + 25%\nHydration - 10%\nSatiety + 5%"
+  },
+  {
+    "Id": 10012,
+    "Name": "Toasty Potion (L)",
+    "Description": "A potion that warms the body\nIts larger size amplifies the effect.",
+    "Effect": "Body Temp + 40%\nHydration - 10%\nSatiety + 5%"
+  },
+  {
+    "Id": 10013,
+    "Name": "Burp Potion (S)",
+    "Description": "A potion that increases satiety",
+    "Effect": "Satiety + 15%\nBody Temp + 2%"
+  },
+  {
+    "Id": 10014,
+    "Name": "Burp Potion (M)",
+    "Description": "A potion that increases satiety\nIts larger size amplifies the effect.",
+    "Effect": "Satiety + 25%\nBody Temp + 2%"
+  },
+  {
+    "Id": 10015,
+    "Name": "Burp Potion (L)",
+    "Description": "A potion that increases satiety\nIts larger size amplifies the effect.",
+    "Effect": "Satiety + 40%\nBody Temp + 2%"
+  },
+  {
+    "Id": 10016,
+    "Name": "Slurp Potion (S)",
+    "Description": "A potion that restores hydration",
+    "Effect": "Hydration + 15%\nBody Temp - 2%"
+  },
+  {
+    "Id": 10017,
+    "Name": "Slurp Potion (M)",
+    "Description": "A potion that restores hydration\nIts larger size amplifies the effect.",
+    "Effect": "Hydration + 25%\nBody Temp - 2%"
+  },
+  {
+    "Id": 10018,
+    "Name": "Slurp Potion (L)",
+    "Description": "A potion that restores hydration\nIts larger size amplifies the effect.",
+    "Effect": "Hydration + 40%\nBody Temp - 2%"
+  },
+  {
+    "Id": 10019,
+    "Name": "Smiley Potion (S)",
+    "Description": "A potion that raises sanity",
+    "Effect": "Sanity + 5%\nHydration + 5%"
+  },
+  {
+    "Id": 10020,
+    "Name": "Smiley Potion (M)",
+    "Description": "A potion that raises sanity\nIts larger size amplifies the effect.",
+    "Effect": "Sanity + 8%\nHydration + 5%"
+  },
+  {
+    "Id": 10021,
+    "Name": "Smiley Potion (L)",
+    "Description": "A potion that raises sanity\nIts larger size amplifies the effect.",
+    "Effect": "Sanity + 12%\nHydration + 5%"
+  },
+  {
+    "Id": 10022,
+    "Name": "Zoom Potion (S)",
+    "Description": "A potion that increases move speed",
+    "Effect": "Move Speed + 20%\nHydration - 5%\nSatiety - 5%\nSanity - 5%"
+  },
+  {
+    "Id": 10023,
+    "Name": "Zoom Potion (M)",
+    "Description": "A potion that increases move speed\nIts larger size amplifies the effect.",
+    "Effect": "Move Speed + 30%\nHydration - 5%\nSatiety - 5%\nSanity - 5%"
+  },
+  {
+    "Id": 10024,
+    "Name": "Zoom Potion (L)",
+    "Description": "A potion that increases move speed\nIts larger size amplifies the effect.",
+    "Effect": "Move Speed + 50%\nHydration - 5%\nSatiety - 5%\nSanity - 5%"
+  },
+  {
+    "Id": 10025,
+    "Name": "Sturdy Potion (S)",
+    "Description": "A potion that increases resistance for a while",
+    "Effect": "Resistance + 20%\nHydration + 5%\nSatiety + 5%"
+  },
+  {
+    "Id": 10026,
+    "Name": "Sturdy Potion (M)",
+    "Description": "A potion that increases resistance for a while\nIts larger size amplifies the effect.",
+    "Effect": "Resistance + 35%\nHydration + 5%\nSatiety + 5%"
+  },
+  {
+    "Id": 10027,
+    "Name": "Sturdy Potion (L)",
+    "Description": "A potion that increases resistance for a while\nIts larger size amplifies the effect.",
+    "Effect": "Resistance + 60%\nHydration + 5%\nSatiety + 5%"
+  },
+  {
+    "Id": 10028,
+    "Name": "Calm Potion (S)",
+    "Description": "A potion that calms you down\n(Body temp can't rise above 69% for a while.)",
+    "Effect": "Gain Calm buff\nHydration + 10%\nSatiety - 5%"
+  },
+  {
+    "Id": 10029,
+    "Name": "Calm Potion (M)",
+    "Description": "A potion that calms you down\n(Body temp can't rise above 69% for a while.)",
+    "Effect": "Gain Calm buff\nHydration + 10%\nSatiety - 5%"
+  },
+  {
+    "Id": 10030,
+    "Name": "Calm Potion (L)",
+    "Description": "A potion that calms you down\n(Body temp can't rise above 69% for a while.)",
+    "Effect": "Gain Calm buff\nHydration + 10%\nSatiety - 5%"
+  },
+  {
+    "Id": 10031,
+    "Name": "Passion Potion (S)",
+    "Description": "A potion that fills you with passion\n(Body temp can't drop below 31% for a while.)",
+    "Effect": "Gain Hot-Blooded buff\nHydration - 5%\nSatiety + 5%"
+  },
+  {
+    "Id": 10032,
+    "Name": "Passion Potion (M)",
+    "Description": "A potion that fills you with passion\n(Body temp can't drop below 31% for a while.)",
+    "Effect": "Gain Hot-Blooded buff\nHydration - 5%\nSatiety + 5%"
+  },
+  {
+    "Id": 10033,
+    "Name": "Passion Potion (L)",
+    "Description": "A potion that fills you with passion\n(Body temp can't drop below 31% for a while.)",
+    "Effect": "Gain Hot-Blooded buff\nHydration - 5%\nSatiety + 5%"
+  },
+  {
+    "Id": 10034,
+    "Name": "Cool Potion (S)",
+    "Description": "A potion that cools the body",
+    "Effect": "Body Temp - 15%\nHydration + 10%\nSatiety - 5%"
+  },
+  {
+    "Id": 10035,
+    "Name": "Cool Potion (M)",
+    "Description": "A potion that cools the body\nIts larger size amplifies the effect.",
+    "Effect": "Body Temp - 25%\nHydration + 10%\nSatiety - 5%"
+  },
+  {
+    "Id": 10036,
+    "Name": "Cool Potion (L)",
+    "Description": "A potion that cools the body\nIts larger size amplifies the effect.",
+    "Effect": "Body Temp - 40%\nHydration + 10%\nSatiety - 5%"
+  },
+  {
+    "Id": 10037,
+    "Name": "Return Potion (S)",
+    "Description": "A mysterious potion that returns you to the village.",
+    "Effect": "Sanity - 30%\nHydration - 30%\nSatiety - 30%"
+  },
+  {
+    "Id": 10038,
+    "Name": "Return Potion (M)",
+    "Description": "A mysterious potion that returns you to the village.\nIts larger size amplifies the effect.",
+    "Effect": "Sanity - 15%\nHydration - 15%\nSatiety - 15%"
+  },
+  {
+    "Id": 10039,
+    "Name": "Return Potion (L)",
+    "Description": "A mysterious potion that returns you to the village.\nIts larger size amplifies the effect.",
+    "Effect": ""
+  },
+  {
+    "Id": 11001,
+    "Name": "Snip-Snip Potion (S)",
+    "Description": "A potion that helps gather plants",
+    "Effect": "Plant Damage 1\nNeutral Damage 100\nHydration + 5%\nSatiety + 5%\nSanity - 10%"
+  },
+  {
+    "Id": 11002,
+    "Name": "Snip-Snip Potion (M)",
+    "Description": "A potion that helps gather plants\nIts larger size amplifies the effect.",
+    "Effect": "Plant Damage 2\nNeutral Damage 150\nHydration + 5%\nSatiety + 5%\nSanity - 10%"
+  },
+  {
+    "Id": 11003,
+    "Name": "Snip-Snip Potion (L)",
+    "Description": "A potion that helps gather plants\nIts larger size amplifies the effect.",
+    "Effect": "Plant Damage 3\nNeutral Damage 200\nHydration + 5%\nSatiety + 5%\nSanity - 10%"
+  },
+  {
+    "Id": 11004,
+    "Name": "Clang Potion (S)",
+    "Description": "A potion that helps mine minerals",
+    "Effect": "Mineral & Bone Damage 1\nNeutral Damage 150\nHydration + 5%\nSatiety + 5%\nSanity - 10%"
+  },
+  {
+    "Id": 11005,
+    "Name": "Clang Potion (M)",
+    "Description": "A potion that helps mine minerals\nIts larger size amplifies the effect.",
+    "Effect": "Mineral & Bone Damage 2\nNeutral Damage 250\nHydration + 5%\nSatiety + 5%\nSanity - 10%"
+  },
+  {
+    "Id": 11006,
+    "Name": "Clang Potion (L)",
+    "Description": "A potion that helps mine minerals\nIts larger size amplifies the effect.",
+    "Effect": "Mineral & Bone Damage 3\nNeutral Damage 400\nHydration + 5%\nSatiety + 5%\nSanity - 10%"
+  },
+  {
+    "Id": 12001,
+    "Name": "Thwack Potion (S)",
+    "Description": "A potion that deals neutral damage",
+    "Effect": "Neutral Damage 250\nHydration - 20%\nSatiety + 10%\nSanity - 10%"
+  },
+  {
+    "Id": 12002,
+    "Name": "Thwack Potion (M)",
+    "Description": "A potion that deals neutral damage\nIts larger size amplifies the effect.",
+    "Effect": "Neutral Damage 400\nHydration - 20%\nSatiety + 10%\nSanity - 10%"
+  },
+  {
+    "Id": 12003,
+    "Name": "Thwack Potion (L)",
+    "Description": "A potion that deals neutral damage\nIts larger size amplifies the effect.",
+    "Effect": "Neutral Damage 700\nHydration - 20%\nSatiety + 10%\nSanity - 10%"
+  },
+  {
+    "Id": 12004,
+    "Name": "Kaboom Potion (S)",
+    "Description": "A potion that causes an area explosion",
+    "Effect": "Neutral Damage 180\nHydration - 20%\nSatiety + 10%\nSanity - 10%"
+  },
+  {
+    "Id": 12005,
+    "Name": "Kaboom Potion (M)",
+    "Description": "A potion that causes an area explosion\nIts larger size amplifies the effect.",
+    "Effect": "Neutral Damage 300\nHydration - 20%\nSatiety + 10%\nSanity - 10%"
+  },
+  {
+    "Id": 12006,
+    "Name": "Kaboom Potion (L)",
+    "Description": "A potion that causes an area explosion\nIts larger size amplifies the effect.",
+    "Effect": "Neutral Damage 500\nHydration - 20%\nSatiety + 10%\nSanity - 10%"
+  },
+  {
+    "Id": 12007,
+    "Name": "Scorch Potion (S)",
+    "Description": "A potion that deals fire damage",
+    "Effect": "Fire Damage 250\nHydration - 20%\nSatiety + 10%\nSanity - 10%\nBody Temp + 10%"
+  },
+  {
+    "Id": 12008,
+    "Name": "Scorch Potion (M)",
+    "Description": "A potion that deals fire damage\nIts larger size amplifies the effect.",
+    "Effect": "Fire Damage 400\nHydration - 20%\nSatiety + 10%\nSanity - 10%\nBody Temp + 10%"
+  },
+  {
+    "Id": 12009,
+    "Name": "Scorch Potion (L)",
+    "Description": "A potion that deals fire damage\nIts larger size amplifies the effect.",
+    "Effect": "Fire Damage 700\nHydration - 20%\nSatiety + 10%\nSanity - 10%\nBody Temp + 10%"
+  },
+  {
+    "Id": 12010,
+    "Name": "Blaze Potion (S)",
+    "Description": "A potion that sets the ground ablaze",
+    "Effect": "Fire Damage 100/s\nHydration - 5%\nSatiety + 2%\nSanity - 5%\nBody Temp + 5%"
+  },
+  {
+    "Id": 12011,
+    "Name": "Blaze Potion (M)",
+    "Description": "A potion that sets the ground ablaze\nIts larger size amplifies the effect.",
+    "Effect": "Fire Damage 180/s\nHydration - 5%\nSatiety + 2%\nSanity - 5%\nBody Temp + 5%"
+  },
+  {
+    "Id": 12012,
+    "Name": "Blaze Potion (L)",
+    "Description": "A potion that sets the ground ablaze\nIts larger size amplifies the effect.",
+    "Effect": "Fire Damage 300/s\nHydration - 5%\nSatiety + 2%\nSanity - 5%\nBody Temp + 5%"
+  },
+  {
+    "Id": 12013,
+    "Name": "Frosty Potion (S)",
+    "Description": "A potion that deals ice damage",
+    "Effect": "Ice Damage 250\nHydration + 10%\nSatiety - 10%\nSanity - 10%\nBody Temp - 10%"
+  },
+  {
+    "Id": 12014,
+    "Name": "Frosty Potion (M)",
+    "Description": "A potion that deals ice damage\nIts larger size amplifies the effect.",
+    "Effect": "Ice Damage 400\nHydration + 10%\nSatiety - 10%\nSanity - 10%\nBody Temp - 10%"
+  },
+  {
+    "Id": 12015,
+    "Name": "Frosty Potion (L)",
+    "Description": "A potion that deals ice damage\nIts larger size amplifies the effect.",
+    "Effect": "Ice Damage 700\nHydration + 10%\nSatiety - 10%\nSanity - 10%\nBody Temp - 10%"
+  },
+  {
+    "Id": 12016,
+    "Name": "Brrr Potion (S)",
+    "Description": "A potion that freezes the ground",
+    "Effect": "Ice Damage 100/s\nHydration + 5%\nSatiety - 5%\nMove Speed - 10%\nSanity - 5%\nBody Temp - 5%"
+  },
+  {
+    "Id": 12017,
+    "Name": "Brrr Potion (M)",
+    "Description": "A potion that freezes the ground\nIts larger size amplifies the effect.",
+    "Effect": "Ice Damage 180/s\nHydration + 5%\nSatiety - 5%\nMove Speed - 10%\nSanity - 5%\nBody Temp - 5%"
+  },
+  {
+    "Id": 12018,
+    "Name": "Brrr Potion (L)",
+    "Description": "A potion that freezes the ground\nIts larger size amplifies the effect.",
+    "Effect": "Ice Damage 300/s\nHydration + 5%\nSatiety - 5%\nMove Speed - 10%\nSanity - 5%\nBody Temp - 5%"
+  },
+  {
+    "Id": 12019,
+    "Name": "Gluey Potion (S)",
+    "Description": "A potion that makes the ground sticky",
+    "Effect": "Move Speed - 20%\nHydration - 5%"
+  },
+  {
+    "Id": 12020,
+    "Name": "Gluey Potion (M)",
+    "Description": "A potion that makes the ground sticky\nIts larger size amplifies the effect.",
+    "Effect": "Move Speed - 30%\nHydration - 5%"
+  },
+  {
+    "Id": 12021,
+    "Name": "Gluey Potion (L)",
+    "Description": "A potion that makes the ground sticky\nIts larger size amplifies the effect.",
+    "Effect": "Move Speed - 40%\nHydration - 5%"
+  },
+  {
+    "Id": 12022,
+    "Name": "Zap Potion (S)",
+    "Description": "A potion that deals electric damage",
+    "Effect": "Electric Damage 250\nHydration - 10%\nSatiety - 10%\nSanity - 10%"
+  },
+  {
+    "Id": 12023,
+    "Name": "Zap Potion (M)",
+    "Description": "A potion that deals electric damage\nIts larger size amplifies the effect.",
+    "Effect": "Electric Damage 400\nHydration - 10%\nSatiety - 10%\nSanity - 10%"
+  },
+  {
+    "Id": 12024,
+    "Name": "Zap Potion (L)",
+    "Description": "A potion that deals electric damage\nIts larger size amplifies the effect.",
+    "Effect": "Electric Damage 700\nHydration - 10%\nSatiety - 10%\nSanity - 10%"
+  },
+  {
+    "Id": 12025,
+    "Name": "Crackle Potion (S)",
+    "Description": "A potion that electrifies the ground",
+    "Effect": "Electric Damage 100/s\nHydration + 5%\nSatiety - 5%\nSanity - 5%"
+  },
+  {
+    "Id": 12026,
+    "Name": "Crackle Potion (M)",
+    "Description": "A potion that electrifies the ground\nIts larger size amplifies the effect.",
+    "Effect": "Electric Damage 180/s\nHydration + 5%\nSatiety - 5%\nSanity - 5%"
+  },
+  {
+    "Id": 12027,
+    "Name": "Crackle Potion (L)",
+    "Description": "A potion that electrifies the ground\nIts larger size amplifies the effect.",
+    "Effect": "Electric Damage 300/s\nHydration + 5%\nSatiety - 5%\nSanity - 5%"
+  },
+  {
+    "Id": 12028,
+    "Name": "Pitch-Black Potion (S)",
+    "Description": "A potion that deals dark damage",
+    "Effect": "Dark Damage 250\nHydration - 10%\nSatiety - 10%\nSanity - 20%"
+  },
+  {
+    "Id": 12029,
+    "Name": "Pitch-Black Potion (M)",
+    "Description": "A potion that deals dark damage\nIts larger size amplifies the effect.",
+    "Effect": "Dark Damage 400\nHydration - 10%\nSatiety - 10%\nSanity - 20%"
+  },
+  {
+    "Id": 12030,
+    "Name": "Pitch-Black Potion (L)",
+    "Description": "A potion that deals dark damage\nIts larger size amplifies the effect.",
+    "Effect": "Dark Damage 700\nHydration - 10%\nSatiety - 10%\nSanity - 20%"
+  },
+  {
+    "Id": 12031,
+    "Name": "Deep Dark Potion (S)",
+    "Description": "A potion that darkens the ground",
+    "Effect": "Dark Damage 100/s\nHydration - 5%\nSatiety - 5%\nSanity - 10%"
+  },
+  {
+    "Id": 12032,
+    "Name": "Deep Dark Potion (M)",
+    "Description": "A potion that darkens the ground\nIts larger size amplifies the effect.",
+    "Effect": "Dark Damage 180/s\nHydration - 5%\nSatiety - 5%\nSanity - 10%"
+  },
+  {
+    "Id": 12033,
+    "Name": "Deep Dark Potion (L)",
+    "Description": "A potion that darkens the ground\nIts larger size amplifies the effect.",
+    "Effect": "Dark Damage 300/s\nHydration - 5%\nSatiety - 5%\nSanity - 10%"
+  }
+]

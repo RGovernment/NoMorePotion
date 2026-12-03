@@ -1,0 +1,62 @@
+[
+  {
+    "Id": 40001,
+    "Name": "Peep",
+    "Description": "A small bird that lives in the grasslands. Beware of its beak as it slowly waddles up and pecks at you."
+  },
+  {
+    "Id": 40002,
+    "Name": "Peeper",
+    "Description": "A slightly grown Peep, just before it matures and leaves for the desert."
+  },
+  {
+    "Id": 40003,
+    "Name": "Vine Fiend",
+    "Description": "A monster born when dark energy seeped into a pumpkin and gave it a will of its own. Only aggression remains, driving it to attack humans."
+  },
+  {
+    "Id": 40004,
+    "Name": "Grassland Wolf",
+    "Description": "A predator of the grasslands, swift and vicious."
+  },
+  {
+    "Id": 40005,
+    "Name": "Scorpy",
+    "Description": "A scorpion with sharp pincers. It is still too young to carry venom."
+  },
+  {
+    "Id": 40006,
+    "Name": "Scorpion",
+    "Description": "A scorpion with a sharp, venomous stinger. It fires venom spikes formed in its tail."
+  },
+  {
+    "Id": 41001,
+    "Name": "Freki",
+    "Description": "Lord of the grasslands and leader of the wolves, still bearing a fragment of the Demon King. It never moves without its pack."
+  },
+  {
+    "Id": 41002,
+    "Name": "Forest Witch",
+    "Description": "An ancient being empowered by the Demon King, who gained eternal life by betraying the ancient humans."
+  },
+  {
+    "Id": 41003,
+    "Name": "Medusa",
+    "Description": "The fallen queen of the desert, cursed in the age of the ancient humans and twisted into a horrific form. She wields powerful magic."
+  },
+  {
+    "Id": 41004,
+    "Name": "Ancient Frost Golem",
+    "Description": "A colossal golem that guards the snowfields. Long tainted by dark energy, it has lost its original purpose and now moves only to destroy those who attack it."
+  },
+  {
+    "Id": 41005,
+    "Name": "Devil Sorcerer",
+    "Description": "A direct servant of the Great Demon King, living in hiding while sealing away the location of the Demon King's Castle. Empowered by the Great Demon King, it commands the power of flame."
+  },
+  {
+    "Id": 41006,
+    "Name": "Great Demon King",
+    "Description": "The source of the curse upon this world, a Great Demon King of terrible power. Known as a king of the ancient humans, it was in truth an ancient demon in disguise."
+  }
+]

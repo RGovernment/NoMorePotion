@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 835924b9ba1fe424fbd13bf93cfa93f1, type: 3}
+  m_Name: WaveTable_Test
+  m_EditorClassIdentifier: Assembly-CSharp::WaveTable
+  waves:
+  - entries:
+    - prefab: {fileID: 1972430241689730018, guid: 23a9d6402c9592446a7ff54a7e4a3f0d, type: 3}
+      count: 3
+    spawnInterval: 1
+  - entries:
+    - prefab: {fileID: 738366725598692222, guid: 3a8e6525552d8c94ca8d484373adf02a, type: 3}
+      count: 3
+    - prefab: {fileID: 1972430241689730018, guid: 23a9d6402c9592446a7ff54a7e4a3f0d, type: 3}
+      count: 5
+    spawnInterval: 1
+  - entries:
+    - prefab: {fileID: 5672484859912896493, guid: e6adb4d0186299c4da17cbf781f4c3d8, type: 3}
+      count: 2
+    - prefab: {fileID: 738366725598692222, guid: 3a8e6525552d8c94ca8d484373adf02a, type: 3}
+      count: 7
+    - prefab: {fileID: 1972430241689730018, guid: 23a9d6402c9592446a7ff54a7e4a3f0d, type: 3}
+      count: 5
+    spawnInterval: 1
+  - entries:
+    - prefab: {fileID: 6254372382850334505, guid: ba4f3dc9eb8f7dd459ca1b1359d641b3, type: 3}
+      count: 1
+    - prefab: {fileID: 5672484859912896493, guid: e6adb4d0186299c4da17cbf781f4c3d8, type: 3}
+      count: 5
+    - prefab: {fileID: 738366725598692222, guid: 3a8e6525552d8c94ca8d484373adf02a, type: 3}
+      count: 7
+    - prefab: {fileID: 1972430241689730018, guid: 23a9d6402c9592446a7ff54a7e4a3f0d, type: 3}
+      count: 7
+    spawnInterval: 2
+  - entries:
+    - prefab: {fileID: 6254372382850334505, guid: ba4f3dc9eb8f7dd459ca1b1359d641b3, type: 3}
+      count: 3
+    - prefab: {fileID: 5672484859912896493, guid: e6adb4d0186299c4da17cbf781f4c3d8, type: 3}
+      count: 5
+    - prefab: {fileID: 738366725598692222, guid: 3a8e6525552d8c94ca8d484373adf02a, type: 3}
+      count: 10
+    spawnInterval: 3
+  - entries:
+    - prefab: {fileID: 6254372382850334505, guid: ba4f3dc9eb8f7dd459ca1b1359d641b3, type: 3}
+      count: 5
+    - prefab: {fileID: 5672484859912896493, guid: e6adb4d0186299c4da17cbf781f4c3d8, type: 3}
+      count: 10
+    spawnInterval: 2
+  - entries:
+    - prefab: {fileID: 5380818238175356661, guid: d910978284b6958459b822891e43cc41, type: 3}
+      count: 3
+    - prefab: {fileID: 6254372382850334505, guid: ba4f3dc9eb8f7dd459ca1b1359d641b3, type: 3}
+      count: 7
+    spawnInterval: 2
+  - entries:
+    - prefab: {fileID: 24782722256040330, guid: 941f51405e001cd4389edbdf8d2eec35, type: 3}
+      count: 2
+    - prefab: {fileID: 5380818238175356661, guid: d910978284b6958459b822891e43cc41, type: 3}
+      count: 10
+    - prefab: {fileID: 6254372382850334505, guid: ba4f3dc9eb8f7dd459ca1b1359d641b3, type: 3}
+      count: 3
+    spawnInterval: 3
+  - entries:
+    - prefab: {fileID: 24782722256040330, guid: 941f51405e001cd4389edbdf8d2eec35, type: 3}
+      count: 5
+    - prefab: {fileID: 5380818238175356661, guid: d910978284b6958459b822891e43cc41, type: 3}
+      count: 15
+    spawnInterval: 3
