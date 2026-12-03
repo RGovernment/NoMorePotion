@@ -1,3 +1,4 @@
+using Enzeun.Runtime;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,6 +15,10 @@ public sealed class InteractionOutlineTarget : MonoBehaviour
 
     public Color OutlineColor => outlineColor;
     public int OutlineWidth => outlineWidth;
+
+    // 조준 범위 안의 대상들 (로컬 플레이어 전용)
+    public static readonly HashSet<InteractionOutlineTarget> AimTargets = new();
+    public static Camera AimCamera { get; private set; }
 
     public readonly struct Entry
     {
@@ -55,6 +60,8 @@ public sealed class InteractionOutlineTarget : MonoBehaviour
         // 파괴되거나 풀에 반환된 오브젝트의 선택을 해제한다.
         if (Instance == this)
             Select(null, null);
+
+        AimTargets.Remove(this);
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -62,12 +69,26 @@ public sealed class InteractionOutlineTarget : MonoBehaviour
     {
         Instance = null;
         SelectedCamera = null;
+
+        AimTargets.Clear(); 
+        AimCamera = null;
     }
 
     private void CacheRenderers()
     {
         if (outlineRenderers == null || outlineRenderers.Length == 0)
+        {
             outlineRenderers = GetComponentsInChildren<Renderer>(true);
+
+            // 콜라이더 전용 자식에 붙은 경우: 월드 오브젝트 루트의 메시를 쓴다.
+            if (outlineRenderers.Length == 0)
+            {
+                WorldObject root = GetComponentInParent<WorldObject>();
+                if (root != null)
+                    outlineRenderers = root.GetComponentsInChildren<Renderer>(true);
+            }
+        }
+
 
         var result = new List<Entry>(outlineRenderers.Length);
         foreach (Renderer targetRenderer in outlineRenderers)
@@ -87,5 +108,13 @@ public sealed class InteractionOutlineTarget : MonoBehaviour
                 result.Add(new Entry(targetRenderer, mesh.subMeshCount));
         }
         entries = result.ToArray();
+    }
+
+    public static void SetAimTargets(HashSet<InteractionOutlineTarget> targets, Camera camera)
+    {
+        AimTargets.Clear();
+        if (targets != null)
+            AimTargets.UnionWith(targets);
+        AimCamera = AimTargets.Count > 0 ? camera : null;
     }
 }

@@ -15360,7 +15360,7 @@ GameObject:
   - component: {fileID: 2157425861331070530}
   - component: {fileID: 8070261225006945285}
   - component: {fileID: 7058899753182006959}
-  - component: {fileID: 1221922487578091488}
+  - component: {fileID: 7413393278505987565}
   m_Layer: 10
   m_Name: GuideThrowTarget
   m_TagString: Untagged
@@ -15439,7 +15439,7 @@ MonoBehaviour:
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
---- !u!114 &1221922487578091488
+--- !u!114 &7413393278505987565
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -15448,28 +15448,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 5067281245688191972}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9861ff133b7e7f14cbed8c2963495c96, type: 3}
+  m_Script: {fileID: 11500000, guid: f5a5b2a0edb97c349839dadf0b25e1ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PotionHitEndEvent
+  m_EditorClassIdentifier: Assembly-CSharp::DepletedEndEvent
+  guideKey: 20
+  keyPosition: 0
   guideArrow: 1
   startEvent:
     m_PersistentCalls:
       m_Calls: []
   endEvent:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2157425861331070530}
-        m_TargetAssemblyTypeName: Enzeun.Runtime.WorldObject, Assembly-CSharp
-        m_MethodName: ApplyNetworkCount
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
+  worldObject: {fileID: 2157425861331070530}
+  showThrowGuideWhenPotionHeld: 0
 --- !u!1 &5883836443155968284
 GameObject:
   m_ObjectHideFlags: 0

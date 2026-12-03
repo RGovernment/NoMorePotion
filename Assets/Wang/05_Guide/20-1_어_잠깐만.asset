@@ -14,4 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SOEventText
   texts:
   - text: "\uC5B4! \uC7A0\uAE50\uB9CC!"
+    localizedText:
+      m_TableReference:
+        m_TableCollectionName: GUID:f70fc1f7401d82d4a843a28459f776c3
+      m_TableEntryReference:
+        m_KeyId: 46492966912
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     speed: 0.03
+  references:
+    version: 2
+    RefIds: []

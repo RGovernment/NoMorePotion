@@ -119,7 +119,7 @@ public class MonsterVfx : MonoBehaviour
         else
         {
             Transform point = vfx.HitPoint != null ? vfx.HitPoint : transform;
-            pos = point.position;
+            pos = point.position + new Vector3(0, 0.1f, 0);
             rot = point.rotation;
         }
         GameObject effect = PoolManager.Instance.Get(vfx.HitEffect, pos, rot);

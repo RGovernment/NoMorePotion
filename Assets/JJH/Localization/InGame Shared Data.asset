@@ -143,6 +143,10 @@ MonoBehaviour:
     m_Key: RespawnDelay
     m_Metadata:
       m_Items: []
+  - m_Id: 694635016040448
+    m_Key: Salvage
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

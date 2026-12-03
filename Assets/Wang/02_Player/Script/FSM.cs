@@ -96,6 +96,7 @@ public sealed class FSM : MonoBehaviour
     #endregion
 
     #region GroundCheck
+    private const float MinimumLandingNormalY = 0.05f;
     private readonly HashSet<Collider> groundContacts = new HashSet<Collider>();
     [SerializeField] private LayerMask groundLayers = ~0;
     [SerializeField, Range(0f, 89f)] private float maxGroundAngle = 50f;
@@ -196,8 +197,8 @@ public sealed class FSM : MonoBehaviour
             rotateY = Mathf.Repeat(rotateY + Instance.InputInfo.Delta.x * rotateSensitivity, 360f);
         }
 
-        CurrentState?.UpdateState();
-        CurrentActionState?.UpdateState();
+        CurrentState?.UpdateState();        //전체 동작
+        CurrentActionState?.UpdateState();  //현재 동작
     }
 
     public void FixedUpdateState()
@@ -382,6 +383,7 @@ public sealed class FSM : MonoBehaviour
             || photonView.ViewID == 0 || photonView.IsMine == false)
             return;
 
+        //내 캐릭터의 상체애니메이션을 원격에 맞춘다. (RPC는 1회만 보내고, 원격은 Animator.Play로 재생 위치를 맞춘다.)
         AnimatorStateInfo state = Animator.GetCurrentAnimatorStateInfo(upperBodyLayer);
         photonView.RPC(nameof(RpcUpperBodyPose), RpcTarget.Others,
             state.fullPathHash, state.normalizedTime, Animator.GetFloat(upperBodyAnimationSpeedHash));
@@ -535,11 +537,24 @@ public sealed class FSM : MonoBehaviour
 
     private void UpdateGroundContact(Collision collision)
     {
-        if ((groundLayers.value & (1 << collision.gameObject.layer)) != 0)
+        if (bodyCollider != null && (groundLayers.value & (1 << collision.gameObject.layer)) != 0)
         {
+            // 루트 캡슐의 아래쪽 반구만 발로 취급한다.
+            Bounds bounds = bodyCollider.bounds;
+            float footTop = bounds.min.y + bounds.extents.x + groundContactTolerance;
+            float minimumGroundNormalY = Mathf.Cos(maxGroundAngle * Mathf.Deg2Rad);
+            PlayerJumpState jump = CurrentState as PlayerJumpState;
             for (int i = 0; i < collision.contactCount; i++)
             {
-                if (IsGroundContact(collision.GetContact(i)))
+                ContactPoint contact = collision.GetContact(i);
+                if (contact.thisCollider != bodyCollider || contact.point.y > footTop)
+                    continue;
+
+                // 발을 받치는 비탈에서는 보행 판정과 별개로 점프를 끝낼 수 있다.
+                if (contact.normal.y > MinimumLandingNormalY)
+                    jump?.OnFootSupport();
+
+                if (contact.normal.y >= minimumGroundNormalY)
                 {
                     groundContacts.Add(collision.collider);
                     return;
@@ -548,20 +563,5 @@ public sealed class FSM : MonoBehaviour
         }
 
         groundContacts.Remove(collision.collider);
-    }
-
-    private bool IsGroundContact(ContactPoint contact)
-    {
-        if (bodyCollider == null || contact.thisCollider != bodyCollider)
-            return false;
-
-        // 루트 캡슐의 아래쪽 반구만 발로 취급한다. 몸통/머리 접촉은 제외한다.
-        Bounds bounds = bodyCollider.bounds;
-        //발로 인정할 영역의 높이
-        float footTop = bounds.min.y + bounds.extents.x + groundContactTolerance;
-
-        //// 발 영역에 닿았고, 표면 경사가 50도 이하이면 지면이다.
-        return contact.point.y <= footTop
-            && contact.normal.y >= Mathf.Cos(maxGroundAngle * Mathf.Deg2Rad);
     }
 }

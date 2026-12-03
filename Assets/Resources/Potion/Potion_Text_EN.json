@@ -216,6 +216,24 @@
     "Effect": "Body Temp - 40%\nHydration + 10%\nSatiety - 5%"
   },
   {
+    "Id": 10037,
+    "Name": "Return Potion (S)",
+    "Description": "A mysterious potion that returns you to the village.",
+    "Effect": "Sanity - 30%\nHydration - 30%\nSatiety - 30%"
+  },
+  {
+    "Id": 10038,
+    "Name": "Return Potion (M)",
+    "Description": "A mysterious potion that returns you to the village.\nIts larger size amplifies the effect.",
+    "Effect": "Sanity - 15%\nHydration - 15%\nSatiety - 15%"
+  },
+  {
+    "Id": 10039,
+    "Name": "Return Potion (L)",
+    "Description": "A mysterious potion that returns you to the village.\nIts larger size amplifies the effect.",
+    "Effect": ""
+  },
+  {
     "Id": 11001,
     "Name": "Snip-Snip Potion (S)",
     "Description": "A potion that helps gather plants",

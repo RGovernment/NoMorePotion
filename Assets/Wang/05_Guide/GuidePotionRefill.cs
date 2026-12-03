@@ -1,10 +1,13 @@
 using Enzeun.Runtime;
+using Enzeun.SO;
 using UnityEngine;
 
 // 실습 중에 던진 포션을 착탄 후 다시 손에 든다.
 [DisallowMultipleComponent]
 public sealed class GuidePotionRefill : MonoBehaviour
 {
+    [SerializeField] private PotionData practicePotion;
+
     private GuideEndEvent condition;
     private Hand hand;
 
@@ -12,6 +15,13 @@ public sealed class GuidePotionRefill : MonoBehaviour
     {
         condition = GetComponent<GuideEndEvent>();
         hand = GameSessionManager.Instance.LocalPlayer.GetComponent<Hand>();
+
+        if (practicePotion != null)
+        {
+            hand.ClearPotion();
+            hand.TryHoldPotion(new PotionInstance(practicePotion));
+        }
+
         hand.OnThrownPotionLanded += ReturnToHand;
     }
 

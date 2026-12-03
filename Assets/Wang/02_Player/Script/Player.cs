@@ -39,6 +39,7 @@ public sealed class Player : MonoBehaviour, IDamageable, IHealable
     private Hand hand;
     private AttackTarget attackTarget;
     private PlayerRagdoll ragdoll;
+    private RemotePlayerInterpolator interpolator;
     #endregion
 
     #region 입력 상태
@@ -171,8 +172,13 @@ public sealed class Player : MonoBehaviour, IDamageable, IHealable
         fsm = GetComponent<FSM>();
         fsm.Init(this);
         hand = GetComponent<Hand>();
+        interpolator = GetComponent<RemotePlayerInterpolator>();
         if (IsLocalPlayer == false)
+        {
             fsm.Rigidbody.isKinematic = true;
+            // 원격 위치는 보간 컴포넌트가 Update에서 직접 정한다. 물리 보간이 그 값을 덮어쓰지 않게 끈다.
+            fsm.Rigidbody.interpolation = RigidbodyInterpolation.None;
+        }
 
     }
 
@@ -224,7 +230,11 @@ public sealed class Player : MonoBehaviour, IDamageable, IHealable
 
         // 최초 생성 시 초기화는 제외하고, 실제 부활만 다른 클라이언트에 전달한다.
         if (wasDead == true && PhotonNetwork.InRoom && photonView != null && photonView.ViewID != 0)
-            photonView.RPC(nameof(RpcRevive), RpcTarget.Others, transform.position, transform.rotation);
+        {
+            // 부활 위치로 끊어서 옮겼음을 알린다. RPC와 이후 위치 기록이 같은 순간이동 번호를 쓴다.
+            byte teleportSequence = interpolator != null ? interpolator.MarkTeleport() : (byte)0;
+            photonView.RPC(nameof(RpcRevive), RpcTarget.Others, transform.position, transform.rotation, teleportSequence);
+        }
     }
 
     // 부활 RPC에 마을 좌표가 실리도록 플레이어를 먼저 옮긴 뒤 상태를 복구한다.
@@ -258,7 +268,7 @@ public sealed class Player : MonoBehaviour, IDamageable, IHealable
     }
 
     [PunRPC]
-    private void RpcRevive(Vector3 position, Quaternion rotation, PhotonMessageInfo info)
+    private void RpcRevive(Vector3 position, Quaternion rotation, byte teleportSequence, PhotonMessageInfo info)
     {
         if (info.Sender != photonView.Owner || photonView.IsMine == true)
             return;
@@ -270,6 +280,9 @@ public sealed class Player : MonoBehaviour, IDamageable, IHealable
         transform.SetPositionAndRotation(position, rotation);
         fsm.Rigidbody.position = position;
         fsm.Rigidbody.rotation = rotation;
+        // 사망 위치의 보간 기록이 부활 위치를 다시 끌어당기지 않도록 버퍼를 비운다.
+        if (interpolator != null)
+            interpolator.SnapTo(position, rotation, teleportSequence);
         SetLookPitch(0f);
 
         Animator animator = fsm.Animator;

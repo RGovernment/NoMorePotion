@@ -11,6 +11,7 @@ public sealed class PlayerRollState : PlayerState
     private Vector3 rollVelocity;
     public override Vector3 Velocity => rollVelocity;
     private InputAction rollAction;
+    private RemotePlayerInterpolator interpolator;
 
     public override Vector2 MoveDirection
     {
@@ -32,6 +33,8 @@ public sealed class PlayerRollState : PlayerState
     {
         base.Init();
         animEvent.RegisterFrame(clip, clipEvents[0], FinishRoll);
+        // 원격에는 Animator 트리거 대신 구르기 번호로 전달한다.
+        interpolator = owner.GetComponent<RemotePlayerInterpolator>();
         rollAction = Instance.RollAction;
         rollAction.performed += RequestRoll;
     }
@@ -61,6 +64,8 @@ public sealed class PlayerRollState : PlayerState
         direction = owner.PlayerView.forward;
 
         owner.Animator.SetTrigger(rollHash);
+        if (interpolator != null)
+            interpolator.NotifyRoll();
 
         rollVelocity = direction * (rollPower / owner.Rigidbody.mass);
     }
