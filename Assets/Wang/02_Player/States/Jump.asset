@@ -15,3 +15,5 @@ MonoBehaviour:
   clip: {fileID: -623603649343465320, guid: 514fa51582eb07144878d28b90cefaf4, type: 3}
   animationSpeed: 1
   jumpSpeed: 8
+  jumpClip: {fileID: 8300000, guid: 538fc318ee5ae7a4788f483a75baf22b, type: 3}
+  landingClip: {fileID: 8300000, guid: 963b19db881837c4ebf84b1ef7b64eee, type: 3}

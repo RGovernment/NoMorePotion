@@ -58,6 +58,7 @@ public sealed class FSM : MonoBehaviour
     private static readonly int upperBodyAnimationSpeedHash = Animator.StringToHash("UpperBodyAnimationSpeed");
     public Animator Animator { get; private set; }
     public Rigidbody Rigidbody { get; private set; }
+    private AudioSource soundSource;
     private CapsuleCollider bodyCollider;
     #endregion
 
@@ -137,6 +138,9 @@ public sealed class FSM : MonoBehaviour
         if (player.IsLocalPlayer == false)
             return;
 
+        soundSource = gameObject.AddComponent<AudioSource>();
+        soundSource.playOnAwake = false;
+
         foreach (SOState data in stateData)
         {
             PlayerState state = data.CreateState(this);
@@ -148,6 +152,12 @@ public sealed class FSM : MonoBehaviour
             state.Init();
 
         
+    }
+
+    internal void PlaySound(AudioClip clip, float volume = 1f)
+    {
+        if (clip != null && soundSource != null && isActiveAndEnabled)
+            soundSource.PlayOneShot(clip, volume);
     }
 
     public void RefreshState()

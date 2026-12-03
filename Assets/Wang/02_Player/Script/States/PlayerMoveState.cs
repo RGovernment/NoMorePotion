@@ -3,7 +3,10 @@
 public sealed class PlayerMoveState : PlayerState
 {
     private static readonly int walkHash = Animator.StringToHash("Walk");
+    private const float FootstepVolume = 0.4f;
     private readonly float moveSpeed;
+    private readonly AudioClip footstepLoop;
+    private AudioSource footstepSource;
     private Vector2 moveInput;
     private Vector2 moveDir;
     public override Vector2 MoveDirection => moveDir;
@@ -11,10 +14,24 @@ public sealed class PlayerMoveState : PlayerState
     public override Vector3 Velocity => owner.ViewRotation * new Vector3(moveDir.x, 0f, moveDir.y)
         * (moveSpeed * owner.MoveSpeedMultiplier * moveInput.magnitude);
 
-    public PlayerMoveState(FSM owner, SOState data, float moveSpeed)
+    public PlayerMoveState(FSM owner, SOState data, float moveSpeed, AudioClip footstepLoop)
         : base(owner, data)
     {
         this.moveSpeed = moveSpeed;
+        this.footstepLoop = footstepLoop;
+    }
+
+    public override void Init()
+    {
+        base.Init();
+        if (footstepLoop == null)
+            return;
+
+        footstepSource = owner.gameObject.AddComponent<AudioSource>();
+        footstepSource.playOnAwake = false;
+        footstepSource.clip = footstepLoop;
+        footstepSource.loop = true;
+        footstepSource.volume = FootstepVolume;
     }
 
     public override bool CanEnter() => SelectState(owner) == Type;
@@ -23,6 +40,8 @@ public sealed class PlayerMoveState : PlayerState
     {
         base.Enter();
         owner.Animator.SetBool(walkHash, true);
+        if (footstepSource != null)
+            footstepSource.Play();
 
         UpdateMovement();
     }
@@ -78,6 +97,8 @@ public sealed class PlayerMoveState : PlayerState
     {
         base.Exit();
         owner.Animator.SetBool(walkHash, false);
+        if (footstepSource != null)
+            footstepSource.Stop();
 
         if (owner.NextState?.Type != FSM.StateType.Idle
             || owner.CurrentActionState is PlayerHitState)
