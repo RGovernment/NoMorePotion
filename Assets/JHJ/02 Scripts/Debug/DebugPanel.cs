@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 
 /// <summary>
-/// [개발용] F8로 여닫는 디버그 패널 (OnGUI). 모든 빌드에서 동작.
+/// [개발용] F8로 여닫는 디버그 패널 (OnGUI). 에디터에서만 동작 (빌드에서는 Awake에서 제거).
 /// 텔포는 누구나 자기 플레이어만 이동, 시간/웨이브/수정구슬은 판정 권한(방장)만.
 /// </summary>
 /// <remarks>
@@ -31,6 +31,14 @@ public class DebugPanel : MonoBehaviour
     // 열 때 찾아 둠 (씬마다 다를 수 있어서)
     private NightWaveSpawner waveSpawner;
     private CrystalCore crystal;
+
+    // 빌드에서는 시작하자마자 제거 (클래스는 남겨 둬야 씬의 컴포넌트가 Missing Script 가 되지 않음)
+    private void Awake()
+    {
+#if !UNITY_EDITOR
+        Destroy(gameObject);
+#endif
+    }
 
     private void Update()
     {
