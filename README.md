@@ -1,7 +1,7 @@
-# NoMorePotion
-
-## 트레일러
+# 트레일러
 <a href="https://youtu.be/Irb2ha07Dd0"><img src="https://img.youtube.com/vi/Irb2ha07Dd0/maxresdefault.jpg" width="640" alt="NoMorePotion 트레일러"></a>
+---
+# NoMorePotion
 
 **만들고, 던지고, 마시고, 살아남아라.**
 
