@@ -8,6 +8,8 @@
 [CreateAssetMenu(fileName = "Pick", menuName = "Player/State/Pick")]
 public sealed class SOPickState : SOState
 {
+    [SerializeField] private AudioClip pickupClip;
+
     public override FSM.StateType State => FSM.StateType.Pick;
-    public override PlayerState CreateState(FSM owner) => new PlayerPickState(owner, this);
+    public override PlayerState CreateState(FSM owner) => new PlayerPickState(owner, this, pickupClip);
 }

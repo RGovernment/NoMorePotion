@@ -7,6 +7,7 @@ public sealed class PlayerRollState : PlayerState
     private static readonly int rollHash = Animator.StringToHash("Roll");
     private readonly float rollPower;
     private readonly float rollDeceleration;
+    private readonly AudioClip rollClip;
     private Vector3 direction;
     private Vector3 rollVelocity;
     public override Vector3 Velocity => rollVelocity;
@@ -22,11 +23,12 @@ public sealed class PlayerRollState : PlayerState
         }
     }
 
-    public PlayerRollState(FSM owner, SOState data, float rollPower, float rollDeceleration)
+    public PlayerRollState(FSM owner, SOState data, float rollPower, float rollDeceleration, AudioClip rollClip)
         : base(owner, data)
     {
         this.rollPower = rollPower;
         this.rollDeceleration = rollDeceleration;
+        this.rollClip = rollClip;
     }
 
     public override void Init()
@@ -68,6 +70,7 @@ public sealed class PlayerRollState : PlayerState
             interpolator.NotifyRoll();
 
         rollVelocity = direction * (rollPower / owner.Rigidbody.mass);
+        owner.PlaySound(rollClip, 0.65f);
     }
 
     public override void FixedUpdateState()

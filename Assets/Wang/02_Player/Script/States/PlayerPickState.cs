@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
 using Enzeun.Runtime;
+using Cysharp.Threading.Tasks;
 
 /*///////////////////////////////////////////
                  PlayerPickState
@@ -18,13 +19,15 @@ public sealed class PlayerPickState : PlayerState
 
     #region Runtime
     private readonly RangeDetector detector;
+    private readonly AudioClip pickupClip;
     private bool hasPicked;
     public GameObject Target { get; private set; }
     #endregion
 
-    public PlayerPickState(FSM owner, SOPickState data) : base(owner, data)
+    public PlayerPickState(FSM owner, SOPickState data, AudioClip pickupClip) : base(owner, data)
     {
         detector = owner.GetComponent<RangeDetector>();
+        this.pickupClip = pickupClip;
     }
 
     public override void Init()
@@ -80,10 +83,21 @@ public sealed class PlayerPickState : PlayerState
 
         hasPicked = true;
         Debug.Log($"Pick: {Target.name}", Target);
-        Target.GetComponentInParent<GroundPouch>()?.RequestPickup();
+        GroundPouch pouch = Target.GetComponentInParent<GroundPouch>();
+        if (pouch != null)
+            PickPouch(pouch).Forget();
 
         // 상호작용 타입 월드 오브젝트(열매, 풀 등)는 먹으면 재료가 공용 인벤으로 바로 들어갑니다. (파괴 타입은 아무 일도 없음)
-        Target.GetComponentInParent<WorldObject>()?.Interact();
+        WorldObject worldObject = Target.GetComponentInParent<WorldObject>();
+        if (worldObject != null && worldObject.Interact() && pouch == null)
+            owner.PlaySound(pickupClip, 0.65f);
+    }
+
+    private async UniTask PickPouch(GroundPouch pouch)
+    {
+        InventoryResult result = await pouch.RequestPickupAsync();
+        if (result.Success && owner != null)
+            owner.PlaySound(pickupClip, 0.65f);
     }
 
     private void FinishPick(AnimationEvent animationEvent)

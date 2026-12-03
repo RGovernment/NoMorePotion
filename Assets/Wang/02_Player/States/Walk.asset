@@ -15,4 +15,4 @@ MonoBehaviour:
   clip: {fileID: 7400000, guid: b1369161d3961f747b79052d0e286b07, type: 2}
   animationSpeed: 1
   moveSpeed: 4
-  directionTurnSpeed: 360
+  footstepLoop: {fileID: 8300000, guid: e0330b9c9e88612429207a6acab1eadf, type: 3}

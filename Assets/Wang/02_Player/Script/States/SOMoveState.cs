@@ -4,9 +4,10 @@ using UnityEngine;
 public sealed class SOMoveState : SOState
 {
     [SerializeField, Min(0f)] private float moveSpeed = 2f;
+    [SerializeField] private AudioClip footstepLoop;
 
     public override FSM.StateType State => FSM.StateType.Walk;
 
     public override PlayerState CreateState(FSM owner)
-        => new PlayerMoveState(owner, this, moveSpeed);
+        => new PlayerMoveState(owner, this, moveSpeed, footstepLoop);
 }

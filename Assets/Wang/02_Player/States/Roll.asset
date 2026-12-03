@@ -16,3 +16,4 @@ MonoBehaviour:
   animationSpeed: 3
   rollPower: 8
   rollDeceleration: 16
+  rollClip: {fileID: 8300000, guid: 09825fef40611044091f51dbe661b97d, type: 3}

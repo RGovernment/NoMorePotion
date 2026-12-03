@@ -6,14 +6,18 @@ public sealed class PlayerJumpState : PlayerState
 {
     private static readonly int jumpHash = Animator.StringToHash("Jump");
     private readonly float jumpSpeed;
+    private readonly AudioClip jumpClip;
+    private readonly AudioClip landingClip;
     private bool applyJump;
     private bool hasStartedDescending;
     private bool hasLanded;
    
-    public PlayerJumpState(FSM owner, SOState data, float jumpSpeed)
+    public PlayerJumpState(FSM owner, SOState data, float jumpSpeed, AudioClip jumpClip, AudioClip landingClip)
         : base(owner, data)
     {
         this.jumpSpeed = jumpSpeed;
+        this.jumpClip = jumpClip;
+        this.landingClip = landingClip;
     }
 
     public override void Init()
@@ -54,6 +58,7 @@ public sealed class PlayerJumpState : PlayerState
         hasLanded = false;
 
         owner.ClearGroundContact();
+        owner.PlaySound(jumpClip);
     }
 
     private void HoldPose(AnimationEvent animationEvent)
@@ -85,8 +90,8 @@ public sealed class PlayerJumpState : PlayerState
 
     public override void UpdateState()
     {
-        if (applyJump == false && (hasLanded || owner.IsGrounded))
-            owner.ChangeState(FSM.StateType.Idle);
+        if (applyJump == false && (hasLanded || owner.IsGrounded) && owner.ChangeState(FSM.StateType.Idle))
+            owner.PlaySound(landingClip, 0.4f);
     }
 
     public override void Exit()
