@@ -17,7 +17,7 @@ MonoBehaviour:
   _worldObjectName: "\uD654\uC5FC\uC11D"
   _worldObjectDesc: 
   _worldObjectType: 5
-  _worldObjectDropType: 1
+  _worldObjectDropType: 2
   _maxCount: 1
   _drops:
   - _material: {fileID: 11400000, guid: eb0773513e5f55a4c8f54041bceea528, type: 2}
