@@ -1,5 +1,8 @@
 # NoMorePotion
 
+## 트레일러
+<a href="https://youtu.be/Irb2ha07Dd0"><img src="https://img.youtube.com/vi/Irb2ha07Dd0/maxresdefault.jpg" width="640" alt="NoMorePotion 트레일러"></a>
+
 **만들고, 던지고, 마시고, 살아남아라.**
 
 마왕의 저주로 무엇이든 합치면 포션이 되어 버리는 세계에서, 재료를 모으고 포션을 만들어 살아남는 협동 생존 액션 게임입니다. 낮에는 세계를 탐험하며 전투를 준비하고, 밤에는 몰려오는 몬스터로부터 마을의 수정구슬을 지킵니다. 마왕의 똘마니인 지역 보스들을 모두 쓰러뜨리고, 모든 일의 원흉인 마왕을 물리치면 클리어입니다.
