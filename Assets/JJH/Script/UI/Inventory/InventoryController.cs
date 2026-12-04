@@ -108,10 +108,24 @@ public class InventoryController : MonoBehaviour
         if (settingsPopup != null && settingsPopup.IsOpen)
             return;
 
+        // 죽어 있는 동안에는 열지 않는다. 사망 시 닫아 둔 인벤토리가 부활 전에 다시 열리면 입력 잠금이 꼬인다.
+        if (!isOpen && IsLocalPlayerDead())
+            return;
+
         invenToken?.Cancel();
         invenToken = new();
 
         InventoryActive(invenToken.Token).Forget();
+    }
+
+    private static bool IsLocalPlayerDead()
+    {
+        PlayerRegistryMember local = PlayerRegistry.Local;
+        if (local == null)
+            return false;
+
+        Player player = local.GetComponentInParent<Player>();
+        return player != null && player.Character != null && player.Character.HP <= 0;
     }
 
     /// <summary>
