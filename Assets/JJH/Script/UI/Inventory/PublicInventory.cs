@@ -72,9 +72,6 @@ public class PublicInventory : ItemInventory
     {
         if (materials != null) return;
 
-        if (InvenManager == null || InvenManager.State == null)
-            Debug.Log("[PublicInven] 매니저 대기");
-
         bool canceled = await UniTask.WaitUntil(
                 () => InvenManager != null && InvenManager.State != null,
                 cancellationToken: this.GetCancellationTokenOnDestroy())
@@ -84,7 +81,6 @@ public class PublicInventory : ItemInventory
 
         TeamInventoryState state = InvenManager.State;
         Bind(state.Materials, state.Potions);
-        Debug.Log("[PublicInven] 매니저 연결 완료");
     }
 
     public void Bind(MaterialInventory materialInventory, PotionInventory potionInventory)
