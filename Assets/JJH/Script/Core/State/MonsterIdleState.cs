@@ -1,6 +1,3 @@
-using UnityEngine;
-
-using static JJH_Enums;
 /// <summary>
 /// 몬스터 대기 상태 FSM
 /// </summary>

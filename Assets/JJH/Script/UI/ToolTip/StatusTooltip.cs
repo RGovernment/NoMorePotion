@@ -4,9 +4,8 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-
-using SF = UnityEngine.SerializeField;
 using static JJH_Constants;
+using SF = UnityEngine.SerializeField;
 
 public class StatusTooltip : MonoBehaviour
 {
