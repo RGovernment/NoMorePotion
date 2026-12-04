@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -118,6 +119,10 @@ public class InventoryController : MonoBehaviour
     /// </summary>
     public void OnTabClosed()
     {
+        // 닫기 전용: 이미 닫혀 있으면 무시 (엔터 Submit 으로 눌려도 다시 열리지 않게)
+        if (!isOpen)
+            return;
+
         invenToken?.Cancel();
         invenToken = new();
 
@@ -151,6 +156,10 @@ public class InventoryController : MonoBehaviour
             InputManager.Instance.SetInputEnabled(true);
             combineController.Clear();
             combineController.DecompositionModeReset();
+
+            // 클릭했던 버튼(X 등)이 선택된 채로 남으면 엔터/스페이스가 그 버튼을 다시 누르므로 선택 해제
+            if (EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(null);
         }
 
         bool canceled = await invenCanvasGroup.DOFade(open ? 1f : 0f, COMMON_FADE_TIME)
