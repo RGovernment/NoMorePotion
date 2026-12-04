@@ -167,7 +167,6 @@ public class CombinationController : ItemInventory
                 CommonDataLoader.Instance.LoadIngameData(INGAME_CRAFT_MIXED),
                 warningTextToken.Token).Forget();
 
-            Debug.Log("재료와 포션은 섞을 수 없습니다.");
             return;
         }
 
@@ -184,7 +183,6 @@ public class CombinationController : ItemInventory
                 CommonDataLoader.Instance.LoadIngameData(INGAME_CRAFT_NOT_ENOUGH),
                 warningTextToken.Token).Forget();
 
-            Debug.Log("재료가 부족합니다.");
             return;
         }
 
@@ -214,8 +212,6 @@ public class CombinationController : ItemInventory
             PotionWarningTextPopup(
                 CommonDataLoader.Instance.LoadIngameData(INGAME_CRAFT_NO_RECIPE),
                 warningTextToken.Token).Forget();
-
-            Debug.Log("이 조합으로는 만들 수 없습니다.");
 
             Clear();
         }

@@ -1,7 +1,5 @@
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.UIElements;
-using static JJH_Enums;
 
 /// <summary>
 /// 몬스터 순찰 상태 FSM

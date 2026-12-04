@@ -277,7 +277,6 @@ public class InventoryTooltip : MonoBehaviour
                     return (nametext, effectText);
                 }
             default:
-                Debug.Log("효과가 없는 포션");
                 return (CommonDataLoader.Instance.LoadTooltipData(TOOLTIP_NO_EFFECT), "");
         }
     }
