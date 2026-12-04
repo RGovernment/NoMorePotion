@@ -206,7 +206,6 @@ public class StatusTooltip : MonoBehaviour
                     return (nametext, effectText);
                 }
             default:
-                Debug.Log("효과 없음");
                 return (CommonDataLoader.Instance.LoadTooltipData(TOOLTIP_NO_EFFECT), "");
         }
     }
