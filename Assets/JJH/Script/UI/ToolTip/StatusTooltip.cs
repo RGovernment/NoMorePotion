@@ -4,9 +4,8 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-
-using SF = UnityEngine.SerializeField;
 using static JJH_Constants;
+using SF = UnityEngine.SerializeField;
 
 public class StatusTooltip : MonoBehaviour
 {
@@ -207,7 +206,6 @@ public class StatusTooltip : MonoBehaviour
                     return (nametext, effectText);
                 }
             default:
-                Debug.Log("효과 없음");
                 return (CommonDataLoader.Instance.LoadTooltipData(TOOLTIP_NO_EFFECT), "");
         }
     }

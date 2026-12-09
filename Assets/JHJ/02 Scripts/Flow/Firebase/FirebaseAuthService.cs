@@ -1,6 +1,7 @@
 using Cysharp.Threading.Tasks;
 using Firebase;
 using Firebase.Auth;
+using Firebase.Database;
 using System;
 
 public class FirebaseAuthService
@@ -31,6 +32,10 @@ public class FirebaseAuthService
 
             if(status != DependencyStatus.Available)
                 throw new Exception($"Firebase 사용 불가: {status}");
+
+            // DB 디스크 캐시 끄기: 켜져 있으면 GetValueAsync가 서버 대신 PC에 남은 옛 데이터를 돌려줄 수 있음
+            // (랭킹에 삭제된 기록이 보이던 원인). DB를 처음 쓰기 전에 호출해야 적용됨
+            FirebaseDatabase.DefaultInstance.SetPersistenceEnabled(false);
 
             isInitialized = true;
         }

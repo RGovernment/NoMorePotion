@@ -133,6 +133,7 @@ public sealed class Player : MonoBehaviour, IDamageable, IHealable
             if (attackTarget != null)
                 attackTarget.SetTargetable(false);
 
+            CloseInventoryOnDeath();
             OnDead?.Invoke(transform.position);
         }
 
@@ -141,6 +142,15 @@ public sealed class Player : MonoBehaviour, IDamageable, IHealable
 
 
         //여기 데미지 들어왔을 떄 어떤 애인지 알아야할듯 무조건 애니메이션이 발동되네
+    }
+
+    // 공용 인벤토리·창고·시체 상자가 열린 채로 죽으면 입력 잠금과 조합 칸이 남으므로 닫는다.
+    // 이미 닫혀 있으면 OnTabClosed가 아무것도 하지 않는다. 창고·시체 상자 이용은 인벤토리가 닫히면서 함께 끝난다.
+    private void CloseInventoryOnDeath()
+    {
+        InventoryController inventory = FindFirstObjectByType<InventoryController>();
+        if (inventory != null)
+            inventory.OnTabClosed();
     }
 
     public void TakeDamage(CommonStruct.AttackInfo attackInfo, IAttacker attacker)
